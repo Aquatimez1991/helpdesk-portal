@@ -64,7 +64,10 @@ Qwen acierta la categoría en 54 de 84 textos (64 % [49 a 80]) y la prioridad en
 - **Situaciones menos típicas:** en el segundo lote, Qwen acierta el 66 % de las categorías y el 47 % de las prioridades, frente a 82 % y 65 % en el primero.
 - **Orientación confundida con Protección de datos:** es el error de categoría más frecuente. Cambiar la guía de categorías del prompt no lo corrigió (81 % antes, 79 % después) y se descartó.
 
-Otras pruebas descartadas: dar las situaciones resueltas como ejemplos bajó la prioridad de 68 % a 56 % en las reservadas. Ese código está en el commit `bff49e5`.
+Otras pruebas descartadas:
+
+- Dar las situaciones resueltas como ejemplos bajó la prioridad de 68 % a 56 % en las reservadas. Ese código está en el commit `bff49e5`.
+- Resumir primero con Qwen y decidir solo con el resumen, en 308 textos de las 154 situaciones: la prioridad cambia en −6,5 puntos [−11,7 a −1,3] y la categoría en +1,3 [−2,6 a 5,5]. Los críticos reconocidos por la sugerencia bajan de 24 % a 9 %. El modelo propio tampoco mejora con resúmenes. Los textos son cortos (195 caracteres de media) y el resumen salió más largo (305). Se probó una sola redacción y no cubre correos de varias páginas. De los 25 resúmenes con alguna IP, 6 la copiaron mal (por ejemplo, `203.0.0.113.41` en vez de `203.0.113.41`).
 
 ## Límites
 

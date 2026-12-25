@@ -8,6 +8,12 @@ from pathlib import Path
 from escenarios import HERE, load
 
 STYLES = ["formal", "coloquial", "muy breve", "largo", "con faltas", "técnico", "contado por otro", "alarmado", "restándole importancia", "pregunta", "cronológico", "con pistas engañosas"]
+# Los escenarios propuestos llevan menos textos: la medición mostró que más formas de contar lo mismo apenas ayudan.
+PROPOSED_STYLES = ["coloquial", "largo", "restándole importancia", "con pistas engañosas"]
+
+
+def styles(scenario: dict[str, str]) -> list[str]:
+    return PROPOSED_STYLES if scenario["uso"] == "Propuesto" else STYLES
 
 
 def texts() -> list[dict[str, str]]:
@@ -24,13 +30,13 @@ def texts() -> list[dict[str, str]]:
                 # Los mismos límites que el formulario de la aplicación.
                 if not separator or not 6 <= len(title) <= 140 or not 12 <= len(description) <= 5000:
                     errors.append(f"{path.name}:{number}: asunto o descripción fuera de los límites")
-                if current in scenarios and position < len(STYLES):
-                    scenario = scenarios[current]
-                    out.append({"id": current, "estilo": STYLES[position], "titulo": title, "descripcion": description,
+                scenario = scenarios.get(current)
+                if scenario and position < len(styles(scenario)):
+                    out.append({"id": current, "estilo": styles(scenario)[position], "titulo": title, "descripcion": description,
                                 "categoria": scenario["categoria"], "prioridad": scenario["prioridad"], "uso": scenario["uso"]})
                 position += 1
     count = Counter(row["id"] for row in out)
-    errors += [f"{id}: tiene {count[id]} textos y se esperaban {len(STYLES)}" for id in scenarios if count[id] != len(STYLES)]
+    errors += [f"{id}: tiene {count[id]} textos y se esperaban {len(styles(row))}" for id, row in scenarios.items() if count[id] != len(styles(row))]
     errors += [f"Texto repetido: {text[:60]}" for text, n in Counter(f"{row['titulo']} {row['descripcion']}".casefold() for row in out).items() if n > 1]
     if errors:
         raise SystemExit("\n".join(errors))

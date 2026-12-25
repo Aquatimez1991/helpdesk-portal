@@ -1,0 +1,210 @@
+# PHI-13
+Les vaciaron la cuenta a dos compañeros | Nos llegó un mensaje para confirmar la cuenta donde cobramos el sueldo. Varios pusimos los datos y a dos compañeros ya les sacaron todo el dinero.
+Actualización de cuentas de sueldo | El lunes circuló un mensaje a nombre de recursos humanos con el asunto actualización de cuentas de haberes. Pedía entrar a una página y escribir los datos del banco. Seis personas lo hicimos porque es época de cambios. Ayer, al revisar sus movimientos, dos compañeros encontraron que su saldo estaba en cero. Recursos humanos dice que no envió nada.
+Página para validar la cuenta de sueldo | Algunos validamos nuestra cuenta de sueldo en una página que resultó no ser oficial. A dos personas les falta el dinero, quizás el banco lo devuelva.
+Consulta sobre el depósito de sueldos | Dos trabajadores dicen que no tienen su sueldo. El depósito sí se hizo. Lo que pasó es que confirmaron su cuenta en una página falsa y alguien retiró el dinero. El sistema de planillas no fue atacado.
+# PHI-14
+Escaneé un QR y puse mi clave | En la entrada había un cartel con un código QR del wifi. Lo escaneé, me pidió usuario y contraseña y los puse. Después me dijeron que ese cartel no es de aquí.
+Cartel nuevo en la entrada | Esta mañana vi un cartel con un código para registrar la asistencia desde el celular. Tenía nuestro logo, así que lo escaneé y escribí mi usuario y mi contraseña. La página me agradeció y se cerró. Al mediodía el vigilante retiró el cartel porque nadie lo había autorizado. Reviso mis ingresos y todos son míos.
+Código QR de la entrada | Puse mis datos en la página del código QR de la entrada, que al parecer no era nuestro. No he notado nada raro, así que lo dejo como comentario.
+El código de asistencia no funciona | Pido revisar el código QR de asistencia porque no registró mi ingreso. Ya me explicaron que el cartel era falso y que mi usuario y contraseña quedaron en otra página. No instalé nada en el celular.
+# PHI-15
+Le di permiso a una aplicación rara | Abrí un documento compartido y me pidió aceptar unos permisos. Le di aceptar y ahora una aplicación que no conozco puede leer mi correo.
+Aplicación conectada a mi cuenta | Un contacto me compartió un documento. Al abrirlo no me pidió contraseña, solo salió una ventana con una lista de permisos y un botón de aceptar. Hoy, revisando la configuración, vi que hay una aplicación llamada Visor de Documentos con permiso para leer y enviar correos en mi nombre. Yo nunca la instalé.
+Permisos de una aplicación | Acepté los permisos de una aplicación al abrir un documento y resulta que puede leer mis correos. Todo funciona igual, supongo que es normal.
+Quitar una aplicación de mi correo | Quiero quitar una aplicación que aparece en mi cuenta. La autoricé sin querer al abrir un enlace y tiene acceso a mis mensajes. No escribí mi contraseña en ningún sitio.
+# PHI-16
+Quisieron que le cambiáramos la clave a otra persona | Llamó alguien diciendo que era una trabajadora y pidió que le cambiemos la contraseña. No supo dar sus datos y no se la cambiamos.
+Llamada a la mesa de ayuda | A las cuatro llamó una mujer que dijo ser de contabilidad y que estaba de viaje sin poder entrar a su correo. Pidió una contraseña nueva por teléfono y se molestó cuando le hice las preguntas de verificación. Respondió mal dos y cortó. Llamé a la verdadera trabajadora a su anexo: estaba en su escritorio y no había pedido nada.
+Pedido de contraseña no atendido | Pidieron por teléfono la contraseña de una compañera. Como no coincidían los datos no hicimos el cambio. Lo anoto por si vuelve a llamar.
+Cambio de contraseña pendiente | Quedó un pedido de cambio de contraseña sin atender. Lo cerramos porque quien llamó no era la dueña de la cuenta. La cuenta sigue con su contraseña de siempre y sin ingresos extraños.
+# PHI-17
+Hay un perfil falso ofreciendo trabajo | En Facebook hay una página con nuestro logo que ofrece empleo y pide datos y copia del documento a la gente. No es nuestra y sigue activa.
+Personas que preguntan por un empleo | Esta semana vinieron tres personas a preguntar por una vacante que no existe. Nos mostraron en su celular un perfil con el nombre y el logo de la institución que publica ofertas y pide enviar el documento de identidad y los datos personales por mensaje. Ninguna había enviado nada todavía. El perfil tiene cientos de seguidores.
+Página de empleo con nuestro logo | Alguien publica ofertas de trabajo a nombre nuestro en una red social y recoge datos de los interesados. Puede que nadie caiga, pero sigue ahí.
+Publicar una aclaración sobre empleos | Comunicaciones quiere publicar una aclaración porque hay un perfil activo que se hace pasar por la institución y pide datos a quienes buscan trabajo. Nuestras cuentas oficiales no fueron tomadas y nadie ha reportado pérdidas.
+# PHI-18
+El correo sí era nuestro | Un área reportó un boletín como falso, pero ya vimos que lo mandó comunicaciones. Solo falta cerrar el reporte.
+Boletín de fin de año | Ayer un área nos avisó de un correo sospechoso con un enlace a una encuesta. Lo revisamos: lo envió comunicaciones con el nuevo sistema de boletines, por eso la dirección se veía distinta. Confirmaron el envío por teléfono. Pedimos cerrar el reporte y, si se puede, anotar la nueva dirección como conocida.
+Reporte por cerrar | El correo que reportaron como engañoso era un boletín legítimo. Se puede cerrar cuando tengan un momento.
+Alerta de phishing masivo | La alerta decía phishing masivo a todo el personal, pero era nuestro propio boletín y ya está comprobado con comunicaciones. Nadie entregó datos a extraños. Solo pido cerrar el caso.
+# IDE-13
+Engañaron a soporte y entraron como administrador | Alguien llamó fingiendo ser el administrador, soporte le cambió la clave y con esa cuenta cambió la configuración de la red.
+Cambio de clave que no pidió el administrador | El viernes por la noche soporte recibió una llamada de alguien que dijo ser nuestro administrador de red y que había olvidado su contraseña. Se la restablecieron. El administrador estaba de vacaciones y nunca llamó. Al volver no pudo ingresar y encontró que desde su cuenta se había modificado la configuración de varios equipos de red el sábado.
+Contraseña restablecida por error | Le dimos una contraseña nueva a quien creíamos que era el administrador. No era él. Después aparecieron cambios en la configuración de la red hechos con su usuario, aunque la red sigue funcionando.
+El administrador no puede entrar | Pido restablecer la contraseña del administrador de red. No la olvidó: otra persona se hizo pasar por él, consiguió una nueva y ya hizo cambios en los equipos con esa cuenta. No hay virus.
+# IDE-14
+Una cuenta entró desde dos países | El usuario entró desde aquí a las nueve y a las diez desde otro continente. Él no ha viajado.
+Ingreso desde un lugar imposible | El informe de accesos marca a una compañera de archivo. A las 9:05 entró desde la oficina, como siempre, y a las 10:02 figura otro ingreso correcto desde Europa. Le pregunté y no usa programas para cambiar de ubicación ni prestó su cuenta. No sabemos qué se vio en ese segundo ingreso.
+Aviso de ubicación en una cuenta | Sale un ingreso desde otro país una hora después del ingreso normal del usuario. Él está aquí. Puede ser un error del mapa.
+Mi compañero recibió un aviso de ingreso | Le llegó un aviso de inicio de sesión desde el extranjero y pregunta si es publicidad. Revisamos y el ingreso es real y no fue suyo. No abrió correos extraños ni tiene alertas del antivirus.
+# IDE-15
+Hay un administrador que nadie conoce | Encontramos una cuenta con permisos de administrador y nadie sabe de quién es. Sigue activa.
+Cuenta sin dueño en la lista de administradores | Preparando la lista para la auditoría, revisamos una por una las cuentas con permisos de administrador. Una se llama soporte2 y nadie recuerda haberla creado. No figura en ninguna solicitud. Su último ingreso fue hace varios meses y no vemos cambios hechos con ella, pero todavía funciona.
+Usuario antiguo con permisos | Hay un usuario con permisos de administrador que ninguno reconoce. No se usa hace meses. Lo dejo anotado para la próxima limpieza.
+Ordenar la lista de usuarios | Pido ayuda para ordenar los usuarios del dominio. Hay uno con permisos de administrador, activo y sin dueño conocido. No hay cambios extraños ni carpetas borradas.
+# IDE-16
+Perdí mi celular y no puedo entrar | En el celular tengo la aplicación para confirmar mi ingreso. Lo perdí y ahora no puedo entrar a nada para trabajar.
+Teléfono perdido en el bus | Se me cayó el teléfono en el bus. Tiene clave y huella, y mi hijo ya lo bloqueó desde la computadora de la casa. El problema es que ahí llegaban los códigos para entrar al sistema. Llevo toda la mañana sin poder atender mis casos. Tengo un teléfono nuevo para registrar.
+Sin código de verificación | No me llega el código porque perdí el celular, que ya está bloqueado. Mientras tanto no puedo trabajar en el sistema.
+Me robaron el acceso | Escribí que me robaron el acceso, pero en realidad perdí el celular con el que lo confirmo. Está bloqueado y nadie ha entrado a mi cuenta. Necesito registrar otro para poder trabajar.
+# IDE-17
+Una compañera cambia de área | El otro mes pasa a compras. Hay que darle los permisos de allá y quitarle los de aquí.
+Rotación de personal de enero | En enero una trabajadora pasa de atención al público a compras. Necesitará entrar al sistema de proveedores y a la carpeta del área nueva. También hay que quitarle lo que ya no va a usar. Las dos jefaturas están de acuerdo y adjuntamos el memorando.
+Cambio de puesto | Una persona cambia de área el próximo mes. Cuando puedan, ajusten sus permisos.
+Accesos que ya no corresponden | Para evitar accesos indebidos, pedimos ajustar los permisos de una persona que cambia de área el próximo mes. Hasta hoy sus permisos son los correctos.
+# IDE-18
+Revisar quién tiene acceso al sistema | Toca la revisión del año. Queremos la lista de usuarios del sistema de trámites para confirmar quién sigue.
+Revisión anual de cuentas | Todos los años, antes de marzo, cada jefatura confirma qué personas de su equipo deben seguir teniendo acceso al sistema de trámites. Para eso necesitamos la lista de cuentas con su nivel de permiso. Nos sirve en una hoja de cálculo y no hay apuro.
+Lista de accesos | Cuando puedan, compartan la lista de cuentas del sistema para la revisión anual.
+Cuentas de exempleados y administradores | La revisión anual debe confirmar que no queden cuentas de exempleados ni administradores de más. No sabemos de ningún caso, es el control de todos los años. Pedimos la lista.
+# MAL-13
+Un virus borró la base del sistema | Se metió un virus al servidor y borró la base de datos del sistema de atención. No podemos atender a nadie.
+Sistema de atención sin datos | A las siete abrimos ventanilla y el sistema no mostraba a ninguna persona registrada. Informática entró al servidor y vio que un programa malicioso se ejecutó de madrugada y eliminó la base de datos completa. Hay gente esperando afuera y estamos anotando a mano. Todavía no sabemos si la copia de ayer sirve.
+El sistema aparece vacío | El sistema abre, pero está vacío. Dicen que un programa malicioso eliminó la base. Estamos trabajando con papel hasta que la recuperen.
+Error al buscar personas en el sistema | La búsqueda no devuelve resultados. No es un error del buscador: un programa malicioso borró la base de datos. La red y el firewall están bien.
+# MAL-14
+Una computadora con los archivos cifrados | La máquina de almacén tiene todos los archivos bloqueados y un aviso de pago. La desconectamos rápido y tenemos copia de todo.
+Aviso de pago en la computadora de almacén | El encargado de almacén llegó y encontró el fondo de pantalla cambiado por un texto en inglés que pide dinero. Sus documentos ya no abren. Quitamos el cable de red de inmediato. Revisamos el servidor y las demás computadoras y están bien. Los archivos de almacén se copian todas las noches, así que se pueden recuperar.
+Equipo de almacén por reinstalar | Hay que reinstalar una computadora. Sus archivos quedaron cifrados y piden un pago, pero tenemos la copia de anoche y ya está fuera de la red.
+Recuperar archivos de almacén | Pido recuperar de la copia los archivos de una computadora. No se borraron por error: quedaron cifrados con una nota de rescate. El resto de los equipos no tiene problemas.
+# MAL-15
+Abrí un archivo de una USB que encontré | Encontré una memoria en el estacionamiento, la puse en mi computadora para ver de quién era y abrí un archivo. La máquina se reinició sola.
+Memoria sin dueño | En el estacionamiento había una memoria con una etiqueta que decía sueldos. Para devolverla quise ver el nombre del dueño. Solo tenía un archivo, lo abrí y no apareció nada. Al minuto la computadora se reinició. Ahora enciende normal, un poco lenta. La memoria la tengo en mi cajón.
+Devolver una memoria | Tengo una memoria que alguien perdió. Abrí el único archivo y no mostró nada, luego se reinició mi equipo. ¿A quién se la entrego?
+Mi computadora se reinicia | Se reinició una vez y pido revisar si es una actualización. Fue justo después de abrir un archivo de una memoria que encontré en la calle. No hay archivos cifrados ni mensajes de pago.
+# MAL-16
+El celular del trabajo tiene una app espía | En el teléfono de la oficina hay una aplicación que lee los mensajes y nadie la puso.
+Batería que dura poco | El celular que usamos para coordinar visitas se descargaba en dos horas. Un compañero revisó qué gastaba tanto y encontró una aplicación sin icono, con permiso para leer mensajes y usar el micrófono. Ninguno de los tres que usamos el teléfono la instaló. En ese celular recibimos códigos de acceso.
+Aplicación desconocida en el teléfono | El teléfono de la oficina tiene una aplicación con permiso para leer mensajes que nadie recuerda haber instalado. Solo molesta porque gasta batería.
+Cambio de batería | Pido cambiar la batería del celular institucional. El técnico dice que la batería está bien y que el consumo viene de una aplicación oculta que lee los mensajes y nadie instaló. No hemos recibido correos extraños.
+# MAL-17
+Computadoras con el antivirus sin actualizar | Hay como veinte máquinas que no actualizan el antivirus desde hace un mes. Por ahora no ha salido ningún virus.
+Informe de actualización del antivirus | En el informe mensual veinte equipos de la sede sur aparecen en amarillo. La última actualización de su antivirus es de hace cinco semanas, cuando se cambió el servidor. El antivirus sigue encendido en todos y no reporta detecciones. Falta apuntarlos al servidor nuevo.
+Equipos en amarillo | Unos veinte equipos no reciben actualizaciones del antivirus hace un mes. Está encendido y no detecta nada.
+Internet lento en la sede sur | La sede sur pregunta si su Internet es la causa de que veinte equipos no actualicen el antivirus. El Internet está bien, falta cambiar una dirección. Los análisis salen limpios.
+# MAL-18
+Informe de virus del mes | Queremos el resumen de lo que bloqueó el antivirus este mes para ponerlo en el informe.
+Datos para el informe mensual | Cada mes incluimos un cuadro con las amenazas que el antivirus bloqueó. Necesitamos el total y las tres más frecuentes. Si pueden enviarlo antes de la reunión de enero, perfecto. El formato es el mismo del mes pasado.
+Cuadro del antivirus | ¿Me pasan el cuadro mensual del antivirus cuando esté listo? Es para el informe de siempre.
+Troyanos y ransomware bloqueados | Pido el número de troyanos y ransomware bloqueados en el mes para una estadística. Todos se detuvieron a tiempo y ya están cerrados.
+# VUL-13
+Cambiaron lo que deben las personas | Alguien aprovechó una falla de la aplicación de pagos y modificó el monto de varias deudas.
+Deudas que aparecen en cero | Cobranza notó que once personas que debían montos altos aparecen con saldo cero y sin ningún pago. El desarrollador encontró que la aplicación deja cambiar el monto si se modifica la dirección de la página, y en los registros se ve que alguien lo hizo once veces la noche del martes desde la misma conexión.
+Montos distintos en la aplicación de pagos | Hay deudas con montos que no cuadran. Parece que alguien descubrió cómo cambiarlos desde el navegador y lo hizo en once casos. Se pueden volver a escribir a mano.
+Corregir saldos | Pido corregir once saldos. No fue un error de quien digita: una persona externa usó un fallo de la aplicación para ponerlos en cero. Nadie entregó su contraseña.
+# VUL-14
+La clave de la nube está en Internet | Un desarrollador subió el código a una página pública y ahí estaba la clave de nuestro servicio en la nube.
+Código publicado con una clave | Un practicante publicó su proyecto en una página de código abierto para mostrarlo en su portafolio. En uno de los archivos está la clave con la que nuestras aplicaciones entran al almacenamiento en la nube. Lleva cuatro días publicado. El panel de la nube no muestra usos que no sean nuestros. Todavía no cambiamos la clave.
+Clave en un archivo de código | Quedó una clave de la nube en un código publicado. Por ahora solo la usamos nosotros, según el registro. Habrá que cambiarla en algún momento.
+Borrar un proyecto de una página de código | Pido ayuda para borrar un proyecto publicado por error. Contiene la clave de acceso a nuestra nube, que sigue vigente. No hay descargas de datos ni cambios en los servidores.
+# VUL-15
+Se ven nuestras cámaras desde Internet | Con una dirección cualquiera puede ver las cámaras de la entrada, por una falla del programa que no se ha corregido.
+Cámaras visibles desde fuera | El proveedor de cámaras nos mandó un aviso: la versión que tenemos deja entrar sin contraseña a quien conozca la dirección. Probé desde mi casa y vi en vivo la entrada y el pasillo. Existe una versión corregida desde hace dos meses. No tenemos forma de saber si alguien más miró.
+Actualizar el programa de cámaras | Falta actualizar el programa de cámaras. Con la versión actual se pueden ver desde Internet sin contraseña. Las cámaras graban bien.
+Imagen borrosa en una cámara | Una cámara se ve borrosa. Al revisarla notamos algo más: por un fallo del programa, todas se pueden ver desde Internet sin contraseña. Nadie cambió su configuración.
+# VUL-16
+El navegador no nos deja entrar al sistema | Venció el certificado del sistema de personal y el navegador lo bloquea. No podemos trabajar.
+Aviso de conexión no segura | Desde hoy, al abrir el sistema interno de personal, aparece una página roja que dice que la conexión no es segura y no hay botón para continuar. Soporte vio que el certificado venció anoche. Somos cinco y estamos sin poder registrar las licencias. El sistema solo se usa dentro de la oficina.
+Certificado vencido en un sistema interno | Venció el certificado de un sistema interno y el área no puede entrar. Por ahora estamos anotando en una hoja.
+Creemos que clonaron el sistema | El navegador dice que el sistema puede ser falso. No lo es: venció su certificado. Es el servidor de siempre, pero el área no puede entrar a trabajar.
+# VUL-17
+Servidores usando algo antiguo | El análisis encontró que varios servidores de adentro usan un protocolo viejo que ya no es seguro. Ninguno está en Internet.
+Resultado del análisis de la red interna | En el análisis de este trimestre salieron ocho servidores internos que todavía aceptan una versión antigua para compartir archivos. El informe recomienda apagarla. Hay que probar antes, porque una impresora vieja la necesita. Ninguno de los ocho se puede alcanzar desde Internet y no hay señales de ataque.
+Protocolo antiguo en la red | Ocho servidores internos usan un protocolo antiguo. Funcionan bien y no están publicados. Lo dejo para revisar.
+La impresora dejó de escanear | Al apagar un protocolo inseguro, una impresora dejó de escanear y lo volvimos a encender. Quedan ocho servidores internos con ese protocolo. Ninguno se ve desde Internet y nadie está detenido por esto.
+# VUL-18
+Un programa se queda sin soporte el otro año | El fabricante avisó que en un año ya no habrá parches para el programa de archivo. Queremos ir viendo el cambio.
+Aviso de fin de soporte | Recibimos la carta del fabricante del programa de archivo digital: seguirá publicando correcciones de seguridad durante doce meses y después no. Hoy está actualizado. Queremos hacer un plan con fechas y costos para pasar a otra versión sin apuros.
+Fin de soporte dentro de un año | El programa de archivo tendrá parches por un año más. Hay tiempo, pero conviene planificar.
+Programa vulnerable | Se comenta que el programa de archivo es vulnerable. Hoy no lo es: está al día y tendrá parches durante un año. Solo queremos planificar su reemplazo.
+# DAT-13
+Nos piden plata para no publicar nuestros archivos | Un grupo subió unos archivos nuestros, que sí son verdaderos, y dice que si no pagamos publica el resto.
+Mensaje recibido en el formulario de contacto | Por el formulario de la web llegó un mensaje en inglés con un enlace. Lleva a una página con el nombre de la institución, una cuenta regresiva de seis días y cinco documentos de muestra. Los abrimos con el área legal: son contratos internos reales que nunca se publicaron. Piden un pago para no mostrar los demás.
+Unos documentos nuestros en una página | En una página aparecen cinco documentos internos y un plazo para pagar antes de publicar otros. Los documentos son auténticos. Tal vez solo tengan esos cinco.
+Mensaje con amenaza | Parece uno de esos correos falsos que amenazan sin tener nada, pero esta vez adjuntan documentos internos verdaderos y piden dinero para no publicar más. Nuestros sistemas funcionan bien y no hay archivos cifrados.
+# DAT-14
+Se llevó la base de clientes | Un trabajador que renunció copió la base de clientes en una memoria y ya los está llamando desde su nueva empresa.
+Clientes que reciben llamadas de otra empresa | Tres clientes nos contaron que una empresa de la competencia los llamó y sabía exactamente qué servicio tienen con nosotros y cuándo vence. Quien llamó es una persona que renunció en noviembre. Revisamos su computadora y el último día copió la lista completa de clientes, con teléfonos y contratos, a una memoria externa.
+Un excompañero contacta a nuestros clientes | Un excompañero está llamando a nuestros clientes con la lista que copió antes de irse. Era muy querido aquí, no creo que lo haga con mala intención.
+Baja de una cuenta de trabajador | Pido confirmar la baja de un extrabajador. Su cuenta ya está cerrada y no ha vuelto a entrar. El problema es que se llevó una copia de la base de clientes y la está usando en otra empresa.
+# DAT-15
+Revisó expedientes que no le tocaban | Una compañera estuvo mirando los expedientes de su familia y de conocidos. No era por trabajo.
+Consultas sin motivo | Un usuario reclamó porque una trabajadora le comentó en una reunión familiar un dato que solo está en su expediente. Pedimos el registro de consultas y en dos meses ella abrió los expedientes de nueve parientes y vecinos. Ninguno era un caso suyo. No hay señales de que haya copiado o enviado los documentos.
+Curiosidad con unos expedientes | Una trabajadora abrió expedientes de gente que conoce, solo por curiosidad según dice. No los imprimió ni los envió.
+Permisos del sistema de expedientes | Preguntan si hay que cambiar los permisos del sistema de expedientes. Los permisos están bien dados. Lo ocurrido es que una trabajadora los usó para mirar expedientes de parientes sin motivo de trabajo. No hubo robo ni contraseñas compartidas.
+# DAT-16
+En una foto de Instagram se ven datos | Un compañero subió una foto de la oficina y en la pantalla se leen los datos de dos usuarios. Ya la borró.
+Foto de la celebración | Por el aniversario del área subimos fotos a nuestras redes. En una, detrás del pastel, hay una pantalla encendida donde se leen el nombre, el documento y el teléfono de dos usuarios. Una seguidora nos avisó por mensaje. La foto estuvo publicada un día y ya la quitamos. Tuvo unas doscientas visitas.
+Una foto que ya quitamos | En una foto publicada se alcanzaba a leer información de dos usuarios. La quitamos al día siguiente, no creo que alguien haya hecho zoom.
+Autorización para usar fotos | Consultan si se necesita permiso para publicar fotos del personal. Aparte, en una que estuvo un día en redes se leían datos personales de dos usuarios en una pantalla. Nadie entró a nuestras cuentas.
+# DAT-17
+Le llegó una carta de otra persona | Un usuario recibió por correo una carta que era para otra persona. Nos la devolvió cerrada.
+Carta devuelta | Hoy vino un señor a devolver un sobre nuestro. Estaba dirigido a otra persona con un apellido parecido, que vive en la misma calle. El sobre seguía cerrado, con el sello intacto. Verificamos que adentro iba una notificación con datos personales. Ya se la enviamos a la persona correcta.
+Sobre con dirección equivocada | Devolvieron cerrada una carta que se envió a la dirección equivocada. Tenía datos personales. Quedó corregido.
+Queja por una carta que no llegó | Una persona se queja porque no recibió su notificación. Se entregó por error en otra casa y la devolvieron sin abrir. No es un robo de correspondencia y nadie leyó sus datos.
+# DAT-18
+Un usuario quiere copia de su expediente | Una persona pidió una copia de su propio expediente. ¿Cómo se la damos de forma segura?
+Pedido de copia de expediente | Se presentó una usuaria con su documento de identidad y una solicitud firmada para tener copia de su expediente. Son unas cuarenta hojas. Quiere recibirlo en digital. Pedimos indicaciones para enviárselo con contraseña o entregarlo en persona. Le dijimos que tendría respuesta la próxima semana.
+Copia de un expediente | Una usuaria pide copia de su expediente. Ya mostró su documento. ¿Cómo se lo entregamos?
+Entrega de datos personales a una persona | Vamos a entregar datos personales a la misma persona a la que pertenecen, que los pidió por escrito. Todavía no se ha enviado nada. Solo queremos saber la forma correcta.
+# RED-13
+Nuestra dirección lleva a otra página | Escribes la dirección del portal y sale una página que no es nuestra. Alguien cambió a dónde apunta el dominio.
+El portal muestra otra página | Desde las seis, al escribir la dirección oficial del portal, se abre un sitio de apuestas. Nuestro servidor está encendido y con el contenido correcto, lo comprobamos desde adentro. El proveedor del dominio dice que anoche alguien entró a nuestra cuenta y cambió la dirección a la que apunta. También cambiaron el correo de contacto, así que no podemos revertirlo.
+La dirección del portal apunta a otro lado | La dirección del portal lleva a un sitio ajeno desde anoche. Nosotros no hicimos el cambio en el dominio. El servidor está bien, así que no se perdió nada.
+Corregir el diseño del portal | Un usuario dice que cambiamos el diseño del portal. No lo cambiamos: otra persona modificó el dominio y las visitas terminan en un sitio que no es nuestro. No hay archivos alterados en el servidor.
+# RED-14
+Desde el wifi de visitas se llega a los servidores | Me conecté al wifi de visitas y pude ver los servidores internos. Eso no debería pasar.
+Prueba con el wifi de visitas | Un proveedor estaba en la sala de reuniones conectado al wifi de visitas y me mostró que podía abrir la pantalla de ingreso de nuestros servidores internos. Lo repetí con mi celular y es cierto. La clave de ese wifi está pegada en la pared. No vemos ingresos extraños en los servidores.
+El wifi de visitas ve la red interna | El wifi de visitas permite llegar a los servidores. Nadie se ha quejado y es cómodo para los proveedores.
+Cambiar la clave del wifi | Pido cambiar la clave del wifi de visitas. De paso, desde esa red se alcanzan los servidores internos, y eso no se arregla solo con otra clave. No hay ingresos no autorizados registrados.
+# RED-15
+Un servidor se conecta a cada rato con otro país | Un servidor nuestro llama cada minuto a una dirección de fuera que sale como peligrosa. No sabemos qué manda.
+Conexión repetida en el firewall | El firewall muestra que el servidor de impresión abre una conexión cada sesenta segundos, día y noche, hacia una dirección de otro país. Buscamos esa dirección y figura en una lista de sitios peligrosos. Ese servidor no debería salir a Internet. Los envíos son pequeños y van cifrados. El antivirus no encuentra nada.
+Conexiones de un servidor hacia fuera | El servidor de impresión hace una conexión por minuto a una dirección marcada como peligrosa. Imprime bien. Quizás busca actualizaciones.
+Permitir una dirección en el firewall | El firewall bloquea a ratos una dirección a la que llama el servidor de impresión y piden permitirla. Antes de hacerlo vimos que figura como peligrosa y que nadie sabe por qué el servidor la busca cada minuto. No hay evidencia de que hayan salido documentos.
+# RED-16
+La sede sur no tiene Internet | Se cortó el servicio del proveedor en la sede sur. Son diez personas y no pueden trabajar.
+Avería del proveedor en una sede | Una excavadora rompió el cable de la calle donde está la sede sur. El proveedor calcula que lo arreglará en la tarde. En esa sede trabajan diez personas y dependen de Internet para todo. La sede central y las demás oficinas funcionan con normalidad y el portal también.
+Sede sin conexión | La sede sur está sin Internet por una avería en la calle. Las diez personas de ahí están esperando. Las demás sedes trabajan normal.
+Ataque a la red de la sede sur | Pensaron que era un ataque porque se cortó todo de golpe en la sede sur. El proveedor confirmó que se rompió un cable. Diez personas no pueden trabajar y el resto de la institución sigue igual.
+# RED-17
+Ya no se guardan los registros del firewall | Se llenó el disco donde se guardan los registros del firewall y desde ayer no guarda nada. El firewall sí está funcionando.
+Falta espacio para los registros | Fui a buscar una conexión de esta mañana y no había nada. La última línea es de ayer a las 17:40. El equipo donde se guardan los registros del firewall tiene el disco lleno. El firewall sigue bloqueando y permitiendo como siempre, pero si pasa algo no tendríamos cómo revisarlo.
+Disco lleno en el equipo de registros | El equipo de registros está lleno desde ayer. El firewall trabaja bien, solo que no queda constancia.
+Borraron los registros del firewall | Creímos que alguien había borrado los registros de hoy. No fue así: el disco se llenó ayer y dejaron de guardarse. El firewall protege con normalidad y nadie entró a su administración.
+# RED-18
+Conectar la nueva sede | En unos meses abrimos otra sede y hay que conectarla a la red.
+Nueva sede para el próximo trimestre | El próximo trimestre se inaugura una sede con quince puestos. Necesitamos que la red llegue con las mismas reglas de las otras oficinas, wifi para el personal y otro para visitas. El local está en obras, así que todavía se pueden pasar cables. Quisiéramos una reunión para definir los equipos.
+Red para un local nuevo | Habrá un local nuevo el próximo trimestre. Cuando tengan tiempo vemos cómo conectarlo.
+Evitar ataques en la nueva sede | Queremos que la nueva sede nazca protegida contra ataques e intrusos. Abre el próximo trimestre y todavía no tiene ningún equipo conectado. Pedimos planificar su conexión.
+# CON-13
+Un cliente pide que llenemos un cuestionario de seguridad | Lo quiere hoy y si no se lo damos no firma. No sabemos responder varias preguntas.
+Cuestionario para un convenio | Estamos por firmar un convenio y la otra institución envió un cuestionario de ochenta preguntas sobre cómo protegemos la información. Vence hoy a las seis. Hay partes sobre cifrado y copias de seguridad que no sabemos contestar. Sin ese documento no pueden firmar y el proyecto queda detenido.
+Unas preguntas de seguridad por responder | La otra institución espera hoy un cuestionario de seguridad para firmar. Nos faltan varias respuestas y no podemos seguir sin ellas.
+¿Hemos tenido robos de datos? | El cuestionario que nos exigen hoy pregunta si hemos tenido robos de datos o ransomware. No es que haya pasado algo: necesitamos que seguridad responda para poder firmar el convenio, que está detenido.
+# CON-14
+Varios trabajan con su propia computadora | En el área algunos usan su laptop personal para trabajar. ¿Qué deberían cuidar?
+Computadoras personales en el trabajo | Como faltan equipos, desde octubre cuatro compañeros trajeron sus laptops personales. Entran al correo y guardan ahí los documentos del día. Algunas las usa también la familia. No hemos tenido ningún problema, pero queremos saber si está permitido y qué medidas debemos tomar.
+Uso de equipos propios | Cuatro personas del área trabajan con su computadora personal desde hace meses. Va todo bien. Si hay alguna recomendación, la seguimos.
+Posible fuga por computadoras personales | Alguien dijo que usar computadoras personales es una fuga de datos. No hemos perdido información. Cuatro personas las usan para trabajar y pedimos que nos orienten.
+# CON-15
+Cómo marcar los documentos confidenciales | Queremos ordenar los documentos en públicos, internos y confidenciales y no sabemos con qué criterio.
+Clasificación de documentos del área | La nueva directiva pide que cada área diga qué documentos son públicos, internos o confidenciales. Tenemos unos treinta tipos distintos. Hicimos una primera lista, pero dudamos con los informes y las actas. Nos ayudaría una reunión corta o una guía con ejemplos.
+Etiquetas para documentos | ¿Tienen algún criterio para decidir qué es confidencial? Estamos ordenando los documentos del área, sin fecha límite.
+Documentos confidenciales a la vista | Queremos evitar que algún documento confidencial quede a la vista. Por eso pedimos ayuda para clasificarlos. Hoy están todos guardados en su sitio.
+# CON-16
+Qué pedirle a un programa nuevo | Vamos a comprar un programa y queremos saber qué requisitos de seguridad ponerle al proveedor.
+Requisitos para una compra | El próximo semestre compraremos un programa para gestionar inventarios. Estamos escribiendo las condiciones y logística nos pidió una lista de requisitos de seguridad: cómo deben ser las contraseñas, las copias, las actualizaciones y dónde se guarda la información. ¿Tienen un modelo que podamos adaptar?
+Lista de requisitos | Para una compra del próximo semestre nos serviría una lista de requisitos de seguridad. Si ya existe una, mejor.
+Que el nuevo programa no tenga fallos | No queremos comprar un programa con fallos o que deje robar datos. Pedimos los requisitos de seguridad para la convocatoria. Aún no hay proveedor ni programa instalado.
+# CON-17
+Pasar un sistema a la nube | El otro año queremos llevar el sistema de citas a la nube. ¿Qué riesgos hay que mirar?
+Proyecto de migración para el próximo año | En el plan del próximo año está mover el sistema de citas a un proveedor en la nube. Antes de pedir presupuesto queremos entender los riesgos: qué pasa si se cae el servicio, quién puede ver la información y qué dice la norma. Sería ideal un análisis breve que podamos presentar en marzo.
+Análisis para un cambio a la nube | Estamos pensando en mover un sistema a la nube el próximo año. Quisiéramos un análisis de riesgos, sin apuro.
+¿Se pueden robar los datos en la nube? | Es la pregunta que hizo la gerencia sobre un proyecto del próximo año. El sistema sigue en nuestros servidores. Pedimos un análisis de riesgos antes de decidir.
+# CON-18
+Qué podemos aprender del ataque a otra institución | A una institución parecida la atacaron y queremos saber qué hacer para que no nos pase.
+Noticia sobre un ataque a otra entidad | Salió en las noticias que una entidad del sector perdió sus sistemas por un ransomware y estuvo dos semanas sin atender. En la reunión de jefaturas preguntaron si nosotros estamos preparados. Quisiéramos una charla corta o un resumen con las lecciones y las recomendaciones para nuestra institución.
+Lecciones de un caso ajeno | Leímos sobre el ataque a otra institución. Si tienen un resumen de recomendaciones, nos interesa.
+Ransomware y robo de datos en una entidad del sector | Cifraron los servidores y robaron los datos de otra entidad, no de la nuestra. Aquí todo está normal. Pedimos recomendaciones para prevenir algo parecido.

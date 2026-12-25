@@ -1,6 +1,7 @@
-"""Mide la sugerencia de Qwen en Ollama con el mismo prompt de la aplicación. Uso: python ml/medir_qwen.py salida.jsonl [--ejemplos | --preguntas]
+"""Mide lo que hace la aplicación con Qwen en Ollama, con el mismo prompt, leído del código Java.
 
-Con --preguntas el modelo responde sí o no sobre los hechos y los criterios aprobados deciden la prioridad. Con --ejemplos añade al prompt los escenarios de entrenamiento ya resueltos, siempre sin el escenario que se está midiendo.
+Uso: python ml/medir_qwen.py salida.jsonl [--aviso] [--uso=Entrenamiento]
+Sin --aviso mide la sugerencia de categoría y prioridad; con --aviso, la comprobación de daño ya ocurrido.
 """
 import json
 import random
@@ -13,10 +14,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from datos import texts
-from escenarios import HERE, PRIORITIES, categories, load
+from escenarios import HERE, PRIORITIES, categories
 
 JAVA = HERE.parent / "backend/src/main/java/com/cyberdesk/ai"
-URL, WORKERS, PER_SCENARIO, FOLDS = "http://127.0.0.1:11435/api/chat", 3, 4, 7
+URL, WORKERS, PER_SCENARIO = "http://127.0.0.1:11435/api/chat", 3, 4
+SUGGESTION = {"motivo": {"type": "string"}, "categoria": {"type": "string", "enum": categories()}, "prioridad": {"type": "string", "enum": PRIORITIES}}
+DAMAGE, NO_DAMAGE = (re.findall(r'"([^"]+)"', re.search(rf"\b{name} = List\.of\((.*?)\)[,;]", (JAVA / "TicketAiService.java").read_text(encoding="utf-8")).group(1)) for name in ("DAMAGE", "NO_DAMAGE"))
+CHECK = {"hecho": {"type": "string"}, "resultado": {"type": "string", "enum": DAMAGE + NO_DAMAGE}}
 
 
 def block(source: str, after: str) -> str:
@@ -26,82 +30,50 @@ def block(source: str, after: str) -> str:
     return re.sub(r"\\\n\s*", "", textwrap.dedent(raw.rstrip(" ") if raw.rsplit("\n", 1)[-1].strip() else raw)).replace("\\n", "\n")
 
 
-def prompt() -> tuple[str, str]:
+def prompt(check: bool) -> tuple[str, str]:
     model, service = ((JAVA / name).read_text(encoding="utf-8") for name in ("LocalModel.java", "TicketAiService.java"))
     guide = "\n".join(f"- {name}: {text}" for name, text in re.findall(r'CATEGORY_GUIDE\.put\("([^"]+)", "([^"]+)"\)', service))
-    task = block(service, "Suggestion suggest(") + guide + block(service, "Collectors.joining(\"\\n\")) + ")
+    task = block(service, "CriticalCheck criticalCheck(") if check else block(service, "Suggestion suggest(") + guide + block(service, "Collectors.joining(\"\\n\")) + ")
     reminder = re.search(r'REMINDER = "(.*)";', model).group(1).replace("\\n", "\n")
     return block(model, "String RULES") + "\nTarea: " + task, reminder
 
 
-QUESTIONS = {
-    "dano_ocurrido": "true si el texto dice que YA ocurrió al menos uno de estos hechos: se pagó o perdió dinero; se copiaron, enviaron, descargaron o publicaron datos por parte de un atacante o desconocido; "
-                     "se cifraron o borraron archivos o respaldos; un ajeno usó una cuenta de administrador o con privilegios; un ajeno controla o modificó un servidor, el firewall o la página web; "
-                     "un virus dejó fuera de uso varios equipos; el portal principal o toda la institución están sin servicio. false si solo podría ocurrir, si se bloqueó a tiempo o si es un ejemplo, un simulacro o un plan.",
-    "peligro_abierto": "true si AHORA existe algo que un atacante puede aprovechar: contraseña entregada, publicada o filtrada; acceso aprobado o usado por quien no debía; malware detectado o ejecutado en un equipo; "
-                       "protección desactivada; equipo perdido sin cifrar; datos personales enviados o visibles a ajenos; página o red falsa activa; fallo, panel o puerto accesible desde Internet. "
-                       "false si ya se bloqueó, corrigió o protegió, si nadie cayó en el engaño, si solo afecta a la red interna o si es un trámite.",
-    "sospecha_o_trabajo_detenido": "true si hay un intento o mensaje sospechoso sin daño, una debilidad interna, una duda con riesgo actual o alguien que no puede trabajar o terminar su trámite. "
-                                   "false si es una consulta, un registro, una mejora o un trámite que se puede planificar, aunque el tono sea urgente.",
-}
-
-
-def ask_questions(task: str) -> str:
-    """Sustituye la guía de prioridad del prompt por preguntas sobre los hechos."""
-    return task[:task.index('"prioridad":')] + "Responde además estas preguntas solo con lo que dice el texto:\n" + "\n".join(f'"{k}": {v}' for k, v in QUESTIONS.items()) + "\n"
-
-
-def decide(answer: dict) -> str:
-    return next((level for level, key in zip(PRIORITIES, QUESTIONS) if answer[key]), "Baja")
-
-
-def examples(fold: int) -> str:
-    """Los escenarios de entrenamiento menos los del grupo indicado, mezclados para que no queden ordenados por categoría."""
-    solved = [row for i, row in enumerate(r for r in load() if r["uso"] == "Entrenamiento") if i % FOLDS != fold]
-    random.Random(7).shuffle(solved)
-    return ("\nLa categoría indica qué originó el problema o qué se pide, no su consecuencia.\nCasos ya resueltos por el equipo. Úsalos como referencia de categoría y prioridad:\n"
-            + "\n".join(f"- {row['hechos']} => {row['categoria']}, {row['prioridad']}" for row in solved) + "\n")
-
-
-def ask(system: str, reminder: str, row: dict[str, str], questions: bool) -> dict:
+def ask(system: str, reminder: str, row: dict[str, str], check: bool) -> dict:
     data = {"asunto": row["titulo"], "descripcion": row["descripcion"], "activo": "", "indicadores": ""}
-    fields = {"motivo": {"type": "string"}, "categoria": {"type": "string", "enum": categories()}}
-    fields |= {key: {"type": "boolean"} for key in QUESTIONS} if questions else {"prioridad": {"type": "string", "enum": PRIORITIES}}
+    fields = CHECK if check else SUGGESTION
     schema = {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
-    body = {"model": "qwen3:4b-instruct", "stream": False, "format": schema, "options": {"temperature": 0, "seed": 7, "num_ctx": 4096, "num_predict": 220},
+    body = {"model": "qwen3:4b-instruct", "stream": False, "format": schema, "options": {"temperature": 0, "seed": 7, "num_ctx": 4096, "num_predict": 160 if check else 220},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(data, ensure_ascii=False) + reminder}]}
     request = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=180) as response:
         content = json.load(response)["message"]["content"]
     try:
         answer = json.loads(content)
-        if questions:
-            answer["prioridad"] = decide(answer)
     except json.JSONDecodeError:
-        answer = {"categoria": None, "prioridad": None}
-    return {"id": row["id"], "estilo": row["estilo"], "categoria": answer["categoria"], "prioridad": answer["prioridad"]}
+        answer = dict.fromkeys(fields)
+    kept = {"aviso": answer["resultado"] in DAMAGE} | answer if check else {key: answer[key] for key in ("categoria", "prioridad")}
+    return {"id": row["id"], "estilo": row["estilo"]} | kept
+
+
+def sample() -> list[dict[str, str]]:
+    """Siempre los mismos cuatro textos por situación."""
+    rng, by_id = random.Random(20261225), {}
+    # Los propuestos van al final para no alterar el sorteo de los aprobados.
+    for row in sorted(texts(), key=lambda row: row["uso"] == "Propuesto"):
+        by_id.setdefault(row["id"], []).append(row)
+    return [row for rows in by_id.values() for row in rng.sample(rows, PER_SCENARIO)]
 
 
 if __name__ == "__main__":
-    path, with_examples, questions = Path(sys.argv[1]), "--ejemplos" in sys.argv, "--preguntas" in sys.argv
-    rng, chosen = random.Random(20261225), []
-    by_id: dict[str, list] = {}
-    for row in texts():
-        by_id.setdefault(row["id"], []).append(row)
-    for rows in by_id.values():
-        chosen += rng.sample(rows, PER_SCENARIO)
-    rng.shuffle(chosen)
+    path, check = Path(sys.argv[1]), "--aviso" in sys.argv
+    use = next((arg.removeprefix("--uso=") for arg in sys.argv if arg.startswith("--uso=")), None)
+    chosen = [row for row in sample() if use in (None, row["uso"])]
+    random.Random(7).shuffle(chosen)
     done = {(r["id"], r["estilo"]) for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())} if path.exists() else set()
-    system, reminder = prompt()
-    if questions:
-        system = ask_questions(system)
-    # Los escenarios de prueba no pertenecen a ningún grupo: reciben todos los de entrenamiento.
-    fold = {row["id"]: i % FOLDS for i, row in enumerate(r for r in load() if r["uso"] == "Entrenamiento")} if with_examples else {}
-    systems = {f: system + examples(f) for f in range(-1, FOLDS)} if with_examples else {-1: system}
-    chosen.sort(key=lambda row: fold.get(row["id"], -1))  # Mismo comienzo seguido: Ollama lo reutiliza.
+    system, reminder = prompt(check)
     start = time.time()
     with path.open("a", encoding="utf-8") as file, ThreadPoolExecutor(WORKERS) as pool:
-        for answer in pool.map(lambda row: ask(systems[fold.get(row["id"], -1)], reminder, row, questions), [r for r in chosen if (r["id"], r["estilo"]) not in done]):
+        for answer in pool.map(lambda row: ask(system, reminder, row, check), [r for r in chosen if (r["id"], r["estilo"]) not in done]):
             file.write(json.dumps(answer, ensure_ascii=False) + "\n")
             file.flush()
     print(f"{len(chosen)} textos en {time.time() - start:.0f} s")

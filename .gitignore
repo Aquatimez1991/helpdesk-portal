@@ -42,3 +42,14 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Backend y secretos locales
+/.env
+/.env.*
+!/.env.example
+/backend/target/
+*.log
+# Respaldos de base de datos, también si se elige un directorio distinto a output.
+*.dump
+*.dump.sha256
+*.dump.json

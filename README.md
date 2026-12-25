@@ -1,60 +1,85 @@
-# Cyberdesk — ticketera de ciberseguridad
+# Cyberdesk — solicitudes e incidentes de ciberseguridad
 
-Reconstrucción del antiguo Helpdesk Portal como espacio de trabajo para un equipo de ciberseguridad. Esta fase implementa únicamente el frontend Angular: registra, prioriza, asigna y sigue incidentes y solicitudes con historial por ticket.
+Aplicación Angular con backend **Spring Boot y PostgreSQL**. Permite registrar solicitudes e incidentes, asignar responsables, priorizar, documentar acciones, resolver, cerrar y reabrir casos con historial compartido.
 
-## Ejecutar
+## Ejecutar en Windows
 
-Requiere una versión de Node compatible con Angular 22: `^22.22.3`, `^24.15.0` o `>=26.0.0`. Entorno verificado: Node 24.19.0 y npm 11.17.0.
+Requisitos: Node compatible con Angular 22 (`^22.22.3`, `^24.15.0` o `>=26.0.0`), **JDK 21 o posterior** y Docker Desktop iniciado. Maven Wrapper incluido; el script encuentra un JDK compatible sin cambiar la configuración global de Java.
+
+Desde la raíz del repositorio:
 
 ```powershell
 npm.cmd ci
+npm.cmd run setup:local
+npm.cmd run db:start
+npm.cmd run backend:dev
+```
+
+En otra terminal:
+
+```powershell
 npm.cmd start
 ```
 
-Abrir http://localhost:4200. No se requiere iniciar sesión: Ana Torres es una identidad ficticia de demostración.
+Abrir **http://localhost:4200**. Angular redirige `/api` a Spring Boot en `127.0.0.1:8081`; PostgreSQL escucha únicamente en `127.0.0.1:54320`.
+
+La primera cuenta es `admin@cyberdesk.local`. Su contraseña aleatoria está en `BOOTSTRAP_PASSWORD` dentro del archivo local `.env`. El primer acceso obliga a cambiarla. Las variables de bootstrap solo crean una cuenta si la base no tiene usuarios: no restablecen contraseñas existentes. Retira `BOOTSTRAP_PASSWORD` de `.env` después de crear la cuenta.
+
+`setup:local` conserva un `.env` existente. Este archivo y los datos de PostgreSQL no se incluyen en Git. No se instalan cuentas con contraseñas predeterminadas ni tickets de demostración.
+
+## Funciones
+
+- Acceso por correo y contraseña, cambio de contraseña y sesiones persistidas en PostgreSQL.
+- Administración de usuarios, roles y activación de cuentas desde Equipo.
+- Roles **Administrador**, **Analista** y **Consulta**, con permisos comprobados en la API.
+- Spring Security con permisos HTTP y por método en escrituras de tickets/operaciones; Jakarta Validation en formularios y comandos JSON/multipart.
+- Spring Boot Actuator: salud y sondas con respuesta mínima; métricas de diagnóstico solo para administradores autenticados.
+- Bandeja, búsqueda, filtros, tablero, visión general, mis asignaciones y actividad.
+- Creación y seguimiento de tickets con reglas de transición y resolución documentada.
+- Vínculos entre tickets y registros de los módulos de operación, consultables desde ambos lados y con historial.
+- Eventos con usuario autenticado y fecha del servidor, guardados en la misma transacción que el cambio.
+- Control de versiones: una edición desactualizada recibe HTTP 409 y no sobrescribe cambios de otra persona.
+- Exportación CSV con nombres reales del equipo y neutralización de fórmulas.
+- Modo claro y oscuro alternable desde el acceso y la barra superior, con preferencia guardada en el navegador.
+- Accesos VPN/Cortex/firewall e identidades inventariadas, aplicaciones/servidores/publicaciones y reportes de vulnerabilidades.
+- Comparación CSV local con confirmación XDR validada y persistida por el servidor, historial de IP y cortes mensuales independientes.
+- Proveedores, contratos, entregables, informes y archivos documentales con versiones conservadas.
+- Panel de servicios con URL, responsable, recarga de vistas y comprobación HTTP para destinos autorizados.
+
+Usa el botón **Actualizar datos del servidor** para consultar cambios recientes del equipo. Los objetivos de atención siguen siendo provisionales, sujetos a aprobación institucional.
+
+Con el backend iniciado, `http://localhost:8081/actuator/health`, `/actuator/health/liveness` y `/actuator/health/readiness` permiten comprobar su estado. `/actuator/metrics` exige la sesión de un administrador que haya cambiado su contraseña temporal. No se exponen variables de entorno, volcados de memoria ni apagado remoto. Contrato y permisos: [seguridad, validación y Actuator](docs/BACKEND.md#spring-security-validation-y-actuator).
+
+## Pruebas y compilación
 
 ```powershell
-npm.cmd run build
+npm.cmd run db:test
+npm.cmd run backend:test
 npm.cmd run test:ci
 npm.cmd run audit
 npm.cmd run audit:prod
+npm.cmd run build
+npm.cmd run backend:build
 ```
 
-Las pruebas usan Chrome Headless. Si no se detecta Chrome en Windows:
+Las pruebas del backend usan HTTP real y una base PostgreSQL separada, `cyberdesk_test`, en `127.0.0.1:54321`. El frontend usa Vitest y jsdom. La prueba funcional con navegador se describe en [docs/BACKEND.md](docs/BACKEND.md).
+
+El paquete `backend/target/cyberdesk-api-1.0.0.jar` incluye el frontend compilado si se ejecutó `npm run build` antes de empaquetar. Con PostgreSQL iniciado:
 
 ```powershell
-$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
-npm.cmd run test:ci
+java -jar backend/target/cyberdesk-api-1.0.0.jar
 ```
 
-El build estático queda en `dist/helpdesk-portal/browser`. El servidor que lo aloje debe redirigir las rutas de la aplicación a `index.html`.
+Abrir **http://localhost:8081**. Usa Java 21 o posterior también para ejecutar el JAR. Detén ese proceso antes de reemplazar el mismo archivo en Windows.
 
-## Qué incluye
+En Linux/macOS, desde `backend`, ejecutar `./mvnw spring-boot:run`, `./mvnw test` o `./mvnw package -DskipTests`, con un JDK compatible y el `.env` en la raíz.
 
-- Resumen operativo con totales y gráficos calculados desde los tickets locales.
-- Bandeja unificada con búsqueda, filtros, ordenación, paginación y tablero por estado.
-- Registro de incidentes y solicitudes, categorías, prioridades, solicitante, responsable, activo e indicadores.
-- Detalle con contexto, notas, cambios de estado, reasignación, resolución y reapertura.
-- Trazabilidad local de los cambios, con actor de demostración y fecha.
-- Mis asignaciones, actividad del equipo y distribución de trabajo.
-- Exportación CSV de resultados o del espacio completo, incluido el historial.
-- Persistencia en el navegador, recuperación ante errores de almacenamiento y restablecimiento con confirmación.
-- Diseño adaptable, navegación por teclado, gestión de foco y diálogos con Angular CDK.
+## Documentación
 
-## Alcance de los datos
+- [Backend, contrato HTTP, decisiones y operación](docs/BACKEND.md).
+- [Despliegue HTTPS, respaldos periódicos y ensayo de recuperación](docs/DESPLIEGUE.md). La configuración Docker del sistema completo se prepara con `npm run deploy:setup`; usa un volumen distinto al de desarrollo y no importa sus datos automáticamente.
+- [Arquitectura e integración del frontend](docs/FRONTEND.md).
+- [Actualización y revisión de dependencias](docs/ACTUALIZACION-DEPENDENCIAS.md).
+- [PRD de módulos de operación: accesos, aplicaciones, CSV, inventario XDR, contratos y servicios](docs/PRD-MODULOS-CIBERSEGURIDAD.md). Los seis módulos están conectados a PostgreSQL en `/access`, `/applications`, `/tools`, `/endpoints`, `/contracts` y `/services`. No se importan los ejemplos del prototipo. Para comprobar servicios desde el servidor configura `SERVICE_PROBE_TARGETS` siguiendo [BACKEND.md](docs/BACKEND.md#operación-de-servicios).
 
-Los 18 tickets iniciales y los cuatro analistas son ficticios. La interfaz identifica el modo de demostración. Se guardan hasta 500 tickets y 1000 eventos por ticket en `localStorage`, bajo `cyberdesk.demo.v1`.
-
-Los objetivos de atención son ilustrativos; no constituyen un SLA aprobado. Las fechas de pantalla y el nombre de la exportación usan la zona de Lima. El CSV conserva las marcas de tiempo de los registros en UTC.
-
-Los datos no se comparten entre navegadores. El historial local puede alterarse desde las herramientas del navegador y no constituye una auditoría verificable. No introducir información institucional sensible.
-
-## Arquitectura y continuidad
-
-Consulta [docs/FRONTEND.md](docs/FRONTEND.md) para las decisiones técnicas, el modelo, las reglas de seguimiento, las evidencias y la siguiente fase.
-
-Angular está actualizado a 22.2.3, con CLI/build/CDK 22.2.4 y TypeScript 6.0.3. El informe de migración y seguridad está en [docs/ACTUALIZACION-DEPENDENCIAS.md](docs/ACTUALIZACION-DEPENDENCIAS.md).
-
-Se aplicaron los perfiles [AI Dev Workspace](https://github.com/Aquatimez1991/herramientas-de-IA/blob/2c2f4a31917e77fa43dbc2587ed7eed12926935c/agentes/ai-dev-workspace/AGENTE.md) y [Angular Cybersecurity Frontend Engineer](https://github.com/Aquatimez1991/herramientas-de-IA/blob/2c2f4a31917e77fa43dbc2587ed7eed12926935c/agentes/angular-cybersecurity-frontend-engineer/AGENTE.md), junto con sus referencias pertinentes.
-
-El backend, la identidad real, la autorización, los archivos adjuntos y las notificaciones externas corresponden a una fase posterior.
+Se continúa aplicando el perfil [AI Dev Workspace](https://github.com/Aquatimez1991/herramientas-de-IA/blob/2c2f4a31917e77fa43dbc2587ed7eed12926935c/agentes/ai-dev-workspace/AGENTE.md). La construcción visual original usó [Angular Cybersecurity Frontend Engineer](https://github.com/Aquatimez1991/herramientas-de-IA/blob/2c2f4a31917e77fa43dbc2587ed7eed12926935c/agentes/angular-cybersecurity-frontend-engineer/AGENTE.md).

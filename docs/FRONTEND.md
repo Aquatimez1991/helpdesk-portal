@@ -1,124 +1,77 @@
-# Frontend de ciberseguridad: decisiones y continuidad
+# Frontend de Cyberdesk
 
-Fecha de implementación: 27 de octubre de 2026, America/Lima. Base de la reconstrucción: `master`, commit `10e8b96`. La entrega se versiona en `dev-v1` y se integra en `main`.
+## Estado vigente
 
-## Objetivo y supuestos
+La fase inicial, solo frontend, se publicó en `dev-v1` y se integró en `main` mediante `42110c0`. Esta evolución incorpora Spring Boot y PostgreSQL por solicitud del usuario. La identidad ficticia, los fixtures, el repositorio local y la función de restablecer demostración se retiraron de la operación de tickets. Los seis módulos de operación también usan la API, según la autorización posterior del usuario.
 
-El usuario solicitó reconstruir la app existente como ticketera propia del equipo de ciberseguridad, trabajando solo el frontend en este repositorio.
+El contrato y la operación actuales están en [BACKEND.md](BACKEND.md). No se importan automáticamente los antiguos datos de `cyberdesk.demo.v1`: carecen de identidad verificable y podrían haber sido modificados en el navegador. La aplicación no los borra ni los envía al servidor.
 
-La tarea principal es pasar de un reporte a un caso con contexto, prioridad, responsable, acciones documentadas y resultado. Se asume inicialmente una vista de analista. La identidad, los permisos, los acuerdos de atención y la taxonomía institucional deben definirse para el backend.
+## Estructura
 
-La identidad visual provisional se denomina **Cyberdesk**: superficies claras, navegación lateral, acento verde petróleo, tablas de trabajo y detalle bajo demanda. Las prioridades y estados siempre incluyen texto, además del color.
-
-## Decisiones técnicas
-
-| Decisión | Alternativas consideradas | Elección y motivo |
-| --- | --- | --- |
-| Framework | Conservar el framework o sustituirlo | Angular 22, TypeScript 6 y SCSS. La versión se actualizó por la solicitud de seguridad del usuario, con migraciones oficiales desde Angular 19. |
-| Componentes | Biblioteca completa o controles nativos con comportamiento accesible | Controles nativos y CDK 22 para foco. Se conserva el sistema visual y se actualiza PrimeIcons a la versión 8. |
-| Compilación | Compilador anterior o @angular/build | Migración oficial a @angular/build 22, retirando build-angular y su cadena de Webpack. |
-| Estado | Almacén global externo o estado Angular | Signals y computed en TicketStore, con estado de filtros en la URL. No se agregó otra biblioteca de estado. |
-| Persistencia del prototipo | Memoria o almacenamiento del navegador | localStorage versionado para probar la continuidad tras una recarga. Está aislado en TicketRepository y no representa almacenamiento multiusuario. |
-| Ejecución | Mantener SSR o frontend estático | Se retiró el servidor Express/SSR del esqueleto. La fase entrega una SPA y no implementa un backend. |
-| Gráficos | Dependencia de gráficos o SVG/CSS | SVG para la serie diaria y CSS para la distribución. Los valores proceden de los registros, sin tendencias inventadas. |
-| Recursos visuales | CDN o archivos locales | Inter procedente del frontend existente y PrimeIcons empaquetados localmente. Sin fuentes, imágenes ni telemetría remotas. |
-
-Versiones de esta revisión: Angular Core 22.2.3, CLI/build/CDK 22.2.4 y TypeScript 6.0.3. Entorno de ejecución de las verificaciones: Windows, Node 24.19.0, npm 11.17.0 y Chrome Headless 156. La compatibilidad de Node está declarada en package.json.
-
-La implementación inicial se contrastó con la documentación de Angular 19. La actualización usa las migraciones oficiales 19 → 20 → 21 → 22 y la [matriz de compatibilidad vigente](https://angular.dev/reference/versions). Las migraciones declararon ChangeDetectionStrategy.Eager para conservar el comportamiento anterior y se mantienen los diagnósticos estrictos. El informe de seguridad y las comprobaciones están en [ACTUALIZACION-DEPENDENCIAS.md](ACTUALIZACION-DEPENDENCIAS.md).
-
-## Responsabilidades
-
-| Ubicación | Responsabilidad |
+| Ruta | Responsabilidad |
 | --- | --- |
-| src/app/app.component.* | Navegación, búsqueda global, avisos locales, reloj y composición del espacio. |
-| src/app/overview/ | Resumen, cola priorizada, actividad y gráficos derivados. |
-| src/app/tickets/ticket.model.ts | Tipos, validación, estados, objetivos y escape de CSV. |
-| src/app/tickets/ticket.fixtures.ts | Escenarios sintéticos aislados del resto del producto. |
-| src/app/tickets/ticket.repository.ts | Lectura y escritura del snapshot local, validación de formato. |
-| src/app/tickets/ticket.store.ts | Registro, reglas del ciclo de vida, historial y estado derivado. |
-| src/app/tickets/tickets.component.* | Búsqueda, filtros compartibles por URL, ordenación, paginación y tablero. |
-| src/app/tickets/ticket-create.component.ts | Formulario tipado de registro y validación visible. |
-| src/app/tickets/ticket-detail.component.ts | Contexto, seguimiento y consulta del historial. |
-| src/app/tickets/ticket-export.ts | CSV descargable de los resultados y su historial. |
-| src/app/shared/ | Diálogo con foco e inert, etiquetas de estado y tabla reutilizada. |
-| src/app/workspace/ | Actividad, equipo y configuración local. |
-| src/styles/ | Tokens semánticos, disposición, controles y estilos de las vistas. |
+| `src/app/core` | Cliente HTTP, sesión, acceso y cambio obligatorio de contraseña |
+| `src/app/tickets/ticket.store.ts` | Signals de tickets, usuarios y totales; carga desde `/api/workspace` y escrituras confirmadas por la API |
+| `src/app/tickets/ticket.model.ts` | Contratos TypeScript y utilidades de presentación |
+| `src/app/tickets` | Bandeja, filtros en URL, paginación visual, tablero, creación y detalle |
+| `src/app/overview` | Totales y gráficos derivados de registros cargados |
+| `src/app/workspace` | Actividad, administración de equipo y configuración de cuenta |
+| `src/app/shared` | Diálogos accesibles, tabla y etiquetas |
+| `src/styles` | Tokens, estructura, componentes y acceso adaptable |
 
-Las rutas cargan las vistas de forma diferida. `/dashboard` conserva una redirección a `/overview`. La antigua autenticación con credenciales fijas y los roles de agente, empleado y mantenimiento se retiraron.
+## Integración
 
-## Contrato de datos actual
+1. El inicializador consulta `/api/csrf` y `/api/auth/session`.
+2. Sin sesión se presenta el acceso. Una contraseña temporal exige cambio antes de cargar el espacio.
+3. `TicketStore` obtiene un snapshot consistente de tickets, historial y usuarios.
+4. Crear y guardar esperan la confirmación del servidor. Un fallo no crea una copia local ni muestra éxito.
+5. Cada actualización envía la versión vista por el usuario. Un conflicto conserva el error para que se actualicen y revisen los cambios.
+6. Al cerrar sesión se limpian los tickets y usuarios cargados en memoria.
 
-`Ticket` reúne identificador, asunto, descripción, tipo, categoría, prioridad, estado, responsable, solicitante, correo, activo, indicadores, fechas de registro/actualización/objetivo/resolución y una lista de eventos.
+La cookie de sesión es HttpOnly; Angular no almacena tokens en localStorage. `HttpClient` usa la cookie CSRF `XSRF-TOKEN` con el encabezado `X-XSRF-TOKEN`. La API y el frontend comparten origen en el JAR; en desarrollo se usa `proxy.conf.json`.
 
-Cada `TicketEvent` contiene identificador, instante, actor, acción y detalle. Los campos temporales se guardan como cadenas ISO UTC; la presentación usa UTC−5. Las referencias se muestran como texto escapado, sin convertir indicadores en enlaces ni consultar reputación.
+El snapshot completo conserva los cálculos actuales de visión general y actividad. Es una decisión inicial para un equipo pequeño; no se ha medido un volumen de producción. La API también ofrece búsqueda y paginación en `/api/tickets`, para evolucionar esas pantallas a consultas remotas y agregados sin descargar todo el historial. No se presentan resultados parciales como totales completos.
 
-El snapshot tiene la forma `{ version: 1, tickets: Ticket[] }`. La lectura valida campos, enumeraciones, fechas, responsables, eventos, identificadores duplicados y límites. Si el contenido es incompatible, se informa del error, se permite una sesión con escenarios ficticios y no se sobrescribe silenciosamente el contenido anterior. Si una escritura falla, los cambios quedan en memoria y se muestra el aviso.
+## Interfaz y límites
 
-El almacenamiento es una implementación local concreta. Al incorporar transporte HTTP se deberán separar los comandos asíncronos de las reglas del prototipo, añadir estados de carga/error y reconciliar respuestas del servidor. No basta con reemplazar localStorage por fetch y conservar la autoridad en el navegador.
+### Apariencia
 
-## Ciclo de vida y trazabilidad
+El interruptor de sol/luna permite alternar entre modo claro y oscuro desde la barra superior o desde el acceso. Antes de elegir, se sigue el tema del sistema. La elección se conserva en este navegador bajo `cyberdesk.theme.v1` y se sincroniza entre pestañas; si el almacenamiento está bloqueado, el cambio funciona durante la sesión.
 
-| Estado actual | Transiciones admitidas |
-| --- | --- |
-| Nueva | En análisis |
-| En análisis | En espera, Resuelta |
-| En espera | En análisis, Resuelta |
-| Resuelta | En análisis, Cerrada |
-| Cerrada | En análisis |
+`ThemeService` controla la preferencia y `ThemeToggleComponent` comparte el control accesible, operable con teclado. El script local `public/theme-init.js` se carga antes del CSS para aplicar el tema guardado desde el inicio, compatible con la política `script-src 'self'`. Las paletas y los colores semánticos están en `_tokens.scss`; se aplican también a formularios, tablas, estados, diálogos y gráficos SVG.
 
-Se puede conservar el estado para cambiar responsable, prioridad o añadir una nota. Un guardado sin cambios se rechaza. Resolver o cerrar requiere una nota de al menos 12 caracteres. Reabrir conserva el historial y elimina la fecha de resolución vigente.
+Verificación: 23 pruebas del frontend aprobadas; recorrido visual de ambos temas en las pantallas de trabajo, detalle e historial, creación y acceso. Se comprobaron recarga, teclado, sincronización de pestañas, preferencia del sistema, almacenamiento bloqueado y anchos de 390 y 320 px con API simulada en un navegador aislado. La comprobación parcial de contraste de texto de las pantallas de trabajo no encontró pares bajo el umbral aplicado; no constituye una auditoría WCAG completa. Evidencia local en `output/playwright/theme-*`.
 
-Los cambios de estado, prioridad y responsable producen eventos separados. Las notas se añaden al historial. Cambiar la prioridad recalcula el objetivo desde el registro original: Crítica 4 h, Alta 12 h, Media 24 h y Baja 72 h. Estos valores son demostrativos y están visibles en Configuración.
+### Comportamiento del espacio
 
-El resumen cuenta activos excluyendo Resuelta y Cerrada. Los gráficos diarios agregan registros y fechas de resolución vigentes por día de Lima. Una reapertura elimina el caso de la serie de resoluciones vigentes, aunque la resolución anterior permanezca documentada en el historial.
+- Navegación, filtros y detalle conservan las rutas de la fase anterior.
+- Las asignaciones proceden de cuentas activas con rol de administrador o analista. Los usuarios inactivos permanecen visibles como referencia histórica.
+- El rol Consulta tiene lectura y exportación. Los controles de escritura se deshabilitan; la API vuelve a verificar el permiso.
+- El botón Actualizar consulta cambios de otros usuarios. No hay notificaciones push ni sincronización en tiempo real.
+- El historial muestra fechas de Lima; el CSV conserva UTC y agrega la versión del ticket.
+- Referencias e indicadores se muestran como texto escapado y no se abren automáticamente.
+- Los diálogos conservan gestión de foco, Escape, tabulación y restauración. El diseño incluye acceso y pantallas de trabajo para móvil.
+- La compilación de producción usa CSS externo, evitando el script de estilos críticos incompatible con `script-src 'self'`.
 
-## Estados de interfaz
+Las pruebas unitarias usan el [ejecutor Vitest de Angular](https://angular.dev/guide/testing); la verificación funcional del navegador complementa jsdom. La evidencia y las comprobaciones pendientes están en [BACKEND.md](BACKEND.md).
+## Operaciones conectadas a PostgreSQL
 
-- Formulario vacío o inválido: mensajes junto a los campos y resumen de error.
-- Sin resultados: estado vacío con posibilidad de limpiar filtros.
-- Ticket inexistente: diálogo con recuperación hacia la bandeja.
-- Fallo de almacenamiento: aviso persistente y conservación durante la sesión.
-- Restablecimiento: confirmación explícita; cancelar conserva los registros.
-- Datos largos: ajuste en contexto e indicadores; tabla con desplazamiento independiente.
-- Móvil: menú lateral bajo demanda y tabla desplazable con indicación visible.
-- Accesibilidad: controles semánticos, nombres accesibles, enlace de salto, foco visible, captura/restauración del foco e inert en diálogos, tabs con flechas, avisos de estado y tabla de datos del gráfico.
+Las rutas `/access`, `/applications`, `/tools`, `/endpoints`, `/contracts` y `/services` usan `OperationStore`, que carga `GET /api/operations`. El inventario real empieza vacío. No se envían fixtures ni datos antiguos de localStorage a la API. El token `OPERATIONS_API=false` existe exclusivamente para pruebas aisladas del prototipo; la aplicación usa el valor predeterminado `true`.
 
-No hay espera de red ni autenticación en esta fase; no se simulan spinners, fallos de API o autorización que el sistema todavía no produce.
+Las escrituras esperan una respuesta confirmada y envían la revisión leída. Durante una escritura se evita un segundo envío. Los formularios permanecen abiertos ante validaciones, fallos de red o conflictos; después de un 409 se debe actualizar y revisar antes de volver a guardar. El botón Actualizar vuelve a consultar el servidor y nunca borra datos. Al cambiar o cerrar sesión se limpia el estado y se ignoran respuestas tardías de la sesión anterior. El rol Consulta conserva lectura y exportación; la API aplica los mismos permisos.
 
-## Evidencia de verificación
+M01 permite registrar identidades inventariadas antes de asignarlas a grupos VPN. Estas identidades no crean cuentas de Cyberdesk. M02 conserva servidores, publicaciones y cada reporte de análisis con sus hallazgos y alcance. Dar de baja una aplicación no retira automáticamente sus publicaciones.
 
-| Comprobación | Evidencia y alcance |
-| --- | --- |
-| Compilación | npm.cmd run build; build de producción aprobado dentro de los presupuestos del repositorio. Bundle inicial con Angular 22: 454.41 kB, por debajo del aviso de 500 kB. |
-| Pruebas automáticas | npm.cmd run test:ci; 17 pruebas aprobadas en Chrome Headless. Cubren reglas, validación, historial, recuperación, snapshot y CSV. |
-| Registro | Formulario vacío rechazado; solicitud completa registrada con ID, responsable e indicadores. |
-| Seguimiento | Cambios de estado, prioridad y responsable y notas visibles en el historial. |
-| Resolución | Sin nota se rechaza; con nota se conserva el estado y el historial tras recargar. |
-| Bandeja | Búsqueda mediante escritura conserva foco y filtra; estado vacío, limpieza, paginación y cinco columnas del tablero comprobados. |
-| Exportación | CSV filtrado descargado y leído; conserva el ticket resuelto y ocho eventos del recorrido. |
-| Restablecimiento | Cancelar mantiene los registros; confirmar restaura los 18 escenarios iniciales. |
-| Recuperación | Ticket inexistente con retorno a la bandeja; snapshot dañado señalizado sin sobrescribir y recuperado mediante restablecimiento explícito. |
-| Vistas | Mis asignaciones, actividad y equipo abiertos durante el recorrido. |
-| Adaptación | Resumen y bandeja comprobados a 1440, 390 y 320 CSS px. Sin desbordamiento de página; la tabla conserva desplazamiento horizontal propio. |
-| Diálogos y teclado | Registro y detalle comprobados a 320 CSS px; tabs con flechas, Escape e inert/restauración del fondo verificados. |
-| Ejecución y red | Sin pageerror ni solicitudes HTTP externas durante el recorrido funcional comprobado. |
-| Revisión visual | Capturas locales inspeccionadas de resumen de escritorio, resumen móvil y detalle. Se corrigieron tipografía, contraste y desbordamientos detectados. |
-| Contraste parcial | Comprobación propia del texto HTML visible del resumen: sin pares de color bajo los umbrales evaluados tras las correcciones. No cubre todos los estados, contenido SVG, iconos ni el resto de WCAG. |
+CSV mantiene el análisis y la comparación en un Web Worker. Solo al confirmar XDR se envían las filas seleccionadas, sus celdas originales y el mapeo. El servidor vuelve a derivar los valores, valida referencias y cronología y aplica todo el lote en una transacción. La comparación VPN permanece de consulta. El historial persistido conserva los lotes XDR confirmados y sus observaciones; no se guarda el archivo CSV completo ni se conservan resultados VPN automáticamente.
 
-Los artefactos temporales están en `output/playwright/`, ignorado por Git. No se agregaron credenciales, datos institucionales ni una dependencia de Playwright a la aplicación.
+M04 conserva agentes y observaciones IP por momento. Las decisiones de revisión no depuran la consola. Gráficas por mes conserva un corte independiente, total declarado o selección de activos fuente+ID; el servidor deriva el conteo y la lista de equipos seleccionados. Importaciones posteriores no recalculan períodos existentes. Cero explícito y mes sin registro se presentan por separado.
 
-La comprobación de contraste de texto es parcial y no equivale a una auditoría WCAG completa. No se ha probado con lector de pantalla, usuarios reales, concurrencia multiusuario ni un backend. No se afirma una certificación de accesibilidad ni una mejora cuantificada de velocidad.
+M05 guarda proveedores, contratos, entregables, revisiones, informes y documentos. Los archivos se envían mediante multipart y se descargan desde una ruta autenticada como adjuntos. Cada nueva versión documental preserva la anterior. El límite técnico inicial es 8 MiB por archivo, visible en el formulario; no constituye una política de retención institucional.
 
-## Fases y siguiente paso
+M06 conserva URLs, responsables, intervalos y revisiones visuales. Las ventanas usan marcos aislados y cargan solo tras Iniciar; la recarga automática funciona con el módulo abierto y se pausa al ocultar la pestaña. La comprobación HTTP es una acción independiente: necesita destinos autorizados en el servidor y muestra estado HTTP, fecha y duración. Una carga de iframe, una revisión manual y una respuesta HEAD son evidencias diferentes. Las políticas de incrustación/autenticación del servicio pueden exigir abrirlo en pestaña. El CSP permite marcos HTTP/HTTPS sin relajar script-src, connect-src ni la protección de incrustación de Cyberdesk.
 
-1. **Frontend local implementado y verificado:** registro → asignación → investigación → resolución → historial, con vistas y exportación.
-2. **Backend pendiente:** acordar identidad y permisos, taxonomía y SLA; definir API, persistencia central y autoridad de las transiciones.
-3. **Integración pendiente:** transporte HTTP, carga/error/reintento, concurrencia y conflictos de edición, generación de ID y reloj del servidor, auditoría verificable y pruebas de contrato.
-4. **Capacidades posteriores:** adjuntos con controles de acceso y tratamiento seguro, notificaciones reales, búsqueda a escala y política de retención.
+Los formularios conservan ancho máximo de 560 px, márgenes de 24 px, altura máxima del 78 % (hasta 760 px), cabecera/acciones visibles y desplazamiento solo de campos. Foco, Escape, teclado y modos claro/oscuro se mantienen. Los estilos compartidos se cargan con los módulos para conservar el presupuesto inicial.
 
-Antes de usar datos reales: el servidor debe determinar actor, fechas, permisos y cambios admitidos; el navegador no puede ser la fuente de autoridad. No hay un backend ni una autenticación real implementados en esta entrega.
+El detalle de un ticket permite buscar y relacionar registros de estos módulos, indicando el motivo, y retirar o reactivar vínculos sin perder su historial. Cada registro muestra a su vez sus tickets relacionados. El rol Consulta solo puede leerlos. Reglas y rutas: [vínculos entre tickets y registros](BACKEND.md#vínculos-entre-tickets-y-registros).
 
-## Perfiles aplicados
-
-Se leyeron completos AI Dev Workspace 0.1.0 y Angular Cybersecurity Frontend Engineer 0.1.0, y las referencias de entregables y patrones de validación, desde la revisión `2c2f4a31917e77fa43dbc2587ed7eed12926935c` de [herramientas-de-IA](https://github.com/Aquatimez1991/herramientas-de-IA/tree/2c2f4a31917e77fa43dbc2587ed7eed12926935c). Se aplicaron como perfiles de trabajo; no se instalaron como servicios autónomos.
+El contrato HTTP y los límites operativos están en [BACKEND.md](BACKEND.md#operaciones-m01m06). La validación visual definitiva y las políticas de retención siguen pendientes del usuario.

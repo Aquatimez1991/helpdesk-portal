@@ -6,26 +6,19 @@ export type TicketStatus = typeof STATUSES[number];
 export type Priority = typeof PRIORITIES[number];
 export type TicketKind = typeof KINDS[number];
 export interface Analyst { id: string; name: string; initials: string; role: string; color: string; }
-export interface TicketEvent { id: string; at: string; actor: string; action: string; detail: string; }
+export interface TicketEvent { id: string; at: string; actorId?: string; actor: string; action: string; detail: string; }
 export interface Ticket {
   id: string; title: string; description: string; kind: TicketKind; category: string;
   priority: Priority; status: TicketStatus; assigneeId: string; requester: string;
   requesterEmail: string; asset: string; evidence: string; createdAt: string;
-  updatedAt: string; dueAt: string; resolvedAt: string | null; events: TicketEvent[];
+  updatedAt: string; dueAt: string; resolvedAt: string | null; version: number; events: TicketEvent[];
 }
 export interface TicketDraft {
   title: string; description: string; kind: TicketKind; category: string;
   priority: Priority; assigneeId: string; requester: string; requesterEmail: string;
   asset: string; evidence: string;
 }
-export interface TicketUpdate { status: TicketStatus; priority: Priority; assigneeId: string; note: string; }
-export const ANALYSTS: Analyst[] = [
-  { id: 'ana', name: 'Ana Torres', initials: 'AT', role: 'Analista de ciberseguridad', color: 'teal' },
-  { id: 'diego', name: 'Diego Mendoza', initials: 'DM', role: 'Respuesta a incidentes', color: 'blue' },
-  { id: 'lucia', name: 'Lucía Ramírez', initials: 'LR', role: 'Identidad y accesos', color: 'purple' },
-  { id: 'carlos', name: 'Carlos Vega', initials: 'CV', role: 'Seguridad de infraestructura', color: 'amber' },
-];
-export const CURRENT_ANALYST = ANALYSTS[0];
+export interface TicketUpdate { status: TicketStatus; priority: Priority; assigneeId: string; note: string; version?: number; }
 export const PRIORITY_HOURS: Record<Priority, number> = { 'Crítica': 4, Alta: 12, Media: 24, Baja: 72 };
 export const PRIORITY_ORDER: Record<Priority, number> = { 'Crítica': 0, Alta: 1, Media: 2, Baja: 3 };
 export const isActive = (ticket: Ticket): boolean => !['Resuelta', 'Cerrada'].includes(ticket.status);
@@ -45,7 +38,6 @@ export function validateDraft(draft: TicketDraft): string | null {
   if (!KINDS.includes(draft.kind) || !PRIORITIES.includes(draft.priority) || !CATEGORIES.includes(draft.category as typeof CATEGORIES[number])) return 'Selecciona un tipo, categoría y prioridad válidos.';
   if (draft.requester.trim().length < 2 || draft.requester.length > 100) return 'Indica el nombre del solicitante (2 a 100 caracteres).';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.requesterEmail) || draft.requesterEmail.length > 254) return 'Ingresa un correo electrónico válido.';
-  if (draft.assigneeId && !ANALYSTS.some(a => a.id === draft.assigneeId)) return 'Selecciona un responsable válido.';
   if (draft.asset.length > 200 || draft.evidence.length > 2000) return 'El activo o la evidencia supera el tamaño permitido.';
   return null;
 }

@@ -8,12 +8,12 @@ import { TicketStore } from '../tickets/ticket.store';
     <div class="chart-legend"><span><i class="legend-line teal"></i>Registrados <strong>{{ totalCreated() }}</strong></span><span><i class="legend-line blue"></i>Resueltos <strong>{{ totalResolved() }}</strong></span></div>
     <div class="line-chart">
       <svg viewBox="0 0 700 204" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Actividad diaria de tickets</title><desc id="chart-desc">{{ totalCreated() }} registros y {{ totalResolved() }} resoluciones en {{ days() }} días. Consulta la tabla de datos bajo el gráfico para el detalle.</desc>
-      <defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#0d9488" stop-opacity=".14"/><stop offset="100%" stop-color="#0d9488" stop-opacity="0"/></linearGradient></defs>
-      @for (step of [0, 1, 2, 3]; track step) {<line x1="32" x2="680" [attr.y1]="18 + step * 47" [attr.y2]="18 + step * 47" stroke="#e9edf1" stroke-dasharray="4 5"/><text x="14" [attr.y]="22 + step * 47" class="chart-axis" text-anchor="middle">{{ max() - step * max() / 3 }}</text>}
+      <defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--chart-teal)" stop-opacity=".14"/><stop offset="100%" stop-color="var(--chart-teal)" stop-opacity="0"/></linearGradient></defs>
+      @for (step of [0, 1, 2, 3]; track step) {<line x1="32" x2="680" [attr.y1]="18 + step * 47" [attr.y2]="18 + step * 47" stroke="var(--line)" stroke-dasharray="4 5"/><text x="14" [attr.y]="22 + step * 47" class="chart-axis" text-anchor="middle">{{ max() - step * max() / 3 }}</text>}
       <path [attr.d]="area()" fill="url(#chart-fill)" />
-      <polyline [attr.points]="points('created')" fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline [attr.points]="points('resolved')" fill="none" stroke="#7188da" stroke-width="2.3" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
-      @for (d of data(); track d.key; let i = $index) {<circle [attr.cx]="x(i)" [attr.cy]="y(d.created)" r="3.6" fill="#fff" stroke="#0d9488" stroke-width="2"><title>{{ d.label }}: {{ d.created }} registrados, {{ d.resolved }} resueltos</title></circle>@if (days() === 7 || i % 2 === 0 || i === days() - 1) {<text [attr.x]="x(i)" y="192" class="chart-axis" text-anchor="middle">{{ d.label }}</text>}}
+      <polyline [attr.points]="points('created')" fill="none" stroke="var(--chart-teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline [attr.points]="points('resolved')" fill="none" stroke="var(--chart-blue)" stroke-width="2.3" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+      @for (d of data(); track d.key; let i = $index) {<circle [attr.cx]="x(i)" [attr.cy]="y(d.created)" r="3.6" fill="var(--surface)" stroke="var(--chart-teal)" stroke-width="2"><title>{{ d.label }}: {{ d.created }} registrados, {{ d.resolved }} resueltos</title></circle>@if (days() === 7 || i % 2 === 0 || i === days() - 1) {<text [attr.x]="x(i)" y="192" class="chart-axis" text-anchor="middle">{{ d.label }}</text>}}
       </svg>
     </div>
     <details class="chart-data"><summary>Ver datos del gráfico</summary><table><thead><tr><th>Día (Lima)</th><th>Registrados</th><th>Resueltos</th></tr></thead><tbody>@for (d of data(); track d.key) {<tr><td>{{ d.label }}</td><td>{{ d.created }}</td><td>{{ d.resolved }}</td></tr>}</tbody></table></details>`,

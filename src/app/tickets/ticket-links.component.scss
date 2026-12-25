@@ -1,0 +1,17 @@
+:host { display: block; min-width: 0; }
+.record-links { padding: 20px; border-block: 1px solid var(--line); }
+.links-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.links-heading h3 { margin: 0; }
+.links-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.links-list li { display: grid; gap: 7px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; overflow-wrap: anywhere; }
+.links-list small, .links-options small { display: block; color: var(--muted); }
+.links-list p { margin: 0; }
+.links-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.links-check input { width: auto; }
+.links-form { display: grid; gap: 12px; padding: 14px; margin-top: 12px; background: var(--surface-soft); border-radius: 9px; }
+.links-form label { display: grid; gap: 6px; }
+.links-form input, .links-form select, .links-form textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.links-options { display: grid; gap: 6px; max-height: 260px; overflow-y: auto; }
+.links-options button { padding: 10px; text-align: left; border: 1px solid var(--control-border); background: var(--surface); color: var(--ink); border-radius: 7px; overflow-wrap: anywhere; }
+.links-options button.selected { border-color: var(--primary); background: var(--mint); }
+@media(max-width: 480px) { .record-links { padding: 14px; } .links-form { padding: 10px; } }

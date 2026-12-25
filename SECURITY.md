@@ -1,21 +1,22 @@
-# Security Policy
+# Política de seguridad
 
-## Supported Versions
+## Versiones con mantenimiento
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Cyberdesk no publica versiones numeradas. Las correcciones de seguridad se aplican sobre la rama `main`. Las ramas anteriores a la incorporación del backend, incluida `master`, no reciben correcciones.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Informar de una vulnerabilidad
 
-## Reporting a Vulnerability
+No publiques los detalles en un issue, un pull request ni una discusión.
 
-Use this section to tell people how to report a vulnerability.
+1. Usa **Security → Report a vulnerability** en este repositorio, si la opción está disponible.
+2. Si no aparece, abre un issue que solo pida un canal privado de contacto, sin describir el problema.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Incluye en el informe privado el componente afectado, los pasos para reproducirlo, el efecto observado y el commit revisado. Usa datos sintéticos: no adjuntes contraseñas, sesiones, respaldos ni información real de personas o sistemas.
+
+Este es un proyecto sin guardia permanente y no compromete un plazo de respuesta.
+
+## Alcance
+
+Interesan especialmente los fallos de autenticación, permisos por rol, CSRF, exposición de datos o documentos, alteración del historial y el uso de las comprobaciones HTTP de servicios para alcanzar destinos no autorizados.
+
+Prueba únicamente en una instalación propia. El diseño de seguridad y sus límites conocidos están en [docs/BACKEND.md](docs/BACKEND.md) y [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).

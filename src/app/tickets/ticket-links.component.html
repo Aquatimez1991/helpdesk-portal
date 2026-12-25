@@ -1,0 +1,36 @@
+<section class="record-links" aria-label="Registros relacionados con el ticket">
+  <div class="links-heading"><h3>Registros relacionados</h3><button type="button" class="text-button" [disabled]="busy() || store.loading()" (click)="refresh()">Actualizar ticket y vínculos</button></div>
+  <p class="muted">Relaciones explícitas con el inventario. Vincular no concede accesos ni modifica el registro de origen.</p>
+  <label class="links-check"><input type="checkbox" [checked]="retired()" (change)="retired.set($any($event.target).checked);page.set(1)">Incluir vínculos retirados</label>
+  @if (loading()) {<p role="status">Cargando vínculos…</p>}
+  @if (loadError()) {<p class="inline-error" role="alert">{{ loadError() }}</p>}
+  <ul class="links-list">@for (link of links()?.items ?? []; track link.record.kind + ':' + link.record.id) {
+    <li><div class="links-heading"><span class="category-tag">{{ kindLabel(link.record.kind) }}</span><span>{{ link.active ? 'Vigente' : 'Retirado' }}</span></div>
+      <a class="text-link" [routerLink]="location(link.record).path" [queryParams]="location(link.record).queryParams">{{ link.record.label }} <i class="pi pi-arrow-up-right" aria-hidden="true"></i></a>
+      <small>{{ link.record.id }} · {{ link.record.detail }}</small><p class="preserve-lines">{{ link.reason }}</p>
+      <small>{{ link.actor }} · {{ link.at | date:'dd/MM/yyyy HH:mm':'-0500' }} · Lima</small>
+      @if (link.active && session.canWrite()) {<button type="button" class="text-button" [disabled]="busy()" (click)="remove(link.record)">Retirar vínculo con {{ link.record.label }}</button>}
+    </li>
+  } @empty { @if (!loading() && !loadError()) {<li>No hay vínculos para esta vista.</li>} }</ul>
+  @if (pages() > 1 || page() > 1) {<div class="links-heading"><button type="button" class="button secondary" [disabled]="page() <= 1" (click)="page.set(page()-1)">Anterior</button><span>{{ page() }} / {{ pages() }}</span><button type="button" class="button secondary" [disabled]="page() >= pages()" (click)="page.set(page()+1)">Siguiente</button></div>}
+  @if (session.canWrite() && !adding() && !removing()) {<button type="button" class="button secondary" [disabled]="loading() || !!loadError()" (click)="start()">Relacionar registro</button>}
+  @if (adding() || removing()) {
+    <form class="links-form" (submit)="$event.preventDefault(); save()">
+      @if (adding()) {
+        <label>Tipo de registro<select [value]="kind()" (change)="selectKind($any($event.target).value)" name="recordKind" [disabled]="busy()">@for (choice of kinds; track choice.value) {<option [value]="choice.value" [selected]="choice.value === kind()">{{ choice.label }}</option>}</select></label>
+        <label>Buscar registro<input type="search" maxlength="200" [value]="query()" (input)="search($any($event.target).value)" name="recordQuery" [disabled]="busy()" placeholder="Nombre, usuario, referencia o identificador"></label>
+        @if (searching()) {<p role="status">Buscando registros…</p>}
+        @if (searchError()) {<p class="inline-error" role="alert">{{ searchError() }}</p>}
+        <div class="links-options" aria-label="Resultados de registros">@for (record of options()?.items ?? []; track record.id) {
+          <button type="button" [class.selected]="chosen()?.id === record.id" [attr.aria-pressed]="chosen()?.id === record.id" [disabled]="busy()" (click)="chosen.set(record)"><strong>{{ record.label }}</strong><small>{{ record.id }} · {{ record.detail }}</small></button>
+        } @empty { @if (!searching() && !searchError()) {<p>Sin registros para esta búsqueda.</p>} }</div>
+        @if (optionPages() > 1) {<div class="links-heading"><button type="button" class="text-button" [disabled]="optionPage() <= 1" (click)="optionPage.set(optionPage()-1)">Registros anteriores</button><span>{{ optionPage() }} / {{ optionPages() }}</span><button type="button" class="text-button" [disabled]="optionPage() >= optionPages()" (click)="optionPage.set(optionPage()+1)">Más registros</button></div>}
+        @if (chosen(); as record) {<p role="status">Seleccionado: <strong>{{ record.label }}</strong> · {{ record.id }}</p>}
+      } @else {<p>Retirar la relación con <strong>{{ removing()!.label }}</strong>. Los antecedentes se conservan en Trazabilidad.</p>}
+      <label>Motivo del vínculo o retiro<textarea name="linkReason" rows="3" required minlength="8" maxlength="1000" [value]="reason()" (input)="reason.set($any($event.target).value)" [disabled]="busy()"></textarea></label>
+      @if (error()) {<p class="inline-error" role="alert">{{ error() }}</p>}
+      <div class="links-heading"><button type="submit" class="button primary" [disabled]="busy() || !session.canWrite() || !(chosen() || removing()) || reason().trim().length < 8">{{ busy() ? 'Guardando…' : removing() ? 'Confirmar retiro' : 'Guardar vínculo' }}</button><button type="button" class="button secondary" [disabled]="busy()" (click)="cancel()">Cancelar</button></div>
+    </form>
+  }
+  <p class="muted">Cada alta, retiro o reactivación queda en la trazabilidad del ticket con usuario, fecha y motivo.</p>
+</section>

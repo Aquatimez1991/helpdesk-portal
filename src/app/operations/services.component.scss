@@ -1,0 +1,14 @@
+:host { display:block; min-width:0; }
+.service-toolbar { padding:0; margin-bottom:20px; }
+.service-settings { margin-bottom:18px; }
+.service-settings .operation-filters { border:0; align-items:end; }
+.service-settings > p { padding:0 20px 17px; color:var(--muted); font-size:11px; }
+.service-explanation { display:flex; gap:12px; align-items:flex-start; padding:13px 0 22px; color:var(--muted); font-size:12px; }
+.service-explanation > .pi { margin-top:4px; flex-shrink:0; }
+.services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:20px; align-items:start; }
+.service-history { margin-top:24px; padding:22px; }
+.service-history > label { display:flex; flex-direction:column; gap:10px; max-width:500px; color:var(--muted); font-size:11px; }
+.service-history select { border:1px solid var(--control-border); border-radius:6px; padding:10px; background:var(--surface); color:var(--ink); }
+.service-history h2 { margin:20px 0 10px; }
+.service-history p { color:var(--muted); font-size:12px; margin-bottom:20px; }
+.service-history app-operation-trace { display:block; margin-top:20px; }

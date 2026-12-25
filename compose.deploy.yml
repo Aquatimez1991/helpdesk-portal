@@ -1,0 +1,120 @@
+name: cyberdesk-deploy
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cyberdesk
+      POSTGRES_USER: cyberdesk_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/owner_password
+      APP_DB_PASSWORD_FILE: /run/secrets/app_password
+    secrets: [owner_password, app_password]
+    volumes:
+      - data:/var/lib/postgresql
+      - ./backend/docker/init-app-user.sh:/docker-entrypoint-initdb.d/01-app-user.sh:ro
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U cyberdesk_owner -d cyberdesk']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    logging: &logging
+      driver: json-file
+      options: { max-size: '10m', max-file: '3' }
+  app:
+    image: cyberdesk:local
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=128m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/secrets/
+      DB_URL: jdbc:postgresql://db:5432/cyberdesk
+      DB_USER: cyberdesk_app
+      DB_OWNER: cyberdesk_owner
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8081
+      SESSION_COOKIE_SECURE: 'true'
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      BOOTSTRAP_EMAIL: ${CYBERDESK_BOOTSTRAP_EMAIL:-admin@cyberdesk.local}
+      BOOTSTRAP_NAME: ${CYBERDESK_BOOTSTRAP_NAME:-Administrador local}
+      SERVICE_PROBE_TARGETS: ${SERVICE_PROBE_TARGETS:-}
+    secrets:
+      - source: owner_password
+        target: spring.flyway.password
+      - source: app_password
+        target: spring.datasource.password
+      - source: bootstrap_password
+        target: cyberdesk.bootstrap.password
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [database, proxy]
+    logging: *logging
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      CYBERDESK_HOST: ${CYBERDESK_HOST:-localhost}
+      CYBERDESK_TLS: ${CYBERDESK_TLS:-internal}
+    ports: ['${CYBERDESK_BIND_ADDRESS:-127.0.0.1}:${CYBERDESK_HTTPS_PORT:-8443}:443']
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - ${CYBERDESK_TLS_DIRECTORY:-./output/deployment/tls}:/etc/cyberdesk/tls:ro
+    depends_on:
+      app: { condition: service_healthy }
+    networks: [proxy]
+    logging: *logging
+  backup:
+    image: postgres:18
+    user: '${CYBERDESK_BACKUP_UID:-0}:${CYBERDESK_BACKUP_GID:-0}'
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=64m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PGHOST: db
+      PGDATABASE: cyberdesk
+      PGUSER: cyberdesk_owner
+      PGCONNECT_TIMEOUT: 5
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+    secrets: [owner_password]
+    entrypoint: [sh, /opt/cyberdesk/backup-loop.sh]
+    volumes:
+      - ./deploy/backup-loop.sh:/opt/cyberdesk/backup-loop.sh:ro
+      - ./deploy/backup-health.sh:/opt/cyberdesk/backup-health.sh:ro
+      - ${CYBERDESK_BACKUP_DIRECTORY:?Configura un directorio para respaldos}:/backups
+    depends_on:
+      app: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, sh, /opt/cyberdesk/backup-health.sh]
+      interval: 60s
+      timeout: 5s
+      start_period: 120s
+      retries: 3
+    networks: [database]
+    logging: *logging
+secrets:
+  owner_password:
+    file: ${CYBERDESK_SECRET_DIRECTORY:?Ejecuta deploy:setup}/owner_password
+  app_password:
+    file: ${CYBERDESK_SECRET_DIRECTORY:?Ejecuta deploy:setup}/app_password
+  bootstrap_password:
+    file: ${CYBERDESK_SECRET_DIRECTORY:?Ejecuta deploy:setup}/bootstrap_password
+volumes:
+  # Un volumen externo no es eliminado por compose down -v y no se crea silenciosamente.
+  data:
+    external: true
+    name: ${CYBERDESK_DATA_VOLUME:?Selecciona expresamente el volumen persistente}
+  caddy_data:
+  caddy_config:
+networks:
+  database:
+    internal: true
+  proxy:

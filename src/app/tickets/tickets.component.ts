@@ -7,7 +7,7 @@ import { TicketTableComponent } from '../shared/ticket-table.component';
 import { TicketDetailComponent } from './ticket-detail.component';
 import { BadgeComponent } from '../shared/badge.component';
 import { DialogComponent } from '../shared/dialog.component';
-import { CURRENT_ANALYST, PRIORITIES, STATUSES, PRIORITY_ORDER, Ticket, isActive, slaLabel } from './ticket.model';
+import { PRIORITIES, STATUSES, PRIORITY_ORDER, Ticket, isActive, slaLabel } from './ticket.model';
 import { downloadTickets } from './ticket-export';
 
 @Component({
@@ -28,12 +28,12 @@ export class TicketsComponent {
   readonly mode = signal<'list' | 'board'>('list');
   readonly columns = ['Nueva', 'En análisis', 'En espera', 'Resuelta', 'Cerrada'] as const;
   readonly selected = computed(() => this.store.find(this.path().get('id') ?? ''));
-  readonly hasMissing = computed(() => !!this.path().get('id') && !this.selected());
+  readonly hasMissing = computed(() => !this.store.loading() && !this.store.storageError() && !!this.path().get('id') && !this.selected());
   readonly filtered = computed(() => {
     const p = this.params();
     const q = (p.get('q') ?? '').toLocaleLowerCase('es').trim();
     return this.store.tickets().filter(t => {
-      if (this.mine && t.assigneeId !== CURRENT_ANALYST.id) return false;
+      if (this.mine && t.assigneeId !== this.store.current()?.id) return false;
       if (p.get('kind') && t.kind !== p.get('kind')) return false;
       if (p.get('priority') && t.priority !== p.get('priority')) return false;
       if (p.get('status') && t.status !== p.get('status')) return false;
@@ -52,10 +52,10 @@ export class TicketsComponent {
   readonly first = computed(() => this.filtered().length ? (this.page() - 1) * 8 + 1 : 0);
   readonly last = computed(() => Math.min(this.page() * 8, this.filtered().length));
   readonly slaLabel = slaLabel;
-  count(kind: string) { return this.store.tickets().filter(t => (!this.mine || t.assigneeId === CURRENT_ANALYST.id) && (!kind || t.kind === kind)).length; }
+  count(kind: string) { return this.store.tickets().filter(t => (!this.mine || t.assigneeId === this.store.current()?.id) && (!kind || t.kind === kind)).length; }
   setFilter(key: string, value: string | number) { void this.router.navigate([], { relativeTo: this.route, queryParams: { [key]: value || null, ...(key === 'page' ? {} : { page: null }) }, queryParamsHandling: 'merge', replaceUrl: key === 'q' }); }
   clear() { void this.router.navigate([], { relativeTo: this.route, queryParams: {} }); }
   closeDetail() { void this.router.navigate(['/tickets'], { queryParams: this.route.snapshot.queryParams }); }
   columnTickets(status: string): Ticket[] { return this.filtered().filter(t => t.status === status); }
-  export() { downloadTickets(this.filtered()); this.store.toast.set(`Se exportaron ${this.filtered().length} tickets con su historial local.`); }
+  export() { downloadTickets(this.filtered(), this.store.users()); this.store.toast.set(`Se exportaron ${this.filtered().length} tickets con su historial.`); }
 }

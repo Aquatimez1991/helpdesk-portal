@@ -1,0 +1,37 @@
+name: cyberdesk
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: cyberdesk
+      POSTGRES_USER: cyberdesk_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecuta npm run setup:local}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Ejecuta npm run setup:local}
+    ports: ["127.0.0.1:54320:5432"]
+    volumes:
+      - cyberdesk_data:/var/lib/postgresql
+      - ./backend/docker/init-app-user.sh:/docker-entrypoint-initdb.d/01-app-user.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cyberdesk_owner -d cyberdesk"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  db-test:
+    image: postgres:18
+    profiles: ["test"]
+    environment:
+      POSTGRES_DB: cyberdesk_test
+      POSTGRES_USER: cyberdesk_owner
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:?Ejecuta npm run setup:local}
+      APP_DB_PASSWORD: ${TEST_APP_DB_PASSWORD:?Ejecuta npm run setup:local}
+    ports: ["127.0.0.1:54321:5432"]
+    tmpfs: ["/var/lib/postgresql"]
+    volumes:
+      - ./backend/docker/init-app-user.sh:/docker-entrypoint-initdb.d/01-app-user.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cyberdesk_owner -d cyberdesk_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  cyberdesk_data:

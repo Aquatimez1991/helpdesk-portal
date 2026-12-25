@@ -1,0 +1,10 @@
+.operation-editor-backdrop { align-items: center; padding: 24px; overflow: hidden; }
+.operation-editor { width: min(560px, 100%); max-width: 100%; max-height: min(78dvh, 760px); display: flex; flex-direction: column; overflow: hidden; background: var(--surface); margin: 0; }
+.operation-editor .panel-heading { flex-shrink: 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+.operation-editor .panel-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.operation-editor .panel-heading > button { flex-shrink: 0; }
+.operation-form { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.operation-form-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.operation-editor .operation-editor-actions { flex-shrink: 0; justify-content: flex-end; margin: 0; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--surface); }
+.operation-form small { color: var(--muted); font-weight: 400; line-height: 1.6; }
+@media (max-width: 480px) { .operation-form-body { padding: 18px 20px; } .operation-editor .operation-editor-actions { padding: 14px 20px; gap: 8px; } .operation-editor-actions > .button { white-space: normal; flex: 1 1 110px; } }

@@ -1,5 +1,35 @@
 # Actualización de Angular y dependencias
 
+## Revisión del 25 de diciembre de 2026
+
+La auditoría señalaba siete avisos nuevos (dos críticos, dos altos y tres moderados), en Vite 8.3.0–8.3.6, parse5, domutils, css-what, semver y paquetes que dependen de ellos. El override que fijaba Vite 8.3.5 mantenía una versión afectada: **se retiró**, porque las versiones actuales ya resuelven una corregida.
+
+| Componente | Antes | Ahora |
+| --- | --- | --- |
+| Angular | 22.2.3 | 22.3.4 |
+| Angular CLI y build | 22.2.4 | 22.3.2 |
+| Angular CDK | 22.2.4 | 22.3.5 |
+| Vitest | 5.0.5 | 5.1.2 |
+| PrimeIcons | 8.0.2 | 8.1.0 |
+
+También se actualizaron tslib, zone.js y los tipos de Node dentro de su versión mayor. Resultado: **cero vulnerabilidades npm**, 87 pruebas de Angular y 41 pruebas HTTP con PostgreSQL aprobadas, y compilación correcta. La carga inicial pasó de 499,76 kB a 509,01 kB y supera el aviso de 500 kB, sin llegar al límite de error de 1 MB. No se repitieron los recorridos de navegador ni la consulta a OSV de Maven.
+
+Las secciones siguientes describen revisiones anteriores.
+
+## Revisión al integrar el backend: 1 de noviembre de 2026
+
+La migración de Angular documentada más abajo es la evidencia histórica de la primera entrega. Al crear el backend se mantuvieron Angular 22.2.3 y CLI/build/CDK 22.2.4, y se volvió a consultar la auditoría.
+
+El árbol anterior presentó ocho avisos moderados en la cadena de Karma por [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), publicado después de la revisión original. Forzar minimatch 11 sobre consumidores de su API antigua habría roto la compatibilidad. Se retiraron Karma, Jasmine, sus adaptadores e istanbul-lib-instrument, y se configuró el [ejecutor Vitest de Angular](https://angular.dev/guide/testing/migrating-to-vitest).
+
+Versiones actuales: **Vitest 5.0.5 y jsdom 30.1.3**, compatibles con los peers de `@angular/build@22.2.4` y el Node 24.19.0 instalado. Las 23 pruebas actuales pasaron con Vitest. La guía identifica la migración de proyectos existentes como experimental; se verificaron la compilación y los escenarios del proyecto. Los flujos de navegador se comprueban por separado con Playwright.
+
+La instalación eliminó 184 paquetes, añadió 52 y dejó 313 paquetes auditados: **cero vulnerabilidades npm**. No se ejecutó `npm audit fix --force`. Se mantiene el override de Vite descrito abajo.
+
+El backend usa Spring Boot 4.1.2 y sus versiones administradas. Una consulta a OSV revisó 70 coordenadas Maven de compilación/ejecución y no devolvió avisos conocidos para esas versiones. Esta comprobación no cubre dependencias de pruebas, plugins Maven, imágenes del sistema ni una revisión integral de seguridad. Evidencia local: `output/maven-osv-result.json`; los resultados de npm y las pruebas están en `output/`.
+
+## Evidencia histórica de la actualización inicial
+
 Fecha de verificación: 27 de octubre de 2026 (America/Lima).
 
 Se actualizó el frontend de Cyberdesk por avisos de seguridad y fin de soporte de Angular 19. Los cambios anteriores de la reconstrucción se conservaron. La entrega se versiona junto al frontend en `dev-v1` y se integra en `main`.

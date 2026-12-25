@@ -1,0 +1,14 @@
+{
+    # El administrador distribuye la CA por un canal institucional; nunca desde la app.
+    skip_install_trust
+    admin off
+}
+https://{$CYBERDESK_HOST} {
+    tls {$CYBERDESK_TLS}
+    reverse_proxy app:8081 {
+        # Reemplaza valores de origen suministrados por el cliente.
+        header_up X-Forwarded-For {http.request.remote.host}
+        header_up X-Forwarded-Proto https
+        header_up X-Forwarded-Host {http.request.host}
+    }
+}

@@ -1,0 +1,29 @@
+import { TestBed } from '@angular/core/testing';
+import { ApiClient } from '../core/api-client';
+import { SessionState, WorkspaceUser } from '../core/session-state';
+import { OperationStore } from './operation.store';
+import { PrototypeData } from './operation.model';
+import { Supplier } from './contract.model';
+
+const user:WorkspaceUser={id:'analyst-1',name:'Analista',email:'analyst@example.test',role:'ANALYST',active:true,mustChangePassword:false,initials:'AN',color:'teal'};
+const empty=():PrototypeData=>({identities:[],groups:[],access:[],servers:[],applications:[],endpoints:[],suppliers:[],contracts:[],xdrMonths:[],services:[]});
+const supplier:Supplier={id:'client-temporary-id',name:'Proveedor',reference:'REF-1',contact:'',email:'',service:'SOC',events:[]};
+const snapshot=(revision=10,data=empty())=>({data,revision,batches:[]});
+async function settle(){TestBed.tick();await Promise.resolve();await Promise.resolve();TestBed.tick();}
+describe('Operations backed by confirmed API writes',()=>{
+  let api:{request:ReturnType<typeof vi.fn>;blob:ReturnType<typeof vi.fn>};let store:OperationStore;let session:SessionState;
+  beforeEach(async()=>{api={request:vi.fn().mockResolvedValue(snapshot()),blob:vi.fn()};TestBed.configureTestingModule({providers:[{provide:ApiClient,useValue:api}]});session=TestBed.inject(SessionState);session.user.set(user);store=TestBed.inject(OperationStore);await settle();});
+  it('starts with an empty server inventory and does not promote prototype fixtures',()=>{expect(store.backend).toBe(true);expect(store.loaded()).toBe(true);expect(store.endpoints()).toEqual([]);expect(store.services()).toEqual([]);expect(store.identities()).toEqual([]);expect(api.request).toHaveBeenCalledWith('GET','/operations');});
+  it('waits for confirmation and sends revision without client IDs or history',async()=>{
+    let confirm!:(value:unknown)=>void;api.request.mockReturnValue(new Promise(resolve=>confirm=resolve));const write=store.saveSupplier(supplier,'Registro de proveedor');expect(store.busy()).toBe(true);expect(store.suppliers()).toEqual([]);
+    expect(api.request).toHaveBeenLastCalledWith('POST','/operations/commands',{type:'saveSupplier',id:'',parentId:'',reason:'Registro de proveedor',version:10,data:{name:'Proveedor',reference:'REF-1',contact:'',email:'',service:'SOC'}});
+    confirm(snapshot(11,{...empty(),suppliers:[{...supplier,id:'server-id'}]}));await write;expect(store.suppliers()[0].id).toBe('server-id');expect(store.revision()).toBe(11);expect(store.busy()).toBe(false);
+  });
+  it('preserves existing data on network failure and revision conflict without local success',async()=>{for(const message of ['Sin conexión','Otra persona actualizó los módulos']){api.request.mockRejectedValue(new Error(message));await expect(store.saveSupplier(supplier,'Registro de proveedor')).rejects.toThrow(message);expect(store.suppliers()).toEqual([]);expect(store.revision()).toBe(10);expect(store.message()).toBe('');expect(store.busy()).toBe(false);}});
+  it('rejects double submissions while the first command is pending',async()=>{let confirm!:(value:unknown)=>void;api.request.mockReturnValue(new Promise(resolve=>confirm=resolve));const write=store.saveSupplier(supplier,'Registro de proveedor');await expect(store.saveSupplier(supplier,'Segundo registro')).rejects.toThrow(/Espera/);confirm(snapshot(11));await write;});
+  it('clears module data on logout and ignores a late successful response',async()=>{let confirm!:(value:unknown)=>void;api.request.mockReturnValue(new Promise(resolve=>confirm=resolve));const write=store.saveSupplier(supplier,'Registro de proveedor');session.user.set(null);await settle();confirm(snapshot(11,{...empty(),suppliers:[supplier]}));await write;expect(store.suppliers()).toEqual([]);expect(store.loaded()).toBe(false);});
+  it('blocks writes for consultation accounts and does not load business data during initial password change',async()=>{session.user.set({...user,role:'VIEWER'});await settle();expect(store.canWrite()).toBe(false);await expect(store.saveSupplier(supplier,'Registro de proveedor')).rejects.toThrow(/permisos/);api.request.mockClear();session.user.set({...user,mustChangePassword:true});await settle();expect(api.request).not.toHaveBeenCalled();expect(store.loaded()).toBe(false);});
+  it('sends document uploads as multipart and leaves server metadata to the API',async()=>{api.request.mockResolvedValue(snapshot(11));const file=new File(['contenido'],'reporte.txt',{type:'text/plain'});await store.addContractDocument('contract-1',{id:'temporary',title:'Reporte',kind:'Otro',version:'1',supersedesId:'',reference:'',issuedAt:'',author:'Proveedor',deliverableId:'',reportId:'',fileName:'forged',bytes:999,mime:'forged'},'Adjuntar evidencia',file);const call=api.request.mock.calls.at(-1)!;expect(call[1]).toBe('/operations/documents');const form=call[2] as FormData;expect(form.get('file')).toBeInstanceOf(File);const command=JSON.parse(form.get('command') as string);expect(command.parentId).toBe('contract-1');expect(command.data.fileName).toBeUndefined();expect(command.data.bytes).toBeUndefined();});
+  it('refreshes from the server without a reset or deletion command',async()=>{api.request.mockClear();api.request.mockResolvedValue(snapshot(12));store.reset();await settle();expect(api.request).toHaveBeenCalledExactlyOnceWith('GET','/operations');expect(store.revision()).toBe(12);});
+  it('preserves deliverable observations as domain text rather than removing them as child history',async()=>{api.request.mockResolvedValue(snapshot(11));await store.saveDeliverable('contract-1',{id:'new',name:'Informe',description:'',owner:'Proveedor',dueAt:'',receivedAt:'2026-11-04',status:'Observado',reviewer:'Revisor',acceptedAt:'',observations:'Falta evidencia de ejecución'},'Registrar observaciones');expect(api.request.mock.calls.at(-1)![2].data.observations).toBe('Falta evidencia de ejecución');});
+});

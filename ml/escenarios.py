@@ -47,7 +47,7 @@ def render(everything: list[dict[str, str]]) -> str:
         "| Baja | Consulta o trámite que se puede planificar |", "",
         "El tono urgente no sube la prioridad. Ante la duda entre dos niveles se elige el más alto.",
         "La categoría indica qué originó el problema o qué se pide, no su consecuencia.", "",
-        "Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se eligieron al azar antes del primer entrenamiento.", "",
+        "Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se eligieron al azar antes de entrenar con cada lote.", "",
         "## Decisiones sobre casos dudosos", "",
         "| Caso | Hechos | Decisión |", "| --- | --- | --- |",
         *[f"| {row['id']} | {row['hechos']} | {row['decision']} |" for row in decisions], "",

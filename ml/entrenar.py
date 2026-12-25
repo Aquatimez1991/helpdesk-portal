@@ -1,6 +1,7 @@
 """Entrena el clasificador, elige la variante por validación cruzada y la compara con Qwen en las situaciones reservadas.
 
-Uso: python ml/entrenar.py CARPETA_DEL_MODELO_BASE respuestas_de_medir_qwen.jsonl
+Uso: python ml/entrenar.py CARPETA_DEL_MODELO_BASE qwen.jsonl aviso.jsonl [categoria | prioridad]
+Sin el último argumento hace las dos; por separado se pueden ejecutar a la vez.
 """
 import json
 import sys
@@ -85,6 +86,14 @@ def scores(truth: np.ndarray, guess: np.ndarray, groups: np.ndarray, labels: lis
     return out
 
 
+def difference(title: str, new: np.ndarray, old: np.ndarray, groups: np.ndarray, part: np.ndarray) -> None:
+    """Cambio en el acierto por situación, con los mismos textos en ambos lados."""
+    ids, hit = np.unique(groups[part]), new.astype(float) - old
+    change = np.array([hit[part][groups[part] == id].mean() for id in ids])
+    sample = change[np.random.default_rng(SEED).integers(0, len(ids), (4000, len(ids)))].mean(1)
+    print(f"  {title} en {len(ids)} situaciones: {change.mean():+.1%} [{np.quantile(sample, .025):+.1%} a {np.quantile(sample, .975):+.1%}]")
+
+
 def agreement(truth: np.ndarray, own: np.ndarray, qwen: np.ndarray) -> None:
     same = own == qwen
     print(f"  propio y Qwen coinciden en {same.mean():.0%} y entonces aciertan {(own == truth)[same].mean():.0%}; si no coinciden, Qwen acierta {(qwen == truth)[~same].mean():.0%}")
@@ -102,8 +111,12 @@ if __name__ == "__main__":
     train, test = np.where(use == "Entrenamiento")[0], np.where(use == "Prueba")[0]
     qwen = {(r["id"], r["estilo"]): r for r in map(json.loads, Path(sys.argv[2]).read_text(encoding="utf-8").splitlines())}
     asked = np.array([(r["id"], r["estilo"]) in qwen for r in rows])
+    alert = {(r["id"], r["estilo"]) for r in map(json.loads, Path(sys.argv[3]).read_text(encoding="utf-8").splitlines()) if r["aviso"]}
+    warned = np.array([(r["id"], r["estilo"]) in alert for r in rows])
 
     for target, labels in TARGETS.items():
+        if target not in (sys.argv[4:] or TARGETS):
+            continue
         y, names = np.array([r[target] for r in rows]), np.array(labels)
         said = np.array([qwen[r["id"], r["estilo"]][target] if ok else labels[0] for r, ok in zip(rows, asked)])
         vote = (said[:, None] == names[None]).astype(float)
@@ -132,7 +145,7 @@ if __name__ == "__main__":
         print(f"== {target}: prueba reservada")
         p = np.zeros((len(rows), len(labels)))
         p[test] = mixed(best, inputs, y, groups, train, test, labels)
-        for title, part in (("todas", test), ("primer lote", test[batch[test] == "1"]), ("segundo lote", test[batch[test] == "2"])):
+        for title, part in (("todas", test), ("primer lote", test[batch[test] == "1"]), ("segundo lote", test[batch[test] == "2"]), ("tercer lote", test[batch[test] == "3"])):
             part = part[asked[part]]
             print(f" {title}: {len(np.unique(groups[part]))} situaciones, {len(part)} textos")
             own, both = names[p[part].argmax(1)], names[((1 - weight) * p + weight * vote)[part].argmax(1)]
@@ -141,8 +154,20 @@ if __name__ == "__main__":
             agreement(y[part], own, said[part])
         every = np.concatenate([some, test[asked[test]]])
         final = (1 - weight) * (cross[best] + p) + weight * vote  # Cada texto con la predicción de un modelo que no vio su situación
-        ids = np.unique(groups[every])
-        hit = (names[final.argmax(1)] == y).astype(float) - (said == y)
-        change = np.array([hit[every][groups[every] == id].mean() for id in ids])
-        sample = change[np.random.default_rng(SEED).integers(0, len(ids), (4000, len(ids)))].mean(1)
-        print(f" combinado menos Qwen en las {len(ids)} situaciones: {change.mean():+.1%} [{np.quantile(sample, .025):+.1%} a {np.quantile(sample, .975):+.1%}]")
+        blended = names[final.argmax(1)]
+        difference("combinado menos Qwen", blended == y, said == y, groups, test[asked[test]])
+        difference("combinado menos Qwen", blended == y, said == y, groups, every)
+        if labels is PRIORITIES:
+            critical = y[every] == "Crítica"
+            for name, guess in (("Qwen", said), ("combinado", blended)):
+                alone = guess[every] == "Crítica"
+                both = alone | warned[every]
+                print(f"  {name}: críticos {alone[critical].sum()} de {critical.sum()}, con el aviso {both[critical].sum()}; de más {alone[~critical].sum()} de {(~critical).sum()}, con el aviso {both[~critical].sum()}")
+
+        print(f"== {target}: ¿ayuda entrenar con el tercer lote?")
+        third, older = np.where(batch == "3")[0], train[batch[train] != "3"]
+        for title, part in (("solicitudes operativas", third), ("reservadas anteriores", test[batch[test] != "3"])):
+            without = np.zeros((len(rows), len(labels)))
+            without[part] = mixed(best, inputs, y, groups, older, part, labels)
+            before, after = (names[q.argmax(1)] == y for q in (without, cross[best] + p))
+            difference(f"propio con él menos sin él, {title},", after, before, groups, part)

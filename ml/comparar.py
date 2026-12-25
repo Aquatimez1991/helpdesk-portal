@@ -28,7 +28,7 @@ if __name__ == "__main__":
     suggestion, check = read(sys.argv[1]), read(sys.argv[2])
     # El aviso se redactó mirando solo el entrenamiento del primer lote; el segundo es posterior.
     for title, batch, uses in (("Usadas para redactar el aviso", "1", ["Entrenamiento"]), ("Reservadas del primer lote", "1", ["Prueba"]), ("Segundo lote", "2", ["Entrenamiento", "Prueba"]),
-                                 ("Tercer lote, solicitudes operativas", "3", ["Propuesto"])):
+                                 ("Tercer lote, solicitudes operativas", "3", ["Entrenamiento", "Prueba"])):
         keys = [key for key in suggestion if key in check and truth[key]["lote"] == batch and truth[key]["uso"] in uses]
         if not keys:
             continue

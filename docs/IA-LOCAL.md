@@ -71,8 +71,8 @@ La migración V4 agrega `ticket_ai_summary`, con un resumen por ticket. Es texto
 
 - Siete pruebas HTTP con PostgreSQL y un Ollama simulado, una prueba con la IA desactivada y doce pruebas de Angular.
 - Modelo real, con 19 casos sintéticos en español: categoría esperada en 19 y prioridad en 15. Los cuatro restantes quedaron un nivel por debajo. Las instrucciones se ajustaron con estos mismos casos: **es una orientación, no una medida de precisión**.
-- Medición posterior con 504 textos sintéticos de 126 situaciones que no se usaron para ajustar la sugerencia: acierta la categoría en 77 % y la prioridad en 59 %. En las 42 situaciones más recientes baja a 66 % y 47 %, así que ambas deben revisarse siempre.
-- El aviso, medido con 63 situaciones que no se usaron para redactarlo: detecta 45 de 52 textos críticos; la prioridad sugerida, por sí sola, reconoce 11. Avisa de más en 18 de 200 textos no críticos, sobre todo en casos de prioridad Alta. **Que no aparezca no garantiza que no haya daño.** Detalle en [ml/README.md](../ml/README.md).
+- Medición posterior con 588 textos sintéticos de 154 situaciones que no se usaron para ajustar la sugerencia: acierta la categoría en 75 % y la prioridad en 60 %. En las 28 solicitudes operativas (reglas de firewall, VPN, Cortex XDR, WAF) acierta 64 % y 62 %, así que ambas deben revisarse siempre.
+- El aviso, medido con 91 situaciones que no se usaron para redactarlo: detecta 52 de 61 textos críticos; la prioridad sugerida, por sí sola, reconoce 13. Avisa de más en 26 de 275 textos no críticos, sobre todo en casos de prioridad Alta. **Que no aparezca no garantiza que no haya daño.** Detalle en [ml/README.md](../ml/README.md).
 - Con poca memoria libre, en el navegador la sugerencia tardó unos 4 segundos y el aviso otros 4.
 - En una RTX 3050 de 6 GB, cada respuesta tardó entre 1,5 y 3 segundos; la primera, con el modelo sin cargar, unos 16.
 - Los resúmenes pueden contener imprecisiones. En una prueba escribió «contraseña recuperada» en lugar de «restablecida».

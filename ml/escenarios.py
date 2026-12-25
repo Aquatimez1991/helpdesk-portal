@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PRIORITIES = ["Crítica", "Alta", "Media", "Baja"]
-PER_CATEGORY = {"1": 12, "2": 6}  # Situaciones por categoría en cada lote
+PER_CATEGORY = {"1": 12, "2": 6, "3": 4}  # Situaciones por categoría en cada lote
 USES = ("Entrenamiento", "Prueba", "Propuesto")
 SERVICE = HERE.parent / "backend/src/main/java/com/cyberdesk/tickets/TicketService.java"
 

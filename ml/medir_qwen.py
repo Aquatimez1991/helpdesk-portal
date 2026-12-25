@@ -61,7 +61,7 @@ def sample() -> list[dict[str, str]]:
     # Los lotes nuevos van al final para no alterar el sorteo de los anteriores.
     for row in sorted(texts(), key=lambda row: row["lote"]):
         by_id.setdefault(row["id"], []).append(row)
-    return [row for rows in by_id.values() for row in rng.sample(rows, PER_SCENARIO)]
+    return [row for rows in by_id.values() for row in rng.sample(rows, min(PER_SCENARIO, len(rows)))]
 
 
 if __name__ == "__main__":

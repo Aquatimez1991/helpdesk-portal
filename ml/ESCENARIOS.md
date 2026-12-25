@@ -210,3 +210,38 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | CON-16 ◆ | Baja | Solicitud | Se piden requisitos de seguridad para comprar un programa el próximo semestre. | Consulta planificable | — |
 | CON-17 | Baja | Solicitud | Se pide un análisis de riesgos para pasar un sistema a la nube el próximo año. | Consulta planificable | — |
 | CON-18 | Baja | Solicitud | Se piden recomendaciones a partir de un ataque sufrido por otra institución. | Consulta planificable | — |
+
+## Propuestos, pendientes de aprobación (28)
+
+Todavía no se usan para entrenar. Indica el identificador y el cambio, por ejemplo «DAT-16 a Crítica».
+
+| Id | Categoría | Prioridad | Hechos | Por qué | Duda |
+| --- | --- | --- | --- | --- | --- |
+| PHI-19 | Phishing | Baja | Se pide bloquear dominios e IP de un boletín. No hay coincidencias en los registros propios. | Tarea preventiva planificable | — |
+| PHI-20 | Phishing | Media | Se reporta con sus cabeceras un correo que suplanta a un proveedor. No se abrió el adjunto. | Intento sin daño | — |
+| PHI-21 | Phishing | Alta | Los registros del proxy muestran que tres equipos enviaron su usuario y contraseña a un correo falso. No hay ingresos ajenos. | Contraseñas entregadas | — |
+| PHI-22 | Phishing | Crítica | Desde un buzón interno tomado salieron 312 mensajes con una cuenta bancaria falsa y un proveedor ya pagó. | Dinero perdido por un engaño | — |
+| IDE-19 | Identidad y accesos | Baja | Formulario de alta de VPN para un proveedor, con grupo, destino y vigencia. | Trámite planificable | — |
+| IDE-20 | Identidad y accesos | Baja | Se pide pasar a diez usuarios de un grupo VPN a otro en enero. | Trámite planificable | — |
+| IDE-21 | Identidad y accesos | Media | Un usuario no puede conectarse a la VPN porque su usuario no está en un grupo autorizado, y no puede trabajar. | Alguien no puede trabajar | — |
+| IDE-22 | Identidad y accesos | Alta | La cuenta VPN de un proveedor tuvo dos sesiones a la vez fuera de horario. El proveedor niega haberse conectado. | Acceso ajeno sin alcance conocido | — |
+| MAL-19 | Malware | Baja | Se pide una excepción en Cortex XDR para usar una lectora externa durante un mes. | Trámite planificable | ¿Malware por ser del agente de protección, o Identidad y accesos por ser un permiso? Propuesta: Malware, como MAL-11. |
+| MAL-20 | Malware | Media | Doce equipos en uso tienen el agente de protección desconectado o dañado. No hay alertas. | Riesgo sin daño | — |
+| MAL-21 | Malware | Crítica | El agente detecta que tres servidores están cambiando la extensión de miles de archivos. No lo bloquea. | Archivos cifrados en curso | — |
+| MAL-22 | Malware | Media | Desde una actualización, el agente bloquea un programa conocido y un área no puede trabajar. | Personas que no pueden trabajar | — |
+| VUL-19 | Vulnerabilidades | Alta | Un reporte señala un fallo crítico con ataque público en un servidor publicado. No hay señales de ataque. | Fallo explotable desde Internet | — |
+| VUL-20 | Vulnerabilidades | Baja | Se pide volver a revisar tres hallazgos ya corregidos en un ambiente de pruebas. | Trámite planificable | — |
+| VUL-21 | Vulnerabilidades | Media | Seis servidores internos aceptan un cifrado antiguo. No están publicados. | Riesgo sin exposición directa | — |
+| VUL-22 | Vulnerabilidades | Media | Una publicación prevista para hoy está detenida porque falta verificar dos observaciones ya corregidas. | Personas que no pueden avanzar | — |
+| DAT-19 | Protección de datos | Baja | Se pide orientación para enviar cada mes a otra entidad un padrón con datos personales. Aún no se envía nada. | Trámite planificable | ¿Protección de datos porque se envían datos personales, o Consultoría por pedir orientación, como CON-04? Propuesta: Protección de datos, porque es un envío concreto. |
+| DAT-20 | Protección de datos | Alta | Una persona subió 240 archivos con datos personales a su nube personal. No se conoce el motivo. | Datos fuera de control sin robo confirmado | — |
+| DAT-21 | Protección de datos | Crítica | La tabla completa de usuarios se exportó y se envió a una IP externa sin autorización. | Datos robados | — |
+| DAT-22 | Protección de datos | Media | Una captura con la contraseña de un servidor de pruebas quedó en un ticket y la vieron cuatro personas del equipo. | Exposición interna sin daño | ¿Media por ser interna y de pruebas, o Alta como la contraseña de IDE-05? Propuesta: Media, porque el servidor no tiene datos reales ni sale a Internet. |
+| RED-19 | Redes y perímetro | Baja | Formulario de regla de firewall entre dos redes internas, con puerto, vigencia y aprobación. | Trámite planificable | — |
+| RED-20 | Redes y perímetro | Media | Se pide abrir a todo Internet el puerto de una base de datos de producción. Aún no se aplica. | Pedido riesgoso sin daño | ¿Media por el riesgo del pedido, o Baja porque aún es un trámite? Propuesta: Media, para que alguien lo revise antes de aplicarlo. |
+| RED-21 | Redes y perímetro | Baja | Se pide incluir en Cloud WAF una aplicación que se publicará en febrero. | Trámite planificable | — |
+| RED-22 | Redes y perímetro | Alta | Una regla mal configurada permitió seis conexiones desde una IP desconocida a la administración de un servidor. | Posible intrusión sin confirmar | — |
+| CON-19 | Consultoría de seguridad | Baja | Se pide opinión técnica sobre el informe mensual de un servicio contratado. | Consulta planificable | — |
+| CON-20 | Consultoría de seguridad | Baja | Se piden recomendaciones de seguridad sobre el diseño de una aplicación que aún no existe. | Consulta planificable | — |
+| CON-21 | Consultoría de seguridad | Media | La renovación del soporte del firewall está detenida por falta de un informe técnico y vence el viernes. | Personas que no pueden avanzar | — |
+| CON-22 | Consultoría de seguridad | Baja | Se pide orientación sobre qué fuentes de registro enviar a un futuro sistema de monitoreo. | Consulta planificable | — |

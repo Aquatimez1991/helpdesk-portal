@@ -9,6 +9,7 @@ Experimento de diciembre de 2026 para decidir si un modelo propio, entrenado con
 | Archivo | Contenido |
 | --- | --- |
 | [ESCENARIOS.md](ESCENARIOS.md) | 126 situaciones aprobadas en dos lotes (84 y 42), con categoría, prioridad y motivo. Se genera desde `escenarios.csv` |
+| `textos/operativos.txt` | 84 tickets de 28 situaciones **propuestas, sin aprobar**: solicitudes operativas en tres formatos (formulario, correo y datos pegados) |
 | `textos/nuevos.txt` | 168 tickets del segundo lote, 4 por situación |
 | Los demás `textos/*.txt` | 1008 tickets del primer lote, 12 formas de contar cada situación (formal, coloquial, muy breve, largo, con faltas, técnico, contado por otro, alarmado, restándole importancia, pregunta, cronológico y con pistas engañosas) |
 
@@ -41,6 +42,23 @@ La medición mostró que Qwen reconoce como críticos solo 23 de los 72 primeros
 | 42 del segundo lote | 4 de 32 | **26 de 32** | 16 de 136 |
 
 De los 18 avisos de más, 12 son casos de prioridad Alta, 4 de Media y 2 de Baja. La redacción se eligió entre tres usando solo las 63 situaciones de entrenamiento del primer lote, donde detecta 45 de 52 y avisa de más en 32 de 200.
+
+## Solicitudes operativas (tercer lote, sin aprobar)
+
+Solo 1 de los 1176 textos anteriores llevaba una IP y 4 tenían campos. Este lote cubre ese hueco: reglas de firewall, VPN, excepciones y agentes de Cortex XDR, WAF, reportes de vulnerabilidades y registros pegados. Los tipos de solicitud salen de [PRD-MODULOS-CIBERSEGURIDAD.md](../docs/PRD-MODULOS-CIBERSEGURIDAD.md). Las IP públicas son de rangos reservados para documentación, las internas son inventadas y los dominios terminan en `.example`.
+
+Qwen con esas 28 situaciones, según las etiquetas propuestas:
+
+| Medida | Resultado |
+| --- | --- |
+| Categoría | 54 de 84, 64 % [49 a 80] |
+| Prioridad | 52 de 84, 62 % [50 a 74] |
+| Críticos sin el aviso / con el aviso | 2 de 9 / 7 de 9 |
+| Avisos de más | 8 de 75: 5 en Alta, 3 en Media, 0 en Baja |
+
+- **El formato no parece el problema.** La categoría acierta 19 de 28 en formularios, 18 en correos y 17 en datos pegados.
+- **Falla el tema.** Los pedidos sobre el agente de protección y las consultas acaban a menudo en Protección de datos (7 de 12 y 5 de 12 textos).
+- **La prioridad falla sobre todo hacia arriba en los trámites y hacia abajo en los críticos:** sube 11 de 33 textos de Baja y deja 7 de 9 críticos por debajo.
 
 ## Qué sigue fallando
 

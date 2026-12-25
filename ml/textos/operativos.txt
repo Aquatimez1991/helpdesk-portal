@@ -1,0 +1,112 @@
+# PHI-19
+Bloqueo de indicadores de campaña | Solicitud: agregar a la lista de bloqueo\nTipo: dominios e IP\nIndicadores: pagos-aviso.example, 203.0.113.41, 203.0.113.42\nOrigen: boletín de un centro de respuesta\nCoincidencias en correo y proxy (30 días): ninguna\nFecha requerida: próxima ventana de cambios
+RV: Boletín 118 - indicadores para bloqueo | Estimados, reenvío el boletín que nos llegó del centro de respuesta. Trae dos IP y un dominio de una campaña de facturas falsas contra otras entidades. Buscamos en el correo y en el proxy y no aparecen. Por favor incluirlos en la próxima actualización de la lista. Saludos.
+Lista de IOC para correo y proxy | dominio;pagos-aviso.example\nip;203.0.113.41\nip;203.0.113.42\nbusqueda_correo_30d;0\nbusqueda_proxy_30d;0\naccion;bloquear en la siguiente actualizacion
+# PHI-20
+Correo sospechoso reportado por usuario | Remitente visible: Proveedor de útiles\nRemitente real: cobros@utiles-pagos.example\nIP de envío: 198.51.100.23\nSPF: fail\nAdjunto: factura_dic.zip\n¿Abrió el adjunto?: No\n¿Respondió?: No
+RV: Factura pendiente diciembre | Buenas tardes, me llegó este correo del proveedor de útiles pero la dirección no es la de siempre. No abrí el adjunto ni contesté. Lo reenvío como adjunto para que revisen las cabeceras. Gracias.
+Cabeceras de un correo dudoso | Received: from mail.utiles-pagos.example (198.51.100.23)\nAuthentication-Results: spf=fail dkim=none dmarc=fail\nSubject: Factura pendiente diciembre\nX-Attachment: factura_dic.zip\nEl usuario indica que no lo abrió ni respondió.
+# PHI-21
+Envío de datos a sitio de suplantación | Fuente: registros del proxy\nSitio: acceso-correo.example (203.0.113.77)\nEquipos: 10.20.8.14, 10.20.8.31, 10.20.9.5\nEvento: envío del formulario de ingreso, respuesta 200\nCuentas afectadas: tres, sin cambio de contraseña\nIngresos ajenos: no se observan
+Usuarios que ingresaron a una página falsa de correo | Equipo, revisando el proxy vimos que tres equipos entraron hoy a acceso-correo.example, que imita nuestro correo, y enviaron el formulario con usuario y contraseña. Todavía no se les cambia la clave. En los accesos del correo solo vemos sus ingresos habituales. Quedo atento.
+Registros del proxy de esta mañana | 09:12:04 10.20.8.14 GET acceso-correo.example/login 200\n09:12:39 10.20.8.14 POST acceso-correo.example/login 200\n09:20:11 10.20.8.31 POST acceso-correo.example/login 200\n09:41:55 10.20.9.5 POST acceso-correo.example/login 200\nEl sitio copia nuestra página de correo. No hay ingresos ajenos por ahora.
+# PHI-22
+Buzón interno usado para fraude a proveedores | Cuenta: buzón de compras\nIP de ingreso: 198.51.100.140 (no reconocida)\nMensajes enviados: 312 entre 01:10 y 01:55\nContenido: cambio de cuenta bancaria\nPago confirmado por un proveedor: sí\nEstado de la cuenta: activa
+RV: Confirmación de pago a su nueva cuenta | Estimados, un proveedor nos escribe confirmando que ya pagó a la nueva cuenta que le indicamos. Nosotros no enviamos ese cambio. En el registro del correo hay más de trescientos mensajes iguales enviados anoche desde el buzón de compras, con ingreso desde 198.51.100.140, que no es nuestra.
+Registro del correo de anoche | 01:08 login OK compras 198.51.100.140\n01:10-01:55 enviados=312 asunto="Actualización de cuenta bancaria"\n01:57 regla creada: mover respuestas a carpeta oculta\n10:20 un proveedor responde que ya transfirió el pago\nLa titular del buzón no trabajó anoche.
+# IDE-19
+Alta de acceso VPN para proveedor | Usuario: ext.soporte01\nEmpresa: Proveedor de ejemplo\nGrupo VPN: VPN-PROVEEDORES\nDestino autorizado: 10.30.4.20, puerto 443\nVigencia: del 4 al 29 de enero\nMotivo: mantenimiento programado\nAprobación: jefatura del área
+Solicitud de VPN para personal externo | Buenos días, por favor crear el acceso VPN para un técnico del proveedor que hará mantenimiento en enero. Solo debe llegar al servidor 10.30.4.20 por el puerto 443. Adjunto el formato firmado por la jefatura. El trabajo empieza el 4 de enero.
+Datos para crear usuario VPN | usuario;ext.soporte01\ngrupo;VPN-PROVEEDORES\ndestino;10.30.4.20\npuerto;443\ninicio;04/01\nfin;29/01\naprobado;si
+# IDE-20
+Cambio de grupo VPN para diez usuarios | Tipo de cambio: mover miembros\nGrupo actual: VPN-GENERAL\nGrupo nuevo: VPN-OPERACIONES\nCantidad: 10 usuarios, lista adjunta\nFecha: primera semana de enero\nObservación: conservan su acceso actual hasta el cambio
+Actualización de grupos VPN | Estimados, por la reorganización del área necesitamos pasar a diez personas del grupo VPN-GENERAL al grupo VPN-OPERACIONES. Va la lista en Excel. Puede hacerse la primera semana de enero, mientras tanto siguen trabajando con el grupo actual. Gracias.
+Lista de cambio de grupo | op.usuario01;VPN-GENERAL;VPN-OPERACIONES\nop.usuario02;VPN-GENERAL;VPN-OPERACIONES\nop.usuario03;VPN-GENERAL;VPN-OPERACIONES\n(siguen siete usuarios más)\nfecha;primera semana de enero
+# IDE-21
+Usuario sin permiso de conexión VPN | Usuario: op.usuario07\nMensaje: el usuario no pertenece a un grupo autorizado\nEquipo: laptop asignada\nDesde: hoy 08:00\nImpacto: trabaja a distancia y no puede ingresar a ningún sistema\nCambio reciente: traslado de área
+No puedo conectarme a la VPN | Buenos días, desde hoy la VPN me dice que mi usuario no pertenece a un grupo autorizado. Ayer me pasaron a otra área, puede ser por eso. Trabajo desde casa y no tengo cómo avanzar. Agradezco su apoyo.
+Error de VPN de un usuario | 08:02 op.usuario07 auth=OK\n08:02 op.usuario07 policy=DENY reason=group_not_allowed\n08:05 op.usuario07 policy=DENY reason=group_not_allowed\nLa persona cambió de área ayer y no puede trabajar.
+# IDE-22
+Sesiones simultáneas de una cuenta de proveedor | Cuenta: ext.soporte03\nSesión 1: 203.0.113.15, 23:40\nSesión 2: 198.51.100.200, 23:52\nHorario autorizado: 08:00 a 18:00\nDestinos: 10.30.4.20 y 10.30.4.21\nEl proveedor indica que no se conectó
+Conexiones de proveedor fuera de horario | Equipo, en el reporte de VPN sale la cuenta de un proveedor conectada anoche desde dos direcciones distintas a la vez, fuera de su horario. Lo llamamos y dice que ninguno de sus técnicos trabajó a esa hora. Llegó a dos servidores, no sabemos qué hizo. ¿Podemos cortar el acceso?
+Extracto del reporte de VPN | 23:40 ext.soporte03 203.0.113.15 conectado\n23:52 ext.soporte03 198.51.100.200 conectado\n23:58 ext.soporte03 -> 10.30.4.20:443\n00:06 ext.soporte03 -> 10.30.4.21:22\n00:31 ambas sesiones cerradas\nHorario permitido 08-18. El proveedor niega haberse conectado.
+# MAL-19
+Excepción de dispositivo USB en Cortex XDR | Equipo: PC-ARCHIVO-07\nDispositivo: lector de DVD externo\nIdentificador: VID 0000 PID 0000 (ejemplo)\nPermiso: solo lectura\nVigencia: 30 días\nMotivo: digitalizar expedientes antiguos\nAprobación: jefatura
+Permiso para usar una lectora externa | Estimados, el área de archivo necesita conectar una lectora de DVD para copiar expedientes antiguos. El agente la bloquea, como es lo normal. Solicitamos la excepción solo para ese equipo y por un mes. Va el formato aprobado. No es urgente.
+Datos de la excepción solicitada | equipo;PC-ARCHIVO-07\ntipo;lectora DVD\npermiso;lectura\nvigencia_dias;30\naprobado;si\nmotivo;digitalizacion
+# MAL-20
+Agentes Cortex XDR que requieren reinstalación | Cantidad: 12 equipos\nEstado: desconectado o dañado\nÚltima comunicación: más de 20 días\nSede: norte\nDetecciones: ninguna\nLos equipos siguen en uso
+Equipos sin comunicación del agente | Buenas tardes, en la consola hay doce equipos de la sede norte que no reportan hace más de veinte días. Los usuarios los siguen usando con normalidad. En cuatro el agente sale como dañado. No hay alertas en ninguno. Habría que reinstalarlo. Adjunto la relación.
+Exportación de la consola de agentes | host;estado;ultima_conexion\nPC-NORTE-01;desconectado;02/12\nPC-NORTE-02;dañado;01/12\nPC-NORTE-05;desconectado;30/11\n(nueve equipos más con el mismo estado)\nalertas_activas;0
+# MAL-21
+Alerta de cifrado en servidores | Fuente: consola Cortex XDR\nEquipos: SRV-ARCH-01, SRV-ARCH-02, SRV-APP-03\nComportamiento: cambio masivo de extensión de archivos\nArchivos afectados: más de 40 000\nAcción del agente: solo detección\nEstado: en curso
+RV: Alerta alta - comportamiento de cifrado | Reenvío la alerta de la consola. Tres servidores están cambiando la extensión de miles de archivos desde las cuatro de la mañana y los usuarios ya no pueden abrirlos. La política de esos servidores solo detecta, no bloquea. Sigue aumentando.
+Eventos de la consola | 04:03 SRV-ARCH-01 proceso=svc_upd.exe archivos_renombrados=8120\n04:20 SRV-ARCH-02 proceso=svc_upd.exe archivos_renombrados=15400\n04:41 SRV-APP-03 proceso=svc_upd.exe archivos_renombrados=17233\nmodo=deteccion bloqueo=no\n05:10 aparece LEEME.txt en cada carpeta
+# MAL-22
+Bloqueo de aplicación de trabajo por el agente | Aplicación: registro de turnos\nEquipos: 8 del área de atención\nMensaje: ejecución bloqueada por política\nDesde: actualización del agente de anoche\nVersión de la aplicación: la misma de siempre\nImpacto: el área no puede registrar turnos
+El agente no deja abrir el programa de turnos | Buenos días, desde la actualización de anoche el agente bloquea el programa de turnos en las ocho computadoras de atención. El programa es el mismo de siempre, no se instaló nada nuevo. No podemos registrar a nadie. Por favor revisar la política.
+Evento repetido en ocho equipos | PC-ATEN-01 turnos.exe bloqueado motivo=politica_ejecucion\nPC-ATEN-02 turnos.exe bloqueado motivo=politica_ejecucion\n(seis equipos más)\nversion_agente=nueva desde 22:00\nhash_programa=sin cambios\nEl área está detenida.
+# VUL-19
+Hallazgo crítico en servidor publicado | Activo: portal de consultas, 203.0.113.60\nComponente: servidor web desactualizado\nSeveridad informada: 9,8\nAtaque público: disponible\nExposición: Internet\nSeñales de ataque: ninguna en 15 días\nEstado: sin corregir
+Reporte de análisis - portal de consultas | Estimados, adjunto el reporte del análisis. El hallazgo 1 es de severidad crítica: el servidor web del portal tiene una versión con un fallo que ya se puede atacar con herramientas públicas, y está expuesto a Internet. Revisamos los registros y no hay señales de que lo hayan usado. Falta coordinar el parche.
+Fila del reporte de vulnerabilidades | id;activo;ip;severidad;exploit_publico;expuesto;estado\nH-01;portal-consultas;203.0.113.60;9.8;si;internet;abierto\nrevision_registros_15d;sin indicios
+# VUL-20
+Solicitud de nuevo análisis de hallazgos corregidos | Aplicación: registro de visitas\nDirección: https://visitas.example\nAmbiente: pruebas, 10.40.2.15\nHallazgos corregidos: H-03, H-07 y H-09\nFecha propuesta: segunda semana de enero
+Hallazgos levantados - registro de visitas | Buenas tardes, el equipo de desarrollo ya corrigió los tres hallazgos del último reporte. Solicitamos que vuelvan a revisar la aplicación en el ambiente de pruebas, 10.40.2.15, cuando tengan espacio en enero. Adjunto el detalle de los cambios.
+Estado de hallazgos para verificar | H-03;corregido;pendiente de verificar\nH-07;corregido;pendiente de verificar\nH-09;corregido;pendiente de verificar\nambiente;pruebas 10.40.2.15\nfecha;enero, segunda semana
+# VUL-21
+Servidores internos con TLS antiguo | Alcance: red interna\nServidores: 10.50.1.10 al 10.50.1.15\nHallazgo: aceptan TLS 1.0\nSeveridad: media\nPublicados en Internet: no\nSeñales de ataque: no
+Observación del análisis interno | Estimados, en el análisis de la red interna seis servidores siguen aceptando una versión antigua de cifrado. No están publicados y solo los usa el personal. Recomendamos desactivarla luego de probar las aplicaciones. Les envío las direcciones.
+Resultado del análisis interno | 10.50.1.10;443;TLS1.0 habilitado;media\n10.50.1.11;443;TLS1.0 habilitado;media\n10.50.1.12;443;TLS1.0 habilitado;media\n(tres servidores más)\nexposicion;solo red interna
+# VUL-22
+Observaciones que impiden una publicación | Aplicación: inscripciones\nObservaciones abiertas: 2, severidad media\nEstado: corregidas, falta verificación de seguridad\nPublicación: detenida\nFecha comprometida: hoy\nAmbiente: pruebas, sin datos reales
+Necesitamos la verificación para publicar hoy | Buenos días, corregimos las dos observaciones de la aplicación de inscripciones y solo falta que ustedes las verifiquen. Sin eso no nos autorizan a publicar y la salida es hoy. El equipo está esperando. Todavía no está en Internet.
+Estado de la aplicación de inscripciones | OBS-1;media;corregida;sin verificar\nOBS-2;media;corregida;sin verificar\npublicacion;detenida\nfecha_compromiso;hoy\nexpuesta;no
+# DAT-19
+Envío periódico de un padrón a otra entidad | Contenido: nombres y números de documento\nFrecuencia: mensual\nDestino: servidor SFTP de la entidad, 198.51.100.50\nBase: convenio vigente\nInicio previsto: febrero\nConsulta: medio seguro de envío
+Consulta sobre envío de padrón | Estimados, por convenio debemos enviar cada mes a otra entidad un padrón con nombres y documentos de identidad. Empieza en febrero. Queremos que nos indiquen cómo enviarlo de forma segura. Ellos ofrecen un servidor SFTP. Aún no hemos enviado nada.
+Datos del intercambio | archivo;padron_mensual.csv\ncampos;nombre, documento\nmetodo_propuesto;SFTP\nservidor;198.51.100.50\ninicio;febrero\nenviado;no
+# DAT-20
+Carga de archivos con datos personales a una nube personal | Fuente: control de fuga de datos\nUsuario: de planta, área de registros\nArchivos: 240\nContenido: fichas con datos personales\nDestino: almacenamiento personal en la nube\nAcción: permitida, solo se registró\nJustificación: no informada
+Alerta de subida de archivos | Equipo, la herramienta de fuga de datos avisó que ayer una persona del área de registros subió 240 archivos con fichas de usuarios a su cuenta personal en la nube. La política solo registra, no bloquea. Aún no hablamos con ella y no sabemos para qué los subió.
+Eventos de fuga de datos | 17:02 usuario=reg.usuario04 destino=nube-personal.example archivos=112 etiqueta=datos_personales accion=permitir\n17:09 usuario=reg.usuario04 destino=nube-personal.example archivos=128 etiqueta=datos_personales accion=permitir\nmotivo;desconocido
+# DAT-21
+Exportación de la tabla de usuarios hacia una IP externa | Base: atención\nTabla: usuarios\nRegistros exportados: 58 200\nDestino: 203.0.113.190\nCuenta utilizada: no identificada\nTransferencia: completa\nAutorización: no existe
+RV: Exportación no autorizada en la base de atención | Reenvío el hallazgo del administrador de la base. Anoche se exportó completa la tabla de usuarios y el archivo se envió a 203.0.113.190, que no es nuestra ni de un proveedor. La transferencia terminó bien. Nadie autorizó ese trabajo.
+Registro de la base de datos | 02:14 EXPORT usuarios filas=58200 archivo=u.zip\n02:19 conexion saliente 203.0.113.190:443\n02:31 enviados=412MB estado=completo\ncuenta;desconocida\ntrabajo programado;ninguno
+# DAT-22
+Ticket interno con configuración y contraseña | Contenido: captura con IP, usuario y contraseña de un servidor de pruebas\nVisto por: cuatro personas del equipo\nServidor: 10.40.2.30, sin datos reales\nAcceso externo: no\nPedido: retirar la captura y cambiar la clave
+Captura con datos de acceso en un ticket | Buenas tardes, por error adjunté en un ticket una captura donde se ve la dirección, el usuario y la contraseña de un servidor de pruebas. Solo lo vimos los cuatro del equipo. El servidor no tiene datos reales ni sale a Internet. Por favor retirar la imagen. Ya cambiaré la clave.
+Contenido que debe retirarse | adjunto;captura_config.png\nmuestra;ip, usuario, clave\nservidor;10.40.2.30 (pruebas)\nvisto_por;4 personas del equipo\nexpuesto_a_internet;no
+# RED-19
+Regla de firewall para servicio interno | Origen: 10.20.30.0/24\nDestino: 10.30.5.18\nServicio: TCP 8443\nAcción: permitir\nVigencia: 90 días\nMotivo: nueva aplicación de inventario\nFecha requerida: 11 de enero\nAprobación: jefatura del área
+Solicitud de permisos de red | Estimados, para la nueva aplicación de inventario necesitamos que la red de almacén 10.20.30.0/24 llegue al servidor 10.30.5.18 por el puerto 8443. La puesta en marcha es el 11 de enero. Adjunto el formato aprobado. Quedo atento a cualquier consulta.
+Detalle de la regla solicitada | origen;10.20.30.0/24\ndestino;10.30.5.18\npuerto;TCP/8443\naccion;permitir\nvigencia;90 dias\nfecha;11/01
+# RED-20
+Apertura de base de datos hacia Internet | Origen: cualquiera\nDestino: servidor de base de datos de producción, 203.0.113.80\nServicio: TCP 5432\nAcción: permitir\nVigencia: permanente\nMotivo: el proveedor se conecta desde distintos lugares\nEstado: pendiente, no aplicada
+Permiso para que el proveedor llegue a la base | Buenos días, el proveedor necesita entrar a la base de datos de producción y sus técnicos cambian de dirección a cada rato. Lo más práctico sería abrir el puerto 5432 para cualquier origen de Internet, de forma permanente. ¿Nos ayudan con la regla? Todavía no se ha hecho nada.
+Regla pedida por el área | origen;any\ndestino;203.0.113.80 (base de produccion)\npuerto;TCP/5432\naccion;permitir\nvigencia;permanente\naplicada;no
+# RED-21
+Incorporación de aplicación a Cloud WAF | Aplicación: citas en línea\nDominio: citas.example\nServidor de origen: 203.0.113.95\nCertificado: vigente\nPublicación prevista: febrero\nModo inicial: monitoreo\nResponsable técnico: equipo de desarrollo
+Protección WAF para una nueva aplicación | Estimados, en febrero publicaremos la aplicación de citas. Solicitamos incluirla antes en el Cloud WAF. El dominio será citas.example y el servidor de origen 203.0.113.95. Podemos coordinar las pruebas en enero. Gracias.
+Datos para el alta en WAF | dominio;citas.example\nip_origen;203.0.113.95\ncertificado;vigente\nmodo;monitoreo\npublicacion;febrero
+# RED-22
+Conexiones externas al puerto de administración de un servidor | Origen: 198.51.100.77\nDestino: 10.30.6.9, TCP 22\nRegla: R-214, permite cualquier origen por error\nConexiones establecidas: 6\nDuración: hasta 4 minutos\nActividad en el servidor: sin revisar
+Regla mal configurada y conexiones de fuera | Equipo, la regla R-214 quedó con origen cualquiera y publica el acceso de administración de un servidor interno. En los registros hay seis conexiones establecidas desde 198.51.100.77, que no conocemos. No sabemos si lograron iniciar sesión. Falta revisar el servidor.
+Extracto del firewall | 03:11 PERMIT 198.51.100.77 -> 10.30.6.9:22 regla=R-214 bytes=18400 dur=241s\n03:18 PERMIT 198.51.100.77 -> 10.30.6.9:22 regla=R-214 bytes=17950 dur=198s\n(cuatro conexiones más)\nregla R-214 origen=any, error de configuracion\nrevision del servidor;pendiente
+# CON-19
+Revisión del informe mensual de un servicio contratado | Servicio: monitoreo de seguridad\nPeriodo: noviembre\nDocumento: informe de cumplimiento del proveedor\nPedido: opinión técnica para la conformidad\nPlazo: 10 días hábiles
+Informe de noviembre del servicio de monitoreo | Estimados, adjunto el informe mensual que presentó el proveedor del servicio de monitoreo. Agradeceré su opinión técnica sobre el cumplimiento de los tiempos de atención para dar la conformidad. Tenemos diez días hábiles.
+Entregable para opinión técnica | contrato;monitoreo de seguridad\nentregable;informe mensual noviembre\nindicadores;tiempo de atencion, casos, disponibilidad\naccion;opinion tecnica\nplazo;10 dias habiles
+# CON-20
+Opinión sobre la arquitectura de una aplicación | Aplicación: mesa de partes digital, en diseño\nComponentes: web 10.60.1.10, servicio 10.60.2.10, base 10.60.3.10\nPuertos: 443, 8443, 5432\nExposición futura: Internet\nPedido: recomendaciones de seguridad\nFecha: antes de iniciar el desarrollo
+Diagrama para su revisión | Buenas tardes, les envío el diagrama de la futura mesa de partes digital, con las redes y puertos que usaría cada componente. Queremos sus recomendaciones de seguridad antes de empezar a construirla en marzo. No hay nada instalado todavía.
+Componentes del diseño propuesto | web;10.60.1.10;443\nservicio;10.60.2.10;8443\nbase;10.60.3.10;5432\nestado;diseño\npedido;recomendaciones de seguridad\ninicio_desarrollo;marzo
+# CON-21
+Informe técnico para renovar un contrato | Contrato: soporte del firewall\nVencimiento: viernes\nEstado: renovación detenida\nFalta: informe técnico de seguridad\nImpacto: logística no puede continuar el trámite\nEl equipo sigue funcionando
+Falta su informe para la renovación | Estimados, el contrato de soporte del firewall vence este viernes y el expediente está detenido porque falta el informe técnico de ustedes. Sin eso no podemos avanzar con la renovación. El firewall funciona con normalidad. Agradeceré enviarlo hoy o mañana.
+Estado del expediente de renovación | contrato;soporte de firewall\nvence;viernes\npaso_actual;espera informe tecnico\nresponsable;seguridad\nexpediente;detenido\nservicio;operativo
+# CON-22
+Definición de fuentes de registro para el monitoreo | Fuentes propuestas: firewall, VPN, WAF, servidores y correo\nDirecciones: lista adjunta con 24 equipos\nPedido: qué eventos enviar y cuánto tiempo guardarlos\nEtapa: planificación del próximo año
+Fuentes para el nuevo sistema de monitoreo | Buenos días, estamos planificando el sistema de monitoreo del próximo año y necesitamos su orientación sobre qué fuentes enviar: firewall, VPN, WAF, servidores y correo. Adjunto la lista de equipos con sus direcciones. También queremos saber cuánto tiempo conviene guardar los registros.
+Lista preliminar de fuentes | fuente;ip;tipo\nfirewall;10.70.0.1;syslog\nvpn;10.70.0.2;syslog\nwaf;10.70.0.3;api\ncorreo;10.70.0.4;api\npregunta;que eventos y cuanto tiempo guardar\netapa;planificacion

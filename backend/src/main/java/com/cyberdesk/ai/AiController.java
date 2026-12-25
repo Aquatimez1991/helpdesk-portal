@@ -13,6 +13,7 @@ public class AiController {
     public AiController(TicketAiService service) { this.service = service; }
     @GetMapping("/ai/status") Status status() { return service.status(); }
     @PostMapping("/ai/suggestion") Suggestion suggest(@Valid @RequestBody SuggestionRequest body) { return service.suggest(body); }
+    @PostMapping("/ai/critical-check") CriticalCheck criticalCheck(@Valid @RequestBody SuggestionRequest body) { return service.criticalCheck(body); }
     @GetMapping("/tickets/{id}/summary") Summary summary(@PathVariable String id) { return service.summary(id); }
     @PostMapping("/tickets/{id}/summary") Summary summarize(@PathVariable String id, HttpServletRequest request) {
         return service.summarize(id, SessionUserFilter.current(request));

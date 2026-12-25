@@ -10,6 +10,7 @@ import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,6 +38,8 @@ public class TicketAiService {
         CATEGORY_GUIDE.put("Consultoría de seguridad", "políticas, orientación, capacitación y revisiones planificadas");
         if (!CATEGORY_GUIDE.keySet().equals(Set.copyOf(TicketService.CATEGORIES))) throw new IllegalStateException("La guía de categorías no coincide con las del sistema");
     }
+    static final List<String> DAMAGE = List.of("dinero perdido", "datos en manos ajenas", "archivos o página alterados", "cuenta o sistema tomado", "varios equipos inutilizados", "servicio principal caído"),
+            NO_DAMAGE = List.of("riesgo sin daño confirmado", "falla, consulta o trámite");
     private final LocalModel model;
     private final TicketService tickets;
     private final JdbcTemplate db;
@@ -53,6 +56,8 @@ public class TicketAiService {
     public record SuggestionRequest(@NotBlank @Size(min=6, max=140) String title, @NotBlank @Size(min=12, max=5000) String description,
                                     @NotNull @Size(max=200) String asset, @NotNull @Size(max=2000) String evidence) {}
     public record Suggestion(String category, String priority, String reason) {}
+    /** possible indica que el texto parece describir un daño ya ocurrido; fact es lo que lo sugiere. */
+    public record CriticalCheck(boolean possible, String fact) {}
     public record DraftRequest(@NotBlank @Size(max=20) String status, @NotNull @Size(max=3000) String points) {}
     public record NoteDraft(String note) {}
     /** summary es null si todavía no existe; stale indica que el ticket cambió después de generarlo. */
@@ -78,11 +83,38 @@ public class TicketAiService {
                 - Media: sospecha sin daño conocido, o problema que impide trabajar a una persona o equipo.
                 - Baja: consulta, mejora o trámite planificable sin riesgo inmediato.
                 Si dudas entre dos prioridades, elige la más alta.
-                """, Map.of("asunto", input.title(), "descripcion", input.description(), "activo", input.asset(), "indicadores", input.evidence()), schema, 220, INTERACTIVE);
+                """, caseData(input), schema, 220, INTERACTIVE);
         String category = answer.path("categoria").asString(), priority = answer.path("prioridad").asString();
         // El esquema limita al modelo, pero no todos lo respetan siempre.
         if (!TicketService.CATEGORIES.contains(category) || !TicketService.HOURS.containsKey(priority)) throw LocalModel.invalid();
         return new Suggestion(category, priority, clip(answer.path("motivo").asString(), 300));
+    }
+
+    /** Pregunta aparte porque, al pedirle la prioridad, el modelo deja en Alta muchos daños ya ocurridos. Solo avisa: decide la persona. */
+    @PreAuthorize("hasAnyRole('ADMIN','ANALYST')")
+    public CriticalCheck criticalCheck(SuggestionRequest input) {
+        var schema = new LinkedHashMap<String, Object>();
+        schema.put("hecho", Map.of("type", "string"));
+        schema.put("resultado", Map.of("type", "string", "enum", Stream.concat(DAMAGE.stream(), NO_DAMAGE.stream()).toList()));
+        var answer = model.ask("""
+                comprueba si el caso describe un daño grave que ya ocurrió.
+                "hecho": una sola frase con lo que ya ocurrió según el texto.
+                "resultado": la opción que ese hecho demuestra:
+                - dinero perdido: se pagó o transfirió dinero por un engaño;
+                - datos en manos ajenas: un atacante o desconocido copió, descargó, envió o publicó datos;
+                - archivos o página alterados: se cifraron, borraron o cambiaron archivos, respaldos o la página web sin autorización;
+                - cuenta o sistema tomado: alguien sin autorización usó una cuenta de administrador, o cambió permisos, usuarios o reglas en un servidor o en el firewall;
+                - varios equipos inutilizados: un virus dejó fuera de uso varios equipos;
+                - servicio principal caído: el portal principal o toda la institución están sin servicio;
+                - riesgo sin daño confirmado: es grave, pero el daño solo podría ocurrir. Por ejemplo, contraseña entregada, publicada o filtrada sin uso conocido; equipo perdido; enlace, servidor o página falsa \
+                abiertos sin víctimas confirmadas; archivo enviado por error a una persona; un solo equipo infectado; protección apagada; intento bloqueado;
+                - falla, consulta o trámite: personas que no pueden trabajar por una falla o actualización, un pedido, una duda, un simulacro, un plan o un caso ya cerrado.
+                El tono no cuenta: la urgencia no lo convierte en daño y la calma no lo descarta.
+                """, caseData(input), schema, 160, INTERACTIVE);
+        String result = answer.path("resultado").asString();
+        if (DAMAGE.contains(result)) return new CriticalCheck(true, clip(answer.path("hecho").asString(), 300));
+        if (NO_DAMAGE.contains(result)) return new CriticalCheck(false, "");
+        throw LocalModel.invalid();
     }
 
     @PreAuthorize("hasAnyRole('ADMIN','ANALYST')")
@@ -141,6 +173,9 @@ public class TicketAiService {
                 """, number(ticket), ticket.version(), clip(answer.path("resumen").asString(), 1500), model.name(), auto);
     }
 
+    private static Map<String, Object> caseData(SuggestionRequest input) {
+        return Map.of("asunto", input.title(), "descripcion", input.description(), "activo", input.asset(), "indicadores", input.evidence());
+    }
     /** No incluye solicitante, correo ni autores: no hacen falta para resumir. */
     private static Map<String, Object> context(TicketModels.Ticket ticket) {
         var events = ticket.events().subList(Math.max(0, ticket.events().size() - MAX_EVENTS), ticket.events().size());

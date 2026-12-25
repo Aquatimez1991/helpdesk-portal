@@ -16,7 +16,7 @@ describe('Local AI assistance', () => {
   const calls = (path: string) => request.mock.calls.filter(call => call[1] === path);
   beforeEach(() => {
     vi.useFakeTimers();
-    replies = { '/ai/status': { enabled: true, automatic: true, model: 'prueba' }, '/ai/suggestion': { category: 'Malware', priority: 'Alta', reason: 'Se detectó un archivo malicioso.' }, '/tickets/CYB-1/summary': summary, '/tickets/CYB-1/note-draft': { note: 'Borrador de la IA.' } };
+    replies = { '/ai/status': { enabled: true, automatic: true, model: 'prueba' }, '/ai/suggestion': { category: 'Malware', priority: 'Alta', reason: 'Se detectó un archivo malicioso.' }, '/ai/critical-check': { possible: false, fact: '' }, '/tickets/CYB-1/summary': summary, '/tickets/CYB-1/note-draft': { note: 'Borrador de la IA.' } };
     request = vi.fn(async (_method: string, path: string) => { const reply = replies[path]; if (reply instanceof Error) throw reply; return reply; });
     TestBed.configureTestingModule({ providers: [{ provide: ApiClient, useValue: { request } }] });
     TestBed.inject(SessionState).user.set(analyst);
@@ -43,6 +43,25 @@ describe('Local AI assistance', () => {
     replies['/ai/suggestion'] = { category: 'Protección de datos', priority: 'Baja', reason: 'x' }; const { fixture, form } = await suggestion(); describeCase(form); await vi.advanceTimersByTimeAsync(SUGGESTION_DELAY); await settle();
     expect(form.controls.category.value).toBe('Protección de datos'); expect(form.controls.priority.value).toBe('Media'); fixture.detectChanges();
     fixture.nativeElement.querySelector('button').click(); expect(form.controls.priority.value).toBe('Baja');
+  });
+  it('warns about possible damage and only changes the priority when the person confirms', async () => {
+    replies['/ai/critical-check'] = { possible: true, fact: 'Se copiaron expedientes.' }; const { fixture, form } = await suggestion(); describeCase(form); await vi.advanceTimersByTimeAsync(SUGGESTION_DELAY); await settle(); fixture.detectChanges();
+    const buttons = () => [...fixture.nativeElement.querySelectorAll('.ai-warning button')] as HTMLButtonElement[];
+    expect(fixture.nativeElement.textContent).toContain('Se copiaron expedientes.'); expect(form.controls.priority.value).toBe('Alta'); expect(form.controls.priority.dirty).toBe(false);
+    buttons()[0].click(); fixture.detectChanges(); expect(form.controls.priority.value).toBe('Crítica'); expect(form.controls.priority.dirty).toBe(true); expect(buttons()).toHaveLength(0);
+    form.controls.priority.setValue('Alta'); describeCase(form, 'Otra descripción del mismo caso.'); await vi.advanceTimersByTimeAsync(SUGGESTION_DELAY); await settle(); fixture.detectChanges();
+    buttons()[1].click(); fixture.detectChanges(); expect(form.controls.priority.value).toBe('Alta'); expect(buttons()).toHaveLength(0);
+  });
+  it('skips the damage check when the case is already critical and says so when it fails', async () => {
+    replies['/ai/suggestion'] = { category: 'Malware', priority: 'Crítica', reason: 'x' }; const { fixture, form } = await suggestion(); describeCase(form); await vi.advanceTimersByTimeAsync(SUGGESTION_DELAY); await settle();
+    expect(form.controls.priority.value).toBe('Crítica'); expect(calls('/ai/critical-check')).toHaveLength(0);
+    replies['/ai/suggestion'] = { category: 'Malware', priority: 'Alta', reason: 'x' }; replies['/ai/critical-check'] = new Error('ocupada'); form.controls.priority.setValue('Media'); describeCase(form, 'Otra descripción del mismo caso.');
+    await vi.advanceTimersByTimeAsync(SUGGESTION_DELAY); await settle(); fixture.detectChanges(); expect(fixture.nativeElement.textContent).toContain('no pudo comprobar si ya hubo daño'); expect(form.controls.priority.value).toBe('Alta');
+  });
+  it('ignores a damage warning that belongs to an earlier text', async () => {
+    let finish!: (value: unknown) => void; replies['/ai/critical-check'] = new Promise(resolve => finish = resolve); const { fixture, form } = await suggestion(); describeCase(form); await vi.advanceTimersByTimeAsync(SUGGESTION_DELAY); await settle();
+    replies['/ai/critical-check'] = { possible: false, fact: '' }; describeCase(form, 'Era una falsa alarma, no pasó nada.'); await vi.advanceTimersByTimeAsync(SUGGESTION_DELAY); await settle();
+    finish({ possible: true, fact: 'Aviso atrasado.' }); await settle(); fixture.detectChanges(); expect(fixture.nativeElement.textContent).not.toContain('Aviso atrasado.');
   });
   it('ignores an outdated suggestion and keeps the form usable when the model fails', async () => {
     const { fixture, form } = await suggestion(); let finish!: (value: unknown) => void; replies['/ai/suggestion'] = new Promise(resolve => finish = resolve);

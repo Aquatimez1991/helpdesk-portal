@@ -7,6 +7,7 @@ Asistencia opcional con un modelo que se ejecuta en el propio equipo mediante [O
 | Función | Cuándo actúa | Qué decide la persona |
 | --- | --- | --- |
 | Sugerir categoría y prioridad | Automática, al dejar de escribir en el alta de un ticket | Revisa y crea el ticket; sus elecciones no se sobrescriben |
+| Avisar de un posible daño ya ocurrido | Automática, después de la sugerencia, si la prioridad no es ya Crítica | Pulsa **Cambiar a Crítica** o **No es crítica**; el aviso no cambia nada por sí solo |
 | Resumir el ticket | Automática al crearlo y tras cada cambio; botón **Resumir ticket** para los anteriores | Puede pedir otro resumen |
 | Redactar una nota | Solo con el botón **Redactar borrador con IA** | Corrige el texto y guarda el seguimiento |
 
@@ -47,9 +48,12 @@ Angular llama a Spring Boot y este, mediante Spring AI 2.0.4, a Ollama. El naveg
 | --- | --- | --- |
 | GET /ai/status | Sesión | `{enabled,automatic,model}` |
 | POST /ai/suggestion | ADMIN, ANALYST | `{category,priority,reason}` |
+| POST /ai/critical-check | ADMIN, ANALYST | `{possible,fact}` |
 | GET /tickets/{id}/summary | Sesión | `{summary,stale,pending,automatic,model,generatedAt}` |
 | POST /tickets/{id}/summary | ADMIN, ANALYST | Genera otro resumen |
 | POST /tickets/{id}/note-draft | ADMIN, ANALYST | `{note}`; no se guarda |
+
+El aviso es una segunda consulta porque, al pedirle la prioridad, el modelo deja en Alta muchos daños ya ocurridos. En ella no elige prioridad: resume el hecho y lo clasifica en un tipo de daño, un riesgo sin daño confirmado o un trámite. Si falla, el formulario lo dice y se puede continuar.
 
 Errores: 503 `AI_DISABLED`, `AI_BUSY` o `AI_UNAVAILABLE`, y 502 `AI_INVALID` si la respuesta no se puede usar.
 
@@ -65,9 +69,11 @@ La migración V4 agrega `ticket_ai_summary`, con un resumen por ticket. Es texto
 
 ## Verificación y límites
 
-- Seis pruebas HTTP con PostgreSQL y un Ollama simulado, una prueba con la IA desactivada y nueve pruebas de Angular.
+- Siete pruebas HTTP con PostgreSQL y un Ollama simulado, una prueba con la IA desactivada y doce pruebas de Angular.
 - Modelo real, con 19 casos sintéticos en español: categoría esperada en 19 y prioridad en 15. Los cuatro restantes quedaron un nivel por debajo. Las instrucciones se ajustaron con estos mismos casos: **es una orientación, no una medida de precisión**.
-- Medición posterior con 336 textos sintéticos que no se usaron para ajustar las instrucciones: 82 % en categoría y 65 % en prioridad. **Solo reconoce como críticos 23 de 72 textos críticos**, por lo que la prioridad sugerida debe revisarse siempre. Datos, comparación con un modelo propio y mejora propuesta en [ml/README.md](../ml/README.md).
+- Medición posterior con 504 textos sintéticos de 126 situaciones que no se usaron para ajustar la sugerencia: acierta la categoría en 77 % y la prioridad en 59 %. En las 42 situaciones más recientes baja a 66 % y 47 %, así que ambas deben revisarse siempre.
+- El aviso, medido con 63 situaciones que no se usaron para redactarlo: detecta 45 de 52 textos críticos; la prioridad sugerida, por sí sola, reconoce 11. Avisa de más en 18 de 200 textos no críticos, sobre todo en casos de prioridad Alta. **Que no aparezca no garantiza que no haya daño.** Detalle en [ml/README.md](../ml/README.md).
+- Con poca memoria libre, en el navegador la sugerencia tardó unos 4 segundos y el aviso otros 4.
 - En una RTX 3050 de 6 GB, cada respuesta tardó entre 1,5 y 3 segundos; la primera, con el modelo sin cargar, unos 16.
 - Los resúmenes pueden contener imprecisiones. En una prueba escribió «contraseña recuperada» en lugar de «restablecida».
 - Recorrido en navegador del alta, el resumen y el borrador, en claro a 1280 px y en oscuro a 360 px. No es una auditoría de accesibilidad.

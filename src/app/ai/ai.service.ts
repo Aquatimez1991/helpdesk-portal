@@ -5,6 +5,7 @@ import { Priority, TicketStatus } from '../tickets/ticket.model';
 
 export interface AiStatus { enabled: boolean; automatic: boolean; model: string; }
 export interface AiSuggestion { category: string; priority: Priority; reason: string; }
+export interface AiCriticalCheck { possible: boolean; fact: string; }
 export interface AiSuggestionInput { title: string; description: string; asset: string; evidence: string; }
 export interface AiSummary { summary: string | null; stale: boolean; pending: boolean; automatic: boolean; model: string; generatedAt: string | null; }
 const OFF: AiStatus = { enabled: false, automatic: false, model: '' };
@@ -26,6 +27,7 @@ export class AiService {
     });
   }
   suggest(input: AiSuggestionInput) { return this.api.request<AiSuggestion>('POST', '/ai/suggestion', input); }
+  criticalCheck(input: AiSuggestionInput) { return this.api.request<AiCriticalCheck>('POST', '/ai/critical-check', input); }
   summary(id: string) { return this.api.request<AiSummary>('GET', `/tickets/${encodeURIComponent(id)}/summary`); }
   summarize(id: string) { return this.api.request<AiSummary>('POST', `/tickets/${encodeURIComponent(id)}/summary`); }
   draft(id: string, status: TicketStatus, points: string) { return this.api.request<{ note: string }>('POST', `/tickets/${encodeURIComponent(id)}/note-draft`, { status, points }); }

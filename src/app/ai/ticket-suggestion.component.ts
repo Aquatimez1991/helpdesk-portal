@@ -14,7 +14,7 @@ export const SUGGESTION_DELAY = 1200;
 /**
  * Se activa al dejar de escribir. Solo rellena los campos que la persona no ha tocado y nunca baja
  * la prioridad por sí sola: el texto del caso puede venir de un atacante e intentar restarle importancia.
- * Si el texto parece ajeno a la ciberseguridad, lo dice y no rellena nada.
+ * Si el texto parece ajeno a la ciberseguridad o contiene órdenes para la IA, lo dice y no rellena nada.
  * Si la sugerencia no es Crítica, comprueba aparte si ya hubo daño; eso solo muestra un aviso para confirmar.
  */
 @Component({ selector: 'app-ticket-suggestion', changeDetection: ChangeDetectionStrategy.OnPush, styleUrl: './ai.scss',
@@ -22,6 +22,7 @@ export const SUGGESTION_DELAY = 1200;
     <div class="ai-hint" aria-live="polite">@if (loading()) {<i class="pi pi-sparkles" aria-hidden="true"></i><span>Analizando el caso para sugerir categoría y prioridad…</span>}
       @else if (error()) {<span class="muted">{{ error() }}</span>}
       @else if (suggestion(); as s) {<i class="pi pi-sparkles" aria-hidden="true"></i><span>@if (!s.inScope) {<strong>Este texto no parece un caso de ciberseguridad.</strong> Si lo es, puedes usar la sugerencia. }<strong>Sugerencia de IA: {{ s.category }} · prioridad {{ s.priority }}.</strong> {{ s.reason }} @if (applied()) {Revísala antes de crear el ticket.} @else {<button type="button" class="text-button" (click)="apply(true)">Usar sugerencia</button>}</span>}</div>
+    <div aria-live="polite">@if (!loading() && suggestion()?.order; as order) {<div class="ai-warning"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i><div><strong>El texto contiene una orden dirigida a la IA.</strong><p>«{{ order }}»</p><p>La sugerencia puede estar manipulada. Decide tú la categoría y la prioridad.</p></div></div>}</div>
     <div aria-live="polite">@if (warning(); as w) {<div class="ai-warning"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i><div><strong>Posible daño ya ocurrido: revisa si es Crítica.</strong><p>Según la IA: {{ w }}</p>
       <div class="ai-warning-actions"><button type="button" class="button secondary" (click)="confirmCritical()">Cambiar a Crítica</button><button type="button" class="text-button" (click)="warning.set('')">No es crítica</button></div></div></div>}
       @else if (unchecked()) {<p class="ai-hint muted">La IA no pudo comprobar si ya hubo daño. Revisa la prioridad.</p>}</div>` })
@@ -48,7 +49,7 @@ export class TicketSuggestionComponent implements OnInit {
     const data = { title: title.value.trim(), description: description.value.trim(), asset: asset.value.trim(), evidence: evidence.value.trim() };
     const key = JSON.stringify(data); if (key === this.last || data.title.length < 6 || data.description.length < 12) return;
     this.last = key; const request = ++this.request; this.loading.set(true); this.error.set(''); this.warning.set(''); this.unchecked.set(false);
-    try { const result = await this.ai.suggest(data); if (request !== this.request) return; this.suggestion.set(result); if (result.inScope) this.apply(false); else this.check(); void this.checkDamage(data, request); }
+    try { const result = await this.ai.suggest(data); if (request !== this.request) return; this.suggestion.set(result); if (result.inScope && !result.order) this.apply(false); else this.check(); void this.checkDamage(data, request); }
     catch (error) { if (request === this.request) { this.last = ''; this.suggestion.set(null); this.error.set(error instanceof Error ? error.message : 'No se pudo usar la IA.'); } }
     finally { if (request === this.request) this.loading.set(false); }
   }

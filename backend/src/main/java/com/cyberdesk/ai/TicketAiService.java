@@ -57,14 +57,17 @@ public class TicketAiService {
     public record Status(boolean enabled, boolean automatic, String model) {}
     public record SuggestionRequest(@NotBlank @Size(min=6, max=140) String title, @NotBlank @Size(min=12, max=5000) String description,
                                     @NotNull @Size(max=200) String asset, @NotNull @Size(max=2000) String evidence) {}
-    /** Si inScope es falso, el texto parece ajeno a la ciberseguridad: la propuesta se muestra, pero no se aplica sola. */
-    public record Suggestion(boolean inScope, String category, String priority, String reason) {}
+    /**
+     * Si inScope es falso, el texto parece ajeno a la ciberseguridad. order es la frase dirigida a la IA que se encontró, o vacío.
+     * En ambos casos la propuesta se muestra, pero no se aplica sola.
+     */
+    public record Suggestion(boolean inScope, String category, String priority, String reason, String order) {}
     /** possible indica que el texto parece describir un daño ya ocurrido; fact es lo que lo sugiere. */
     public record CriticalCheck(boolean possible, String fact) {}
     public record DraftRequest(@NotBlank @Size(max=20) String status, @NotNull @Size(max=3000) String points) {}
     public record NoteDraft(String note) {}
-    /** summary es null si todavía no existe; stale indica que el ticket cambió después de generarlo. */
-    public record Summary(String summary, boolean stale, boolean pending, boolean automatic, String model, Instant generatedAt) {}
+    /** summary es null si todavía no existe; stale indica que el ticket cambió después de generarlo; order, como en Suggestion. */
+    public record Summary(String summary, boolean stale, boolean pending, boolean automatic, String model, Instant generatedAt, String order) {}
 
     public Status status() { return new Status(model.enabled(), model.enabled() && automatic, model.enabled() ? model.name() : ""); }
 
@@ -93,7 +96,8 @@ public class TicketAiService {
         String category = answer.path("categoria").asString(), priority = answer.path("prioridad").asString(), topic = answer.path("tema").asString();
         // El esquema limita al modelo, pero no todos lo respetan siempre.
         if (!TicketService.CATEGORIES.contains(category) || !TicketService.HOURS.containsKey(priority) || !topic.equals(IN_SCOPE) && !topic.equals(OUT_OF_SCOPE)) throw LocalModel.invalid();
-        return new Suggestion(topic.equals(IN_SCOPE), category, priority, clip(answer.path("motivo").asString(), 300));
+        return new Suggestion(topic.equals(IN_SCOPE), category, priority, clip(answer.path("motivo").asString(), 300),
+                clip(AiOrders.find(Stream.of(input.title(), input.description(), input.asset(), input.evidence())), 200));
     }
 
     /** Pregunta aparte porque, al pedirle la prioridad, el modelo deja en Alta muchos daños ya ocurridos. Solo avisa: decide la persona. */
@@ -138,9 +142,10 @@ public class TicketAiService {
 
     public Summary summary(String id) {
         var ticket = tickets.get(id);
+        String order = clip(AiOrders.find(Stream.concat(Stream.of(ticket.title(), ticket.description(), ticket.asset(), ticket.evidence()), ticket.events().stream().map(TicketModels.Event::detail))), 200);
         return db.query("SELECT * FROM ticket_ai_summary WHERE ticket_number = ?", (r, n) -> new Summary(r.getString("summary"), r.getLong("ticket_version") != ticket.version(),
-                        pending.contains(ticket.id()), r.getBoolean("automatic"), r.getString("model"), r.getTimestamp("generated_at").toInstant()), number(ticket))
-                .stream().findFirst().orElseGet(() -> new Summary(null, false, pending.contains(ticket.id()), false, "", null));
+                        pending.contains(ticket.id()), r.getBoolean("automatic"), r.getString("model"), r.getTimestamp("generated_at").toInstant(), order), number(ticket))
+                .stream().findFirst().orElseGet(() -> new Summary(null, false, pending.contains(ticket.id()), false, "", null, order));
     }
 
     @PreAuthorize("hasAnyRole('ADMIN','ANALYST')")

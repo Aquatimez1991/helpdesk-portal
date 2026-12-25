@@ -9,6 +9,9 @@
 .ai-hint > span { flex: 1; min-width: 180px; }
 .ai-warning { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding: 12px 14px; border: 1px solid var(--tone-amber-line); border-radius: 8px; background: var(--warning-bg); color: var(--tone-amber-ink); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .ai-warning > div { flex: 1; min-width: 0; }
-.ai-warning p { margin: 2px 0 10px; }
+.ai-warning p { margin: 2px 0 0; }
+.ai-warning p + .ai-warning-actions { margin-top: 10px; }
+.ai-card .ai-warning { margin: 10px 0 0; }
+.ai-card .ai-warning p { margin: 2px 0 0; line-height: inherit; }
 .ai-warning-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 @media(max-width: 480px) { .ai-card { margin: 14px 20px 0; } }

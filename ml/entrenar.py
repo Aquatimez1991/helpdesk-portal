@@ -1,6 +1,6 @@
-"""Entrena el clasificador, elige la variante por validación cruzada y la compara con Qwen en los escenarios reservados.
+"""Entrena el clasificador, elige la variante por validación cruzada y la compara con Qwen en las situaciones reservadas.
 
-Uso: python ml/entrenar.py CARPETA_DEL_MODELO_BASE [respuestas de medir_qwen.py]
+Uso: python ml/entrenar.py CARPETA_DEL_MODELO_BASE respuestas_de_medir_qwen.jsonl
 """
 import json
 import sys
@@ -18,6 +18,7 @@ from datos import texts
 from escenarios import PRIORITIES, categories
 
 SEED, FOLDS, REPEATS = 7, 7, 2
+WEIGHTS = (.05, .1, .15, .2, .3, .4, .5)
 MAX_TOKENS, PAD = 512, 1
 TARGETS = {"categoria": categories(), "prioridad": PRIORITIES}
 
@@ -59,63 +60,89 @@ def meaning(c: float):
 VARIANTS = {f"palabras C={c}": (words, "text", c) for c in (1, 10)} | {f"significado C={c}": (meaning, "vector", c) for c in (1, 10, 100)}
 
 
-def probabilities(name: str, inputs: dict, y: np.ndarray, train, test, labels: list[str]) -> np.ndarray:
+def probabilities(name: str, inputs: dict, y: np.ndarray, groups: np.ndarray, train, test, labels: list[str]) -> np.ndarray:
+    """Cada situación pesa lo mismo, tenga 12 textos o 4."""
     build, key, c = VARIANTS[name]
-    model = build(c).fit(inputs[key][train], y[train])
+    model, (_, where, count) = build(c), np.unique(groups[train], return_inverse=True, return_counts=True)
+    weight = len(train) / len(count) / count[where]
+    model.fit(inputs[key][train], y[train], **({"logisticregression__sample_weight": weight} if hasattr(model, "steps") else {"sample_weight": weight}))
     return model.predict_proba(inputs[key][test])[:, [list(model.classes_).index(label) for label in labels]]
 
 
+def mixed(name: str, *args) -> np.ndarray:
+    return np.mean([probabilities(part, *args) for part in name.split(" + ")], axis=0)
+
+
 def scores(truth: np.ndarray, guess: np.ndarray, groups: np.ndarray, labels: list[str]) -> dict:
-    """Los textos de un mismo escenario no son independientes: el intervalo se calcula sorteando escenarios."""
-    hit, ids = truth == guess, np.unique(groups)
-    per, rng = np.array([hit[groups == id].mean() for id in ids]), np.random.default_rng(SEED)
+    """Los textos de una situación no son independientes: se promedia por situación y el intervalo sortea situaciones."""
+    ids, rng = np.unique(groups), np.random.default_rng(SEED)
+    per = np.array([(truth == guess)[groups == id].mean() for id in ids])
     sample = per[rng.integers(0, len(ids), (4000, len(ids)))].mean(1)
-    out = {"acierto": hit.mean(), "desde": np.quantile(sample, .025), "hasta": np.quantile(sample, .975)}
+    out = {"acierto": per.mean(), "desde": np.quantile(sample, .025), "hasta": np.quantile(sample, .975)}
     if labels is PRIORITIES:
         distance = np.array([labels.index(g) - labels.index(t) for t, g in zip(truth, guess)])
         out |= {"por_debajo": (distance > 0).mean(), "por_encima": (distance < 0).mean(), "dos_o_mas": (abs(distance) > 1).mean()}
     return out
 
 
+def agreement(truth: np.ndarray, own: np.ndarray, qwen: np.ndarray) -> None:
+    same = own == qwen
+    print(f"  propio y Qwen coinciden en {same.mean():.0%} y entonces aciertan {(own == truth)[same].mean():.0%}; si no coinciden, Qwen acierta {(qwen == truth)[~same].mean():.0%}")
+
+
 def show(name: str, s: dict) -> None:
     extra = f"  por debajo {s['por_debajo']:.0%}  por encima {s['por_encima']:.0%}  a dos o más niveles {s['dos_o_mas']:.0%}" if "por_debajo" in s else ""
-    print(f"  {name:32} {s['acierto']:.1%}  [{s['desde']:.0%} a {s['hasta']:.0%}]{extra}")
+    print(f"  {name:34} {s['acierto']:.1%}  [{s['desde']:.0%} a {s['hasta']:.0%}]{extra}")
 
 
 if __name__ == "__main__":
     rows = texts()
     inputs = {"text": np.array([join(r) for r in rows], dtype=object), "vector": embed(rows, Path(sys.argv[1]))}
-    groups, use = (np.array([r[key] for r in rows]) for key in ("id", "uso"))
+    groups, use, batch = (np.array([r[key] for r in rows]) for key in ("id", "uso", "lote"))
     train, test = np.where(use == "Entrenamiento")[0], np.where(use == "Prueba")[0]
-    qwen = {(r["id"], r["estilo"]): r for r in map(json.loads, Path(sys.argv[2]).read_text(encoding="utf-8").splitlines())} if len(sys.argv) > 2 else {}
+    qwen = {(r["id"], r["estilo"]): r for r in map(json.loads, Path(sys.argv[2]).read_text(encoding="utf-8").splitlines())}
     asked = np.array([(r["id"], r["estilo"]) in qwen for r in rows])
 
     for target, labels in TARGETS.items():
-        y = np.array([r[target] for r in rows])
-        print(f"\n== {target}: validación cruzada con escenarios completos fuera ({len(np.unique(groups[train]))} escenarios)")
+        y, names = np.array([r[target] for r in rows]), np.array(labels)
+        said = np.array([qwen[r["id"], r["estilo"]][target] if ok else labels[0] for r, ok in zip(rows, asked)])
+        vote = (said[:, None] == names[None]).astype(float)
+
+        print(f"\n== {target}: validación cruzada con situaciones completas fuera ({len(np.unique(groups[train]))})")
         cross = {name: np.zeros((len(rows), len(labels))) for name in VARIANTS}
         for repeat in range(REPEATS):
             for a, b in StratifiedGroupKFold(FOLDS, shuffle=True, random_state=SEED + repeat).split(train, y[train], groups[train]):
                 for name in VARIANTS:
-                    cross[name][train[b]] += probabilities(name, inputs, y, train[a], train[b], labels) / REPEATS
+                    cross[name][train[b]] += probabilities(name, inputs, y, groups, train[a], train[b], labels) / REPEATS
         for w in [n for n in VARIANTS if VARIANTS[n][1] == "text"]:
             for m in [n for n in VARIANTS if VARIANTS[n][1] == "vector"]:
                 cross[f"{w} + {m}"] = (cross[w] + cross[m]) / 2
-        result = {name: scores(y[train], np.array(labels)[p[train].argmax(1)], groups[train], labels) for name, p in cross.items()}
-        for name, s in result.items():
-            show(name, s)
+        result = {name: scores(y[train], names[p[train].argmax(1)], groups[train], labels) for name, p in cross.items()}
         best = max(result, key=lambda name: result[name]["acierto"])
-        if qwen:
-            some = train[asked[train]]
-            print(f"  -- mismos {len(some)} textos que Qwen")
-            show("elegida: " + best, scores(y[some], np.array(labels)[cross[best][some].argmax(1)], groups[some], labels))
-            show("Qwen", scores(y[some], np.array([qwen[rows[i]["id"], rows[i]["estilo"]][target] for i in some]), groups[some], labels))
+        some = train[asked[train]]
+        blends = {w: scores(y[some], names[((1 - w) * cross[best] + w * vote)[some].argmax(1)], groups[some], labels) for w in WEIGHTS}
+        weight = max(blends, key=lambda w: blends[w]["acierto"])
+        show("propio: " + best, scores(y[some], names[cross[best][some].argmax(1)], groups[some], labels))
+        show("Qwen", scores(y[some], said[some], groups[some], labels))
+        for w, s in blends.items():
+            show(f"combinado, peso de Qwen {w}" + (" (elegido)" if w == weight else ""), s)
 
-        print(f"== {target}: prueba reservada ({len(np.unique(groups[test]))} escenarios), con «{best}»")
-        p = np.mean([probabilities(name, inputs, y, train, test, labels) for name in best.split(" + ")], axis=0)
-        guess = np.array(labels)[p.argmax(1)]
-        show("los 12 textos", scores(y[test], guess, groups[test], labels))
-        if qwen:
-            some = asked[test]
-            show("mismos textos que Qwen", scores(y[test][some], guess[some], groups[test][some], labels))
-            show("Qwen", scores(y[test][some], np.array([qwen[rows[i]["id"], rows[i]["estilo"]][target] for i in test[some]]), groups[test][some], labels))
+        agreement(y[some], names[cross[best][some].argmax(1)], said[some])
+
+        print(f"== {target}: prueba reservada")
+        p = np.zeros((len(rows), len(labels)))
+        p[test] = mixed(best, inputs, y, groups, train, test, labels)
+        for title, part in (("todas", test), ("primer lote", test[batch[test] == "1"]), ("segundo lote", test[batch[test] == "2"])):
+            part = part[asked[part]]
+            print(f" {title}: {len(np.unique(groups[part]))} situaciones, {len(part)} textos")
+            own, both = names[p[part].argmax(1)], names[((1 - weight) * p + weight * vote)[part].argmax(1)]
+            for name, guess in (("propio", own), ("Qwen", said[part]), ("combinado", both)):
+                show(name, scores(y[part], guess, groups[part], labels))
+            agreement(y[part], own, said[part])
+        every = np.concatenate([some, test[asked[test]]])
+        final = (1 - weight) * (cross[best] + p) + weight * vote  # Cada texto con la predicción de un modelo que no vio su situación
+        ids = np.unique(groups[every])
+        hit = (names[final.argmax(1)] == y).astype(float) - (said == y)
+        change = np.array([hit[every][groups[every] == id].mean() for id in ids])
+        sample = change[np.random.default_rng(SEED).integers(0, len(ids), (4000, len(ids)))].mean(1)
+        print(f" combinado menos Qwen en las {len(ids)} situaciones: {change.mean():+.1%} [{np.quantile(sample, .025):+.1%} a {np.quantile(sample, .975):+.1%}]")

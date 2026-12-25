@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PRIORITIES = ["Crítica", "Alta", "Media", "Baja"]
-PER_CATEGORY, PER_CATEGORY_PROPOSED = 12, 6
+PER_CATEGORY = {"1": 12, "2": 6}  # Situaciones por categoría en cada lote
 USES = ("Entrenamiento", "Prueba", "Propuesto")
 SERVICE = HERE.parent / "backend/src/main/java/com/cyberdesk/tickets/TicketService.java"
 
@@ -23,10 +23,10 @@ def load() -> list[dict[str, str]]:
     errors += [f"{row['id']}: faltan los hechos o el motivo" for row in rows if not row["hechos"].strip() or not row["motivo"].strip()]
     errors += [f"{key} repetido: {value}" for key in ("id", "hechos") for value, n in Counter(row[key] for row in rows).items() if n > 1]
     errors += [f"{row['id']}: el uso debe ser uno de {', '.join(USES)}" for row in rows if row["uso"] not in USES]
-    for proposed, expected in ((False, PER_CATEGORY), (True, PER_CATEGORY_PROPOSED)):
-        count = Counter(row["categoria"] for row in rows if (row["uso"] == "Propuesto") == proposed)
+    for batch, expected in PER_CATEGORY.items():
+        count = Counter(row["categoria"] for row in rows if row["lote"] == batch)
         if count != {name: expected for name in categories()}:
-            errors.append(f"Se esperaban {expected} escenarios {'propuestos' if proposed else 'aprobados'} por categoría: {dict(count)}")
+            errors.append(f"Se esperaban {expected} escenarios por categoría en el lote {batch}: {dict(count)}")
     if errors:
         raise SystemExit("\n".join(errors))
     return rows
@@ -38,7 +38,7 @@ def render(everything: list[dict[str, str]]) -> str:
     out = [
         "# Escenarios para entrenar el clasificador de tickets", "",
         "Archivo generado desde `escenarios.csv` con `python ml/escenarios.py`. Todos los casos son ficticios.", "",
-        "Los doce primeros de cada categoría se aprobaron el 25/12/2026. Para cambiar uno, edita `escenarios.csv`, ajusta sus textos en `textos/` y vuelve a entrenar.", "",
+        "Aprobados el 25/12/2026. Para cambiar uno, edita `escenarios.csv`, ajusta sus textos en `textos/` y vuelve a entrenar.", "",
         "## Criterios de prioridad aprobados", "",
         "| Prioridad | Criterio |", "| --- | --- |",
         "| Crítica | Daño confirmado o en curso: archivos cifrados, datos robados, cuenta de administrador tomada, servicio esencial caído |",

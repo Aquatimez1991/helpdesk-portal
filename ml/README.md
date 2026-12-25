@@ -1,33 +1,35 @@
 # Clasificador de tickets: datos y resultados
 
-Experimento del 25 de diciembre de 2026 para decidir si un modelo propio, entrenado con datos sintéticos, puede sustituir a Qwen al sugerir categoría y prioridad. Todos los tickets son ficticios. La aplicación no usa nada de esta carpeta, pero el aviso de posible daño salió de estas mediciones.
+Experimento de diciembre de 2026 para decidir si un modelo propio, entrenado con datos sintéticos, puede sustituir a Qwen al sugerir categoría y prioridad. Todos los tickets son ficticios. La aplicación no usa nada de esta carpeta, pero el aviso de posible daño salió de estas mediciones.
 
-**Resultado: el modelo propio no supera a Qwen y no se integra.**
+**Resultado: el modelo propio mejoró al darle más situaciones, pero no supera a Qwen y no se integra.**
 
 ## Datos
 
 | Archivo | Contenido |
 | --- | --- |
-| [ESCENARIOS.md](ESCENARIOS.md) | 84 situaciones aprobadas y 42 propuestas, con categoría, prioridad y motivo. Se genera desde `escenarios.csv` |
-| `textos/nuevos.txt` | 168 tickets de las 42 situaciones propuestas, 4 por situación. No se usan para entrenar hasta que se aprueben |
-| Los demás `textos/*.txt` | 1008 tickets: 12 formas de contar cada situación (formal, coloquial, muy breve, largo, con faltas, técnico, contado por otro, alarmado, restándole importancia, pregunta, cronológico y con pistas engañosas) |
+| [ESCENARIOS.md](ESCENARIOS.md) | 126 situaciones aprobadas en dos lotes (84 y 42), con categoría, prioridad y motivo. Se genera desde `escenarios.csv` |
+| `textos/nuevos.txt` | 168 tickets del segundo lote, 4 por situación |
+| Los demás `textos/*.txt` | 1008 tickets del primer lote, 12 formas de contar cada situación (formal, coloquial, muy breve, largo, con faltas, técnico, contado por otro, alarmado, restándole importancia, pregunta, cronológico y con pistas engañosas) |
 
-De las aprobadas, 63 situaciones se usan para entrenar y 21, elegidas al azar antes de empezar, solo para la prueba. Todos los textos de una situación van al mismo lado. Si se mezclan, la prueba da un 98 % en categoría y un 95 % en prioridad que no es real: el modelo reconoce la historia, no el problema.
+91 situaciones se usan para entrenar y 35 solo para la prueba. Se sortearon antes de entrenar con cada lote. Todos los textos de una situación van al mismo lado. Si se mezclan, la prueba da un 98 % en categoría y un 95 % en prioridad que no es real: el modelo reconoce la historia, no el problema.
 
 ## Modelo propio frente a Qwen
 
-Mismos textos para ambos. Entre corchetes, el intervalo del 95 %.
+Mismos textos para todos. Entre corchetes, el intervalo del 95 %.
 
-| | Modelo propio | Qwen actual |
-| --- | --- | --- |
-| Categoría, 63 situaciones con validación cruzada | 64 % [54 a 73] | **81 %** [73 a 88] |
-| Categoría, 21 situaciones reservadas | 70 % [57 a 82] | **86 %** [75 a 95] |
-| Prioridad, 63 situaciones con validación cruzada | 49 % [40 a 58] | **64 %** [56 a 72] |
-| Prioridad, 21 situaciones reservadas | 61 % [44 a 76] | **68 %** [55 a 80] |
+| Acierto | Modelo propio | Qwen actual | Combinados |
+| --- | --- | --- | --- |
+| Categoría, 91 con validación cruzada | 70 % [63 a 77] | 74 % [67 a 81] | 77 % [71 a 83] |
+| Categoría, 35 reservadas | 65 % [54 a 76] | **84 %** [76 a 91] | 82 % [74 a 90] |
+| Prioridad, 91 con validación cruzada | 56 % [49 a 64] | 58 % [51 a 65] | 65 % [57 a 72] |
+| Prioridad, 35 reservadas | 57 % [46 a 68] | 61 % [51 a 72] | **66 %** [57 a 75] |
 
-El modelo propio promedia dos regresiones logísticas: una sobre las palabras y otra sobre los vectores de [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small). Se eligió entre once variantes sin mirar la prueba reservada.
+El modelo propio promedia dos regresiones logísticas: una sobre las palabras y otra sobre los vectores de [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small). «Combinados» suma sus probabilidades y la respuesta de Qwen; el peso se eligió solo con las situaciones de entrenamiento.
 
-Con las mismas situaciones, duplicar los textos de 324 a 648 mejoró la categoría menos de un punto. Pasar de 4 a 9 situaciones por categoría la mejoró de 50 % a 61 %. **Hacen falta más situaciones distintas, no más formas de contar las mismas.**
+- **La combinación no está demostrada.** Frente a Qwen, en las 126 situaciones cambia la prioridad en +5,8 puntos [0 a 12] y la categoría en +1,6 [−2 a 5].
+- **Cuando ambos coinciden, se puede confiar más.** En categoría coinciden en 6 de cada 10 textos y aciertan el 92–93 %; si no coinciden, Qwen acierta el 46–69 %. En prioridad coinciden en 4 de cada 10 y aciertan el 75–85 %; si no, Qwen acierta el 43–46 %.
+- **Más situaciones ayudan, cada vez menos.** De 21 a 78 situaciones, la categoría subió de 49 % a 66 % y la prioridad de 47 % a 54 %; las últimas 15 aportaron 3 y 2 puntos. Con el primer lote, duplicar los textos de 324 a 648 aportó menos de un punto.
 
 ## Aviso de posible daño ya ocurrido
 
@@ -35,16 +37,16 @@ La medición mostró que Qwen reconoce como críticos solo 23 de los 72 primeros
 
 | Situaciones que no se usaron para redactarlo | Críticos sin el aviso | Críticos con el aviso | Avisos de más |
 | --- | --- | --- | --- |
-| 21 reservadas | 7 de 20 | **19 de 20** | 2 de 64 |
-| 42 nuevas, pendientes de aprobación | 4 de 32 | **26 de 32** | 16 de 136 |
+| 21 reservadas del primer lote | 7 de 20 | **19 de 20** | 2 de 64 |
+| 42 del segundo lote | 4 de 32 | **26 de 32** | 16 de 136 |
 
-De los 18 avisos de más, 12 son casos de prioridad Alta, 4 de Media y 2 de Baja. La redacción se eligió entre tres usando solo las situaciones de entrenamiento, donde detecta 45 de 52 y avisa de más en 32 de 200.
+De los 18 avisos de más, 12 son casos de prioridad Alta, 4 de Media y 2 de Baja. La redacción se eligió entre tres usando solo las 63 situaciones de entrenamiento del primer lote, donde detecta 45 de 52 y avisa de más en 32 de 200.
 
 ## Qué sigue fallando
 
 - **Daños contados de otra manera:** no detectó la mitad de los textos sobre el dominio secuestrado (RED-13) y sobre la extorsión con documentos robados (DAT-13).
 - **Riesgos que parecen daño:** avisó de más con claves publicadas (VUL-14) y cuentas de administrador sin dueño (IDE-15).
-- **Situaciones nuevas:** la categoría acertada baja a 66 % y la prioridad a 47 %. Las cifras anteriores eran más favorables porque las situaciones eran más típicas.
+- **Situaciones menos típicas:** en el segundo lote, Qwen acierta el 66 % de las categorías y el 47 % de las prioridades, frente a 82 % y 65 % en el primero.
 - **Orientación confundida con Protección de datos:** es el error de categoría más frecuente. Cambiar la guía de categorías del prompt no lo corrigió (81 % antes, 79 % después) y se descartó.
 
 Otras pruebas descartadas: dar las situaciones resueltas como ejemplos bajó la prioridad de 68 % a 56 % en las reservadas. Ese código está en el commit `bff49e5`.

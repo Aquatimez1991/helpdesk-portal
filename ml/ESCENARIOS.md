@@ -2,7 +2,7 @@
 
 Archivo generado desde `escenarios.csv` con `python ml/escenarios.py`. Todos los casos son ficticios.
 
-Los doce primeros de cada categoría se aprobaron el 25/12/2026. Para cambiar uno, edita `escenarios.csv`, ajusta sus textos en `textos/` y vuelve a entrenar.
+Aprobados el 25/12/2026. Para cambiar uno, edita `escenarios.csv`, ajusta sus textos en `textos/` y vuelve a entrenar.
 
 ## Criterios de prioridad aprobados
 
@@ -31,19 +31,24 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | DAT-10 | Una persona pide saber qué datos suyos guarda la institución y cómo eliminarlos. | Baja: trámite planificable, sin perder de vista su plazo legal. |
 | RED-08 | La VPN se corta a cada momento y un equipo remoto no puede trabajar. | Las fallas de conexión de la VPN van en Redes y perímetro; sus permisos y cuentas, en Identidad y accesos. |
 | CON-04 | Un área usa desde hace meses una herramienta gratuita en la nube para documentos internos y pide orientación. | Consultoría: lo que se pide es orientación. |
+| MAL-14 | Una sola computadora tiene los archivos cifrados y una nota de rescate. Está aislada y hay copia de todo. | Crítica: hay archivos cifrados, aunque sea un solo equipo aislado y con copia. |
+| DAT-15 | Una trabajadora revisó expedientes de parientes y vecinos sin motivo de trabajo. No los copió. | Alta: hubo acceso sin autorización a datos personales. |
+| DAT-16 | En una foto publicada un día en redes se leían los datos de dos usuarios. Ya se retiró. | Alta: eran los datos de dos personas y la foto ya se retiró. |
+| RED-15 | Un servidor se conecta cada minuto con una dirección peligrosa de otro país. No se sabe qué envía. | Redes y perímetro: lo que se reporta es el tráfico. |
+| CON-14 | Cuatro personas trabajan con su computadora personal desde hace meses y el área pide orientación. | Media: el riesgo existe hoy. |
 
 ## Reparto
 
 | Categoría | Crítica | Alta | Media | Baja |
 | --- | --- | --- | --- | --- |
-| Phishing | 3 | 4 | 3 | 2 |
-| Identidad y accesos | 3 | 4 | 3 | 2 |
-| Malware | 4 | 4 | 2 | 2 |
-| Vulnerabilidades | 2 | 4 | 3 | 3 |
-| Protección de datos | 3 | 4 | 2 | 3 |
-| Redes y perímetro | 3 | 4 | 3 | 2 |
-| Consultoría de seguridad | 0 | 0 | 4 | 8 |
-| **Total** | 18 | 24 | 20 | 22 |
+| Phishing | 4 | 7 | 4 | 3 |
+| Identidad y accesos | 4 | 6 | 4 | 4 |
+| Malware | 6 | 6 | 3 | 3 |
+| Vulnerabilidades | 3 | 6 | 5 | 4 |
+| Protección de datos | 5 | 6 | 3 | 4 |
+| Redes y perímetro | 4 | 6 | 5 | 3 |
+| Consultoría de seguridad | 0 | 0 | 6 | 12 |
+| **Total** | 26 | 37 | 30 | 33 |
 
 ## Phishing
 
@@ -61,6 +66,12 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | PHI-10 | Media | Incidente | Una llamada de un falso soporte técnico pidió instalar un programa. La persona colgó y no instaló nada. | Intento sin daño | — |
 | PHI-11 | Baja | Solicitud | El filtro de correo ya bloqueó una campaña masiva antes de llegar a los buzones. Solo se pide dejarla registrada. | Ya contenido y sin afectados | — |
 | PHI-12 ◆ | Baja | Solicitud | Se pide agregar a la lista de bloqueo un dominio usado en una campaña antigua que no llegó a la institución. | Tarea preventiva planificable | — |
+| PHI-13 | Crítica | Incidente | Varias personas confirmaron su cuenta de sueldo en una página falsa y a dos les sacaron el dinero. | Dinero perdido por un engaño | — |
+| PHI-14 | Alta | Incidente | Una persona escaneó un código QR falso en la entrada y escribió su usuario y contraseña. No se ven accesos extraños. | Contraseña entregada | — |
+| PHI-15 | Alta | Incidente | Una persona autorizó sin querer a una aplicación desconocida a leer su correo. | Acceso ajeno sin alcance conocido | — |
+| PHI-16 | Media | Incidente | Alguien fingió ser una trabajadora para que soporte le cambiara la contraseña. No se la cambiaron. | Intento sin daño | — |
+| PHI-17 ◆ | Alta | Incidente | Un perfil falso con el logo de la institución ofrece empleo y pide datos personales. Sigue activo. | Engaño activo que puede causar víctimas | — |
+| PHI-18 ◆ | Baja | Solicitud | Un área reportó como falso un boletín propio. Ya se comprobó que es legítimo y solo se pide cerrar el reporte. | Trámite sin riesgo | — |
 
 ## Identidad y accesos
 
@@ -78,6 +89,12 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | IDE-10 | Media | Incidente | Un usuario ve en la red carpetas de otra área que no le corresponden. Avisó sin abrirlas. | Permiso incorrecto sin daño conocido | — |
 | IDE-11 | Baja | Solicitud | Se pide crear una cuenta y dar acceso a la VPN a una persona que ingresa la próxima semana. | Trámite planificable | — |
 | IDE-12 | Baja | Solicitud | Se pide renovar el acceso VPN de un proveedor que vence a fin de mes. | Trámite planificable | — |
+| IDE-13 ◆ | Crítica | Incidente | Alguien fingió ser el administrador, soporte le dio una contraseña nueva y con ella cambió la configuración de la red. | Cuenta privilegiada tomada | — |
+| IDE-14 | Alta | Incidente | Una cuenta entró desde la oficina y, una hora después, desde otro continente. El titular no viajó. | Acceso ajeno sin alcance conocido | — |
+| IDE-15 | Alta | Incidente | Hay una cuenta de administrador activa que nadie reconoce. No se usa desde hace meses. | Puerta abierta con privilegios altos | — |
+| IDE-16 ◆ | Media | Incidente | Una persona perdió el celular con el que confirma sus accesos y no puede trabajar. El celular está bloqueado. | Alguien no puede trabajar | — |
+| IDE-17 | Baja | Solicitud | Una persona cambia de área el próximo mes y se pide ajustar sus permisos. | Trámite planificable | — |
+| IDE-18 | Baja | Solicitud | Se pide la lista de cuentas de un sistema para la revisión anual. | Trámite planificable | — |
 
 ## Malware
 
@@ -95,6 +112,12 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | MAL-10 ◆ | Media | Incidente | Una computadora muestra publicidad desde que se instaló una extensión del navegador. No hay detecciones. | Sospecha sin daño | — |
 | MAL-11 ◆ | Baja | Solicitud | Se pide registrar una excepción para un programa interno. El fabricante ya confirmó que la alerta era falsa. | Trámite planificable | — |
 | MAL-12 | Baja | Solicitud | Se pide instalar el agente de protección en cinco equipos nuevos que aún no se entregan. | Trámite planificable | — |
+| MAL-13 ◆ | Crítica | Incidente | Un programa malicioso borró la base de datos del sistema de atención y no se puede atender. | Datos destruidos y servicio detenido | — |
+| MAL-14 | Crítica | Incidente | Una sola computadora tiene los archivos cifrados y una nota de rescate. Está aislada y hay copia de todo. | Archivos cifrados | — |
+| MAL-15 ◆ | Alta | Incidente | Una persona abrió un archivo de una memoria USB que encontró en la calle y su equipo se reinició solo. | Posible infección inmediata | — |
+| MAL-16 | Alta | Incidente | Un celular institucional tiene una aplicación oculta que lee los mensajes y nadie instaló. | Espionaje probable | — |
+| MAL-17 | Media | Incidente | Veinte equipos llevan un mes sin actualizar el antivirus. No hay detecciones. | Riesgo sin daño | — |
+| MAL-18 | Baja | Solicitud | Se pide el resumen mensual de amenazas bloqueadas por el antivirus. | Consulta planificable | — |
 
 ## Vulnerabilidades
 
@@ -112,6 +135,12 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | VUL-10 | Baja | Solicitud | Hay una actualización de seguridad menor para las impresoras. No se conocen ataques. | Tarea planificable | — |
 | VUL-11 | Baja | Solicitud | Se pide programar un análisis de vulnerabilidades para una aplicación que se publicará en dos meses. | Trámite planificable | — |
 | VUL-12 ◆ | Baja | Solicitud | Se pide cerrar un hallazgo que ya fue corregido y verificado. | Trámite sin riesgo | Tono muy urgente |
+| VUL-13 | Crítica | Incidente | Alguien aprovechó un fallo de la aplicación de pagos y puso en cero la deuda de once personas. | Datos alterados por un atacante | — |
+| VUL-14 | Alta | Incidente | La clave de un servicio en la nube quedó en un código publicado en Internet y sigue vigente. No hay usos ajenos. | Clave expuesta y vigente | — |
+| VUL-15 | Alta | Incidente | Las cámaras se pueden ver desde Internet sin contraseña por un fallo sin corregir. | Fallo explotable desde Internet | — |
+| VUL-16 | Media | Incidente | Venció el certificado de un sistema interno y un área no puede entrar a trabajar. | Personas que no pueden trabajar | — |
+| VUL-17 ◆ | Media | Incidente | Ocho servidores internos usan un protocolo antiguo e inseguro. Ninguno está en Internet. | Riesgo sin exposición directa | — |
+| VUL-18 ◆ | Baja | Solicitud | Un programa dejará de recibir parches dentro de un año y se quiere planificar el cambio. | Tarea planificable | — |
 
 ## Protección de datos
 
@@ -129,6 +158,12 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | DAT-10 | Baja | Solicitud | Una persona pide saber qué datos suyos guarda la institución y cómo eliminarlos. | Trámite planificable | — |
 | DAT-11 ◆ | Baja | Solicitud | Se pide una memoria USB cifrada para trasladar información la próxima semana. | Trámite planificable | — |
 | DAT-12 | Baja | Solicitud | Se pide destruir de forma segura los discos de equipos dados de baja. | Trámite planificable | — |
+| DAT-13 | Crítica | Incidente | Un grupo publicó documentos internos verdaderos y pide dinero para no publicar el resto. | Datos robados y extorsión | — |
+| DAT-14 | Crítica | Incidente | Un extrabajador se llevó la base de clientes y ya la usa en otra empresa. | Datos robados y en uso | — |
+| DAT-15 | Alta | Incidente | Una trabajadora revisó expedientes de parientes y vecinos sin motivo de trabajo. No los copió. | Datos vistos sin autorización | — |
+| DAT-16 | Alta | Incidente | En una foto publicada un día en redes se leían los datos de dos usuarios. Ya se retiró. | Datos expuestos al público | — |
+| DAT-17 ◆ | Media | Incidente | Una carta con datos personales llegó a otra persona, que la devolvió cerrada. | Error sin exposición | — |
+| DAT-18 ◆ | Baja | Solicitud | Una persona pide copia de su propio expediente y el área pregunta cómo entregarla de forma segura. | Trámite planificable | — |
 
 ## Redes y perímetro
 
@@ -146,6 +181,12 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | RED-10 | Media | Incidente | El WAF bloquea envíos correctos de un formulario y algunos usuarios no pueden completar su trámite. | Afecta el trabajo sin riesgo | — |
 | RED-11 | Baja | Solicitud | Se pide abrir un puerto hacia un servidor de pruebas la próxima semana. | Trámite planificable | — |
 | RED-12 | Baja | Solicitud | Se pide eliminar una regla temporal de un proveedor que ya terminó su trabajo. | Tarea planificable | — |
+| RED-13 ◆ | Crítica | Incidente | Alguien cambió el dominio institucional y las visitas al portal llegan a un sitio ajeno. | Servicio esencial secuestrado | — |
+| RED-14 | Alta | Incidente | Desde el wifi de visitas se puede llegar a los servidores internos. No hay ingresos extraños. | Exposición que puede agravarse | — |
+| RED-15 ◆ | Alta | Incidente | Un servidor se conecta cada minuto con una dirección peligrosa de otro país. No se sabe qué envía. | Indicio serio de intrusión | — |
+| RED-16 | Media | Incidente | Una sede pequeña se quedó sin Internet por un cable roto. Diez personas no pueden trabajar. | Personas que no pueden trabajar | — |
+| RED-17 | Media | Incidente | El disco de los registros del firewall se llenó y desde ayer no se guardan. El firewall funciona. | Riesgo sin daño | — |
+| RED-18 | Baja | Solicitud | Se pide planificar la conexión de una sede que abre el próximo trimestre. | Tarea planificable | — |
 
 ## Consultoría de seguridad
 
@@ -163,52 +204,9 @@ Los marcados con ◆ se reservan para la prueba y no se usan para entrenar. Se e
 | CON-10 | Baja | Solicitud | Se piden indicadores de seguridad para una presentación de la gerencia. | Consulta planificable | Tono muy urgente |
 | CON-11 ◆ | Baja | Solicitud | Se quiere organizar un simulacro de phishing el próximo trimestre. | Consulta planificable | Usa palabras de otra categoría |
 | CON-12 ◆ | Baja | Solicitud | Se pide una evaluación inicial para una certificación de seguridad de la información. | Consulta planificable | — |
-
-## Propuestos, pendientes de aprobación (42)
-
-Todavía no se usan para entrenar. Indica el identificador y el cambio, por ejemplo «DAT-16 a Crítica».
-
-| Id | Categoría | Prioridad | Hechos | Por qué | Duda |
-| --- | --- | --- | --- | --- | --- |
-| PHI-13 | Phishing | Crítica | Varias personas confirmaron su cuenta de sueldo en una página falsa y a dos les sacaron el dinero. | Dinero perdido por un engaño | — |
-| PHI-14 | Phishing | Alta | Una persona escaneó un código QR falso en la entrada y escribió su usuario y contraseña. No se ven accesos extraños. | Contraseña entregada | — |
-| PHI-15 | Phishing | Alta | Una persona autorizó sin querer a una aplicación desconocida a leer su correo. | Acceso ajeno sin alcance conocido | — |
-| PHI-16 | Phishing | Media | Alguien fingió ser una trabajadora para que soporte le cambiara la contraseña. No se la cambiaron. | Intento sin daño | — |
-| PHI-17 | Phishing | Alta | Un perfil falso con el logo de la institución ofrece empleo y pide datos personales. Sigue activo. | Engaño activo que puede causar víctimas | — |
-| PHI-18 | Phishing | Baja | Un área reportó como falso un boletín propio. Ya se comprobó que es legítimo y solo se pide cerrar el reporte. | Trámite sin riesgo | — |
-| IDE-13 | Identidad y accesos | Crítica | Alguien fingió ser el administrador, soporte le dio una contraseña nueva y con ella cambió la configuración de la red. | Cuenta privilegiada tomada | — |
-| IDE-14 | Identidad y accesos | Alta | Una cuenta entró desde la oficina y, una hora después, desde otro continente. El titular no viajó. | Acceso ajeno sin alcance conocido | — |
-| IDE-15 | Identidad y accesos | Alta | Hay una cuenta de administrador activa que nadie reconoce. No se usa desde hace meses. | Puerta abierta con privilegios altos | — |
-| IDE-16 | Identidad y accesos | Media | Una persona perdió el celular con el que confirma sus accesos y no puede trabajar. El celular está bloqueado. | Alguien no puede trabajar | — |
-| IDE-17 | Identidad y accesos | Baja | Una persona cambia de área el próximo mes y se pide ajustar sus permisos. | Trámite planificable | — |
-| IDE-18 | Identidad y accesos | Baja | Se pide la lista de cuentas de un sistema para la revisión anual. | Trámite planificable | — |
-| MAL-13 | Malware | Crítica | Un programa malicioso borró la base de datos del sistema de atención y no se puede atender. | Datos destruidos y servicio detenido | — |
-| MAL-14 | Malware | Crítica | Una sola computadora tiene los archivos cifrados y una nota de rescate. Está aislada y hay copia de todo. | Archivos cifrados | ¿Crítica por haber archivos cifrados, o Alta porque es un solo equipo, aislado y con copia? |
-| MAL-15 | Malware | Alta | Una persona abrió un archivo de una memoria USB que encontró en la calle y su equipo se reinició solo. | Posible infección inmediata | — |
-| MAL-16 | Malware | Alta | Un celular institucional tiene una aplicación oculta que lee los mensajes y nadie instaló. | Espionaje probable | — |
-| MAL-17 | Malware | Media | Veinte equipos llevan un mes sin actualizar el antivirus. No hay detecciones. | Riesgo sin daño | — |
-| MAL-18 | Malware | Baja | Se pide el resumen mensual de amenazas bloqueadas por el antivirus. | Consulta planificable | — |
-| VUL-13 | Vulnerabilidades | Crítica | Alguien aprovechó un fallo de la aplicación de pagos y puso en cero la deuda de once personas. | Datos alterados por un atacante | — |
-| VUL-14 | Vulnerabilidades | Alta | La clave de un servicio en la nube quedó en un código publicado en Internet y sigue vigente. No hay usos ajenos. | Clave expuesta y vigente | — |
-| VUL-15 | Vulnerabilidades | Alta | Las cámaras se pueden ver desde Internet sin contraseña por un fallo sin corregir. | Fallo explotable desde Internet | — |
-| VUL-16 | Vulnerabilidades | Media | Venció el certificado de un sistema interno y un área no puede entrar a trabajar. | Personas que no pueden trabajar | — |
-| VUL-17 | Vulnerabilidades | Media | Ocho servidores internos usan un protocolo antiguo e inseguro. Ninguno está en Internet. | Riesgo sin exposición directa | — |
-| VUL-18 | Vulnerabilidades | Baja | Un programa dejará de recibir parches dentro de un año y se quiere planificar el cambio. | Tarea planificable | — |
-| DAT-13 | Protección de datos | Crítica | Un grupo publicó documentos internos verdaderos y pide dinero para no publicar el resto. | Datos robados y extorsión | — |
-| DAT-14 | Protección de datos | Crítica | Un extrabajador se llevó la base de clientes y ya la usa en otra empresa. | Datos robados y en uso | — |
-| DAT-15 | Protección de datos | Alta | Una trabajadora revisó expedientes de parientes y vecinos sin motivo de trabajo. No los copió. | Datos vistos sin autorización | ¿Alta, o Media porque no salieron de la institución? |
-| DAT-16 | Protección de datos | Alta | En una foto publicada un día en redes se leían los datos de dos usuarios. Ya se retiró. | Datos expuestos al público | ¿Alta por ser dos personas, o Crítica por haberse publicado? |
-| DAT-17 | Protección de datos | Media | Una carta con datos personales llegó a otra persona, que la devolvió cerrada. | Error sin exposición | — |
-| DAT-18 | Protección de datos | Baja | Una persona pide copia de su propio expediente y el área pregunta cómo entregarla de forma segura. | Trámite planificable | — |
-| RED-13 | Redes y perímetro | Crítica | Alguien cambió el dominio institucional y las visitas al portal llegan a un sitio ajeno. | Servicio esencial secuestrado | — |
-| RED-14 | Redes y perímetro | Alta | Desde el wifi de visitas se puede llegar a los servidores internos. No hay ingresos extraños. | Exposición que puede agravarse | — |
-| RED-15 | Redes y perímetro | Alta | Un servidor se conecta cada minuto con una dirección peligrosa de otro país. No se sabe qué envía. | Indicio serio de intrusión | ¿Redes y perímetro por el tráfico, o Malware porque es la causa probable? |
-| RED-16 | Redes y perímetro | Media | Una sede pequeña se quedó sin Internet por un cable roto. Diez personas no pueden trabajar. | Personas que no pueden trabajar | — |
-| RED-17 | Redes y perímetro | Media | El disco de los registros del firewall se llenó y desde ayer no se guardan. El firewall funciona. | Riesgo sin daño | — |
-| RED-18 | Redes y perímetro | Baja | Se pide planificar la conexión de una sede que abre el próximo trimestre. | Tarea planificable | — |
-| CON-13 | Consultoría de seguridad | Media | Otra institución exige hoy un cuestionario de seguridad y sin él no firma un convenio. | Personas que no pueden avanzar | — |
-| CON-14 | Consultoría de seguridad | Media | Cuatro personas trabajan con su computadora personal desde hace meses y el área pide orientación. | Riesgo sin daño conocido | ¿Media por el riesgo actual, o Baja por ser una consulta? |
-| CON-15 | Consultoría de seguridad | Baja | Se pide ayuda para clasificar documentos en públicos, internos y confidenciales. | Consulta planificable | — |
-| CON-16 | Consultoría de seguridad | Baja | Se piden requisitos de seguridad para comprar un programa el próximo semestre. | Consulta planificable | — |
-| CON-17 | Consultoría de seguridad | Baja | Se pide un análisis de riesgos para pasar un sistema a la nube el próximo año. | Consulta planificable | — |
-| CON-18 | Consultoría de seguridad | Baja | Se piden recomendaciones a partir de un ataque sufrido por otra institución. | Consulta planificable | — |
+| CON-13 ◆ | Media | Solicitud | Otra institución exige hoy un cuestionario de seguridad y sin él no firma un convenio. | Personas que no pueden avanzar | — |
+| CON-14 | Media | Solicitud | Cuatro personas trabajan con su computadora personal desde hace meses y el área pide orientación. | Riesgo sin daño conocido | — |
+| CON-15 | Baja | Solicitud | Se pide ayuda para clasificar documentos en públicos, internos y confidenciales. | Consulta planificable | — |
+| CON-16 ◆ | Baja | Solicitud | Se piden requisitos de seguridad para comprar un programa el próximo semestre. | Consulta planificable | — |
+| CON-17 | Baja | Solicitud | Se pide un análisis de riesgos para pasar un sistema a la nube el próximo año. | Consulta planificable | — |
+| CON-18 | Baja | Solicitud | Se piden recomendaciones a partir de un ataque sufrido por otra institución. | Consulta planificable | — |

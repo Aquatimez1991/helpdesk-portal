@@ -8,12 +8,12 @@ from pathlib import Path
 from escenarios import HERE, load
 
 STYLES = ["formal", "coloquial", "muy breve", "largo", "con faltas", "técnico", "contado por otro", "alarmado", "restándole importancia", "pregunta", "cronológico", "con pistas engañosas"]
-# Los escenarios propuestos llevan menos textos: la medición mostró que más formas de contar lo mismo apenas ayudan.
-PROPOSED_STYLES = ["coloquial", "largo", "restándole importancia", "con pistas engañosas"]
+# El segundo lote lleva menos textos: la medición mostró que más formas de contar lo mismo apenas ayudan.
+SHORT_STYLES = ["coloquial", "largo", "restándole importancia", "con pistas engañosas"]
 
 
 def styles(scenario: dict[str, str]) -> list[str]:
-    return PROPOSED_STYLES if scenario["uso"] == "Propuesto" else STYLES
+    return SHORT_STYLES if scenario["lote"] == "2" else STYLES
 
 
 def texts() -> list[dict[str, str]]:
@@ -33,7 +33,7 @@ def texts() -> list[dict[str, str]]:
                 scenario = scenarios.get(current)
                 if scenario and position < len(styles(scenario)):
                     out.append({"id": current, "estilo": styles(scenario)[position], "titulo": title, "descripcion": description,
-                                "categoria": scenario["categoria"], "prioridad": scenario["prioridad"], "uso": scenario["uso"]})
+                                "categoria": scenario["categoria"], "prioridad": scenario["prioridad"], "uso": scenario["uso"], "lote": scenario["lote"]})
                 position += 1
     count = Counter(row["id"] for row in out)
     errors += [f"{id}: tiene {count[id]} textos y se esperaban {len(styles(row))}" for id, row in scenarios.items() if count[id] != len(styles(row))]

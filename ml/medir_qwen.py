@@ -58,8 +58,8 @@ def ask(system: str, reminder: str, row: dict[str, str], check: bool) -> dict:
 def sample() -> list[dict[str, str]]:
     """Siempre los mismos cuatro textos por situación."""
     rng, by_id = random.Random(20261225), {}
-    # Los propuestos van al final para no alterar el sorteo de los aprobados.
-    for row in sorted(texts(), key=lambda row: row["uso"] == "Propuesto"):
+    # Los lotes nuevos van al final para no alterar el sorteo de los anteriores.
+    for row in sorted(texts(), key=lambda row: row["lote"]):
         by_id.setdefault(row["id"], []).append(row)
     return [row for rows in by_id.values() for row in rng.sample(rows, PER_SCENARIO)]
 

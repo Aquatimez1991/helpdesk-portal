@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from datos import texts
-from escenarios import PRIORITIES, USES
+from escenarios import PRIORITIES
 
 
 def read(path: str) -> dict[tuple[str, str], dict]:
@@ -26,8 +26,9 @@ def rate(hits: dict[tuple[str, str], bool]) -> str:
 if __name__ == "__main__":
     truth = {(row["id"], row["estilo"]): row for row in texts()}
     suggestion, check = read(sys.argv[1]), read(sys.argv[2])
-    for use in USES:
-        keys = [key for key in suggestion if key in check and truth[key]["uso"] == use]
+    # El aviso se redactó mirando solo el entrenamiento del primer lote; el segundo es posterior.
+    for title, batch, uses in (("Usadas para redactar el aviso", "1", ["Entrenamiento"]), ("Reservadas del primer lote", "1", ["Prueba"]), ("Segundo lote", "2", ["Entrenamiento", "Prueba"])):
+        keys = [key for key in suggestion if key in check and truth[key]["lote"] == batch and truth[key]["uso"] in uses]
         if not keys:
             continue
         real = {key: truth[key]["prioridad"] for key in keys}
@@ -35,7 +36,7 @@ if __name__ == "__main__":
         before = {key: suggestion[key]["prioridad"] == "Crítica" for key in keys}
         after = {key: before[key] or check[key]["aviso"] for key in keys}
         critical = [key for key in keys if real[key] == "Crítica"]
-        print(f"\n{use}: {len(keys)} textos de {len({key[0] for key in keys})} escenarios")
+        print(f"\n{title}: {len(keys)} textos de {len({key[0] for key in keys})} situaciones")
         print(f"  categoría acertada     {rate({key: suggestion[key]['categoria'] == truth[key]['categoria'] for key in keys})}")
         print(f"  prioridad acertada     {rate({key: suggestion[key]['prioridad'] == real[key] for key in keys})}")
         print(f"  críticos sin el aviso  {rate({key: before[key] for key in critical})}")

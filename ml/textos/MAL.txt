@@ -1,0 +1,156 @@
+# MAL-01
+Archivos cifrados y nota de rescate en el servidor de documentos | Los archivos del servidor de documentos cambiaron de extensión y no se pueden abrir. En cada carpeta hay una nota que exige un pago para recuperarlos.
+No se abre ningún archivo y piden plata | En el servidor de documentos todos los archivos tienen un nombre raro y hay un texto que dice que paguemos para recuperarlos.
+Piden rescate por los archivos | Servidor de documentos con archivos cifrados.
+No podemos abrir los documentos compartidos | Esta mañana nadie de la oficina pudo abrir los documentos de la carpeta común. Primero pensamos que era la actualización del programa de textos. Luego vimos que los archivos terminan en unas letras que nunca habíamos visto y que hay un archivo nuevo, léeme, que habla de una billetera electrónica y un plazo de 72 horas.
+los archivos cambiaron de nombre | no abre nada del servidor de documentos y hay un txt q pide pago en bitcoin
+Ransomware en servidor de archivos | Cifrado masivo con extensión desconocida desde las 03:20. Notas de rescate en todas las carpetas compartidas. Copias sombra eliminadas. Servidor aún conectado a la red.
+Varias áreas sin documentos | Tres jefaturas me reportan que sus documentos del servidor no abren y que apareció un mensaje pidiendo dinero a cambio de la clave.
+NOS SECUESTRARON LOS ARCHIVOS | Todo el servidor de documentos está cifrado, dejaron una nota pidiendo rescate, no sabemos qué hacer. Ayuda por favor.
+Extensión desconocida en documentos | Los archivos del servidor tienen ahora otra extensión. Intenté renombrarlos y no funciona. También hay un documento en inglés que menciona un pago. ¿Será alguna actualización?
+¿Cómo abro archivos con esta extensión? | Todos los del servidor de documentos cambiaron de un día para otro y dejaron un mensaje que pide pagar por una clave. ¿Con qué programa se abren?
+Evolución en el servidor de documentos | 03:20 empiezan a cambiar las extensiones. 05:00 termina en las carpetas principales. 08:00 los usuarios no pueden abrir nada. 08:20 encontramos la nota de rescate.
+Falla de permisos en documentos | Pido revisar permisos porque no abren los documentos del servidor. Soporte dice que los permisos están bien, que los archivos están cifrados y que hay una nota que pide un pago.
+# MAL-02
+Propagación de malware con quince equipos fuera de servicio | Un mismo programa malicioso se está propagando por la red. Hasta el momento hay quince computadoras afectadas que no pueden utilizarse.
+Se está pasando el virus de una máquina a otra | Empezó en una computadora y ya van quince que no sirven. Sigue avanzando.
+Virus extendiéndose | 15 equipos afectados y fuera de uso.
+Computadoras que se apagan una tras otra | A las nueve se puso lenta la computadora de mesa de partes y luego se reinició con la pantalla en negro. Media hora después pasó lo mismo en caja y después en archivo. Llevamos la cuenta en un papel y ya son quince. El técnico dice que en todas encontró el mismo archivo malicioso y que siguen cayendo.
+hay un virus en varias pcs | ya son 15 maquinas con el mismo virus y no prenden bien, cada rato cae otra
+Propagación lateral activa | Mismo hash malicioso en 15 estaciones. Movimiento por recursos compartidos administrativos. Equipos inutilizados. La cifra aumentó de 9 a 15 en la última hora.
+Reporte de varias oficinas | Me llaman de cuatro oficinas porque sus computadoras dejaron de funcionar. Los técnicos hallaron el mismo malware en quince equipos y el número sigue creciendo.
+SE ESTÁ INFECTANDO TODA LA OFICINA | Quince computadoras muertas y siguen cayendo, es el mismo virus en todas. ¿Apagamos todo? Respondan por favor.
+Varios equipos con el mismo problema | Hay unas quince computadoras que no se pueden usar, todas con el mismo programa malicioso. Hace una hora eran menos. Vamos atendiendo una por una.
+¿Desconectamos la red? | El mismo programa dañino ya dejó fuera de uso quince equipos y pasa de uno a otro. ¿Aislamos el piso completo?
+Conteo de equipos afectados | 9:00 un equipo. 9:40 cuatro equipos. 10:15 nueve. 10:50 quince. En todos aparece el mismo programa malicioso y ninguno se puede usar.
+Pedido de computadoras de reemplazo | Necesitamos quince computadoras prestadas porque las nuestras quedaron inutilizables. Todas tienen el mismo programa malicioso y hay más equipos empezando a fallar. La conexión a Internet está normal.
+# MAL-03
+Programa desconocido con salida confirmada de documentos internos | Se encontró en un servidor un programa desconocido que envió documentos internos a una dirección externa. Los registros confirman el envío.
+Un programa espía mandó nuestros documentos afuera | En un servidor había un programa que nadie instaló y ya se comprobó que mandó documentos internos a Internet.
+Programa envió documentos fuera | Confirmado en los registros del servidor.
+Tráfico alto en un servidor | Un servidor estaba usando mucho Internet por las noches y creíamos que eran las copias. Al revisarlo hallamos un programa con nombre parecido al de Windows que comprime carpetas y las manda a una dirección de otro país. En su propio registro figura la lista de documentos internos ya enviados.
+un programa raro saco archivos del servidor | encontramos un programa q nadie puso y estuvo enviando documentos internos a una ip de fuera, ya lo confirmamos en el log
+Exfiltración mediante malware | Binario no firmado en servidor interno con persistencia por tarea programada. 6,2 GB de documentos enviados por HTTPS a una IP externa. Transferencia confirmada en el proxy y en el propio equipo.
+Hallazgo del proveedor de soporte | El proveedor que revisa el servidor encontró un programa oculto que ya envió documentos internos a una dirección externa. Nos mostró el registro.
+Nos están robando documentos con un virus | Hay un programa en el servidor sacando nuestros documentos, ya comprobamos que salieron. Paren eso ya.
+Programa que no reconozco en el servidor | Hay un programa que no recuerdo haber instalado. Según el registro, envió varias carpetas internas a una dirección de fuera. Aparte de eso, el servidor funciona bien.
+¿Qué es este programa? | Está en nuestro servidor, nadie lo instaló y en su registro consta que envió documentos internos a una dirección externa. ¿Lo elimino o lo conservo como prueba?
+Análisis del servidor | Día 1: se instala un programa sin autorización. Días 2 a 6: envía documentos internos cada noche a una IP externa. Día 7: lo descubrimos y confirmamos los envíos.
+Consumo de Internet elevado | Pido revisar el ancho de banda de un servidor. La causa ya apareció: un programa malicioso que sube nuestros documentos internos a un equipo externo. No es una falla del firewall.
+# MAL-04
+Respaldos eliminados y acceso remoto no autorizado en servidor principal | Los respaldos del servidor principal desaparecieron y se encontró instalado un programa de acceso remoto que nadie del equipo reconoce.
+No están los respaldos y hay un programa raro | Se borraron todas las copias y en el servidor principal hay un programa de control remoto que ninguno puso.
+Faltan respaldos y hay un control remoto ajeno | En el servidor principal.
+Recuperar los respaldos de la semana | Necesito que recuperen los respaldos. Fui a buscar la copia del martes para restaurar un archivo y la carpeta estaba vacía, también las de semanas anteriores. No se programó ninguna limpieza. Otro detalle es que en el servidor principal hay un programa para manejarlo a distancia, instalado anteayer, y nadie de nosotros lo puso.
+se borraron las copias de seguridad | no hay ningun backup y en el servidor principal aparecio un programa de acceso remoto q nadie instalo
+Indicadores previos a ransomware en servidor crítico | Borrado de copias y del catálogo de respaldos. Herramienta de administración remota instalada como servicio hace 36 horas sin autorización. Conexiones entrantes activas.
+Informe del operador de respaldos | El operador indica que las copias del servidor principal ya no existen. Al revisar el equipo encontró una herramienta de control remoto que el equipo no instaló.
+SIN RESPALDOS Y ALGUIEN DENTRO DEL SERVIDOR | Borraron las copias de seguridad y hay un programa de control remoto desconocido en el servidor principal. Creemos que siguen conectados.
+Pedido de restauración de copias | Solo necesito que restauren las copias de seguridad, que ya no están. Vi además un programa de acceso remoto en el servidor principal. Supongo que lo puso algún proveedor, aunque ninguno lo reconoce.
+¿Quién borró los respaldos? | La carpeta está vacía y en el servidor principal hay una herramienta de acceso remoto que nadie del equipo instaló. ¿Fue algún mantenimiento?
+Hallazgos en el servidor principal | Martes 22:00: se instala un programa de acceso remoto. Miércoles 01:00: se eliminan los respaldos. Miércoles 09:00: lo notamos. Nadie autorizó ninguna de las dos acciones.
+Espacio libre inesperado en el disco de copias | El disco de respaldos amaneció vacío y no fue por una falla del disco. En el servidor principal apareció el mismo día un programa de acceso remoto que nadie reconoce. Los usuarios trabajan con normalidad.
+# MAL-05
+Troyano detectado en equipo de contabilidad, equipo aislado | El agente de protección detectó un troyano en una computadora de contabilidad. El equipo fue aislado de la red y se requiere su análisis.
+Virus en una computadora de contabilidad | El antivirus avisó que hay un troyano en una máquina de contabilidad. Ya la desconectamos.
+Troyano en contabilidad | Equipo aislado. Falta revisarlo.
+Alerta en la computadora de una contadora | La contadora estaba registrando facturas cuando salió un cuadro rojo del programa de protección con la palabra troyano. Nos llamó y le quitamos el cable de red. La computadora está apagada en nuestra oficina. Ella usa esa máquina para los pagos, por eso queremos saber qué alcanzó a hacer el programa.
+salio troyano en una pc | el antivirus detecto un troyano en la maquina de contabilidad, ya la aislamos de la red. falta revisarla
+Detección EDR: troyano activo en estación de contabilidad | Proceso malicioso detectado en ejecución, severidad alta. Equipo contenido por el agente. Pendiente análisis de memoria y de credenciales almacenadas.
+Aviso de la jefa de contabilidad | La jefa de contabilidad comunica que una de sus computadoras fue retirada de la red porque se detectó un troyano. Pide saber cuándo la revisarán.
+TROYANO EN CONTABILIDAD!! | Saltó la alerta de un troyano en la máquina donde se hacen los pagos. La aislamos, pero no sabemos si robó algo.
+Equipo separado de la red | Tenemos apartada una computadora de contabilidad porque el agente marcó un troyano. Está aislada. Queda pendiente revisarla.
+¿Qué sigue después de aislar un equipo? | El agente encontró un troyano en una computadora de contabilidad y la sacamos de la red. ¿La formateamos o la analizan primero?
+Atención de alerta de protección | 11:20 el agente detecta un troyano en contabilidad. 11:22 aísla el equipo. 11:30 avisamos a la usuaria. Pendiente: análisis para saber qué hizo.
+La computadora de contabilidad no tiene red | Una computadora de contabilidad se quedó sin red y piden revisar el cable. No es el cable: el agente la aisló porque detectó un troyano.
+# MAL-06
+Instalación de software pirata y protección desactivada | Una persona instaló un programa sin licencia descargado de Internet. Desde entonces, la protección del equipo aparece desactivada y no se puede activar.
+Instalaron un programa pirata y se apagó el antivirus | Un compañero bajó un programa crackeado y desde ahí el antivirus está desactivado y no prende.
+Programa pirata, antivirus apagado | No se deja volver a activar.
+El antivirus aparece en rojo | Mi hijo me pasó un enlace para descargar un editor de video gratis, de esos que vienen con un activador. Para instalarlo decía que había que permitir todo, y así lo hice. Desde ese día el icono de protección está en rojo y cuando pulso en activar vuelve a apagarse solo. La computadora es la de la oficina.
+se desactivo el antivirus | instale un programa con crack y ahora el antivirus sale desactivado, no me deja prenderlo
+Manipulación del agente de protección tras ejecutar un crack | Ejecución de activador con privilegios de administrador local. Servicio de protección detenido y claves del registro modificadas. Sin telemetría desde entonces.
+Equipo sin protección en mi área | Encontré que un trabajador instaló software pirata en su computadora. La protección dejó de funcionar ese mismo día y no podemos encenderla.
+Creo que metí un virus | Bajé un programa pirata y ahora la protección se apaga sola cada vez que la prendo. Estoy asustado, ayúdenme.
+Antivirus que no enciende | El antivirus no enciende desde que instalé un programa que bajé de una página de descargas gratuitas con activador. Fuera de eso, todo va bien.
+¿Por qué no puedo activar la protección? | Se apagó después de instalar un programa sin licencia con un activador y no deja volver a encenderla. ¿Es peligroso?
+Cambios en mi equipo | Lunes: descargo e instalo un programa pirata. Lunes en la tarde: la protección aparece desactivada. Martes: intento activarla y se apaga sola. Hoy: sigue igual.
+Licencia para un editor de video | Pido una licencia de un editor. Había instalado uno pirata y desde entonces la protección del equipo quedó desactivada y no puedo encenderla. No he recibido correos sospechosos.
+# MAL-07
+Minero de criptomonedas en servidor | Un servidor presenta lentitud extrema. Se identificó un proceso de minería de criptomonedas que alguien instaló sin autorización.
+Un servidor está minando criptomonedas | El servidor iba lentísimo y era porque alguien le metió un programa para minar.
+Servidor lento por un minero | Alguien lo instaló sin permiso.
+Lentitud en el servidor de aplicaciones | Los usuarios se quejan desde el lunes de que el sistema tarda mucho. Aumentamos memoria y siguió igual. Ayer vimos un proceso que usa el procesador al cien por ciento todo el día, con un nombre sin sentido. Buscamos el nombre y corresponde a un programa que genera criptomonedas. Nadie lo instaló de forma oficial.
+servidor muy lento | el procesador esta al 100 x un programa de minar monedas, nadie sabe quien lo puso
+Cryptominer en servidor de aplicaciones | Proceso con conexión a un pool de minería, CPU sostenida al 98 %. Persistencia por tarea programada creada con una cuenta de servicio. Vector de entrada sin determinar.
+Queja de usuarios por lentitud | Varios usuarios reportan demoras. El técnico comprobó que en el servidor corre un minero de criptomonedas que no fue instalado por nosotros.
+Alguien se metió al servidor para minar!! | Encontramos un minero de criptomonedas funcionando en nuestro servidor. Entraron y lo dejaron ahí, y no sabemos cómo.
+Mejorar el rendimiento de un servidor | El servidor está lento. Vi que hay un programa minero consumiendo el procesador, seguramente lo dejó alguien. ¿Podrían ampliar la capacidad?
+¿Se puede quitar un minero sin reinstalar? | Un servidor nuestro está muy lento porque tiene instalado un programa de minería que nadie autorizó. ¿Cómo lo eliminamos y cómo sabemos por dónde entró?
+Diagnóstico de lentitud | Lunes: quejas por lentitud. Martes: se amplía la memoria sin mejora. Miércoles: se halla un proceso de minería de criptomonedas instalado sin autorización.
+Lentitud de la red | Reportan que la red está lenta. La red está bien: el servidor tiene el procesador ocupado por un minero de criptomonedas que instaló un desconocido. Los datos de usuarios están en otro servidor.
+# MAL-08
+Ejecución de contenido en documento adjunto con ventana de comandos | Una persona abrió un documento adjunto y habilitó su contenido. Apareció brevemente una ventana negra. El antivirus no muestra alertas.
+Abrí un archivo y salió una ventana negra | Me mandaron un Excel, le di a habilitar contenido y se abrió y cerró una ventana negra. El antivirus no dice nada.
+Ventana negra al abrir un adjunto | Habilité el contenido. Sin alertas.
+Algo pasó al abrir un documento | Recibí un documento de Word que supuestamente era un currículum. Se veía borroso y arriba decía que habilite el contenido para verlo bien. Lo hice y por un segundo apareció una ventana negra con letras blancas que se cerró sola. El documento siguió borroso. La computadora funciona normal y el antivirus está en verde.
+abri un excel y parpadeo una ventana negra | tenia macros y le di habilitar, salio algo negro y se cerro. el antivirus no aviso nada
+Macro ejecutada con lanzamiento de consola | Usuario habilitó macros en un documento externo. Se observa winword.exe iniciando powershell.exe con parámetros codificados. Sin detección del antivirus. Equipo todavía en red.
+Un trabajador abrió un adjunto extraño | Un colaborador abrió un documento que llegó por correo y activó su contenido. Me cuenta que se vio una ventana negra. No hay avisos del antivirus.
+Abrí algo malo seguro!! | Habilité el contenido de un archivo adjunto y salió una pantalla negra con letras. El antivirus no detecta nada, pero tengo mucho miedo de haber infectado la oficina.
+Documento que no se ve bien | Un documento adjunto se ve borroso aunque habilité el contenido. Al hacerlo parpadeó una ventana negra. El antivirus está normal, así que solo necesito ver el documento.
+¿Es normal que salga una ventana negra? | Ocurrió al abrir un archivo que me enviaron y habilitar su contenido. El antivirus no muestra nada. ¿Apago la computadora?
+Apertura de un adjunto | 14:01 abro el archivo. 14:02 habilito el contenido. 14:02 aparece y desaparece una ventana negra. 14:10 reviso el antivirus y no hay alertas. 14:15 reporto.
+Actualizar mi programa de oficina | Pido actualizar Word porque un archivo adjunto no se ve bien. Le habilité el contenido y se abrió una ventana negra un segundo. No escribí ninguna contraseña en ninguna página.
+# MAL-09
+Archivo malicioso en USB bloqueado antes de su apertura | El antivirus detectó y eliminó un archivo de una memoria USB antes de que fuera abierto. No hay otras alertas en el equipo.
+El antivirus borró un archivo de mi USB | Conecté una memoria y el antivirus eliminó un archivo antes de que yo abriera algo.
+USB con archivo bloqueado | El antivirus lo eliminó antes de abrirlo.
+Memoria de un visitante | Un visitante nos trajo su presentación en una memoria. Al conectarla, el antivirus mostró un aviso de amenaza eliminada, antes de que hiciéramos doble clic en algo. Copiamos la presentación desde el correo y devolvimos la memoria. Hicimos un análisis completo del equipo y salió limpio.
+virus en un usb | puse un usb y el antivirus dijo q elimino una amenaza, no llegue a abrir nada. todo normal despues
+Detección en medio extraíble, amenaza eliminada | Archivo malicioso bloqueado por protección en tiempo real al montar la unidad. Sin ejecución. Análisis completo posterior sin hallazgos.
+Aviso de una usuaria por su memoria | Una usuaria conectó una memoria y el antivirus quitó un archivo antes de que lo abriera. Su equipo no muestra más alertas.
+SALIÓ UN VIRUS EN MI COMPUTADORA | Puse mi memoria USB y salió un aviso rojo. Dice que la amenaza fue eliminada. No abrí ningún archivo, pero estoy preocupadísima.
+Aviso del antivirus al usar una memoria | El antivirus eliminó un archivo de una memoria antes de abrirlo. Solo lo comento por si necesitan revisar la memoria.
+¿Puedo seguir usando esta memoria? | Al conectarla, el antivirus bloqueó y borró un archivo. No lo había abierto. ¿Es seguro usarla de nuevo?
+Conexión de memoria USB | 15:00 conecto la memoria. 15:00 el antivirus bloquea un archivo. 15:01 lo elimina. 15:30 análisis completo sin resultados. No abrí nada.
+Recuperar un archivo de mi memoria | Me falta un archivo en la memoria USB. El antivirus lo eliminó por malicioso al conectarla, antes de abrirlo. No hay archivos cifrados ni nada extraño en la computadora.
+# MAL-10
+Publicidad constante tras instalar una extensión del navegador | Una computadora muestra anuncios de forma continua desde que se instaló una extensión en el navegador. El análisis del antivirus no reporta detecciones.
+Me sale publicidad a cada rato | Desde que puse una extensión en el navegador me salen anuncios por todos lados. El antivirus no encuentra nada.
+Anuncios por una extensión | El antivirus no detecta nada.
+Ventanas de publicidad en el navegador | Buscaba una forma de convertir archivos y una página me recomendó una extensión gratuita. Funciona, pero desde ese día se abren pestañas con ofertas y juegos, y la página de inicio cambió sola. Pasé el antivirus dos veces y no salió nada. Es molesto, aunque puedo trabajar.
+publicidad en el chrome | instale una extension y ahora sale propaganda en todas las paginas, el antivirus dice q esta limpio
+Posible adware por extensión de navegador | Extensión de tercero con permiso para leer y modificar páginas. Redirecciones y anuncios inyectados. Sin detecciones en el equipo ni conexiones anómalas.
+Consulta de un usuario de archivo | A un usuario de archivo le aparecen anuncios desde que agregó una extensión al navegador. El antivirus no muestra ninguna alerta.
+Mi computadora está llena de anuncios!! | No para de salir publicidad desde que agregué una extensión, ya no lo soporto. El antivirus dice que no hay nada.
+Anuncios de más | El navegador abre algo de publicidad desde que instalé un complemento. El análisis salió limpio. Cuando puedan, le dan una mirada.
+¿Cómo quito estos anuncios? | Aparecieron luego de instalar una extensión del navegador. El antivirus no detecta amenazas. ¿Hay que borrar algo más?
+Aparición de anuncios | Lunes: instalo una extensión para convertir archivos. Lunes: empiezan los anuncios. Martes: análisis del antivirus sin detecciones. Hoy: continúan.
+Internet lento y con ventanas | Pido revisar mi conexión porque se abren muchas ventanas de publicidad. Empezó con una extensión del navegador, el antivirus no detecta nada y la velocidad medida es normal.
+# MAL-11
+Excepción en el antivirus para programa interno | Se solicita registrar una excepción para un programa interno. El fabricante del antivirus confirmó por escrito que la alerta era un falso positivo.
+El antivirus se equivoca con nuestro programa | El fabricante ya dijo que la alerta era falsa. ¿Pueden poner la excepción para que no vuelva a salir?
+Registrar excepción | Alerta falsa, confirmada por el fabricante.
+Seguimiento del caso con el fabricante | La semana pasada el antivirus marcó como sospechoso el programa de turnos que hicieron nuestros desarrolladores. Enviamos la muestra al fabricante y ayer respondió que es una alerta equivocada y que la corregirá en una próxima versión. Mientras tanto, piden que agreguemos una excepción. El programa sigue funcionando.
+falso positivo del antivirus | ya nos confirmaron q el programa de turnos esta limpio, solo falta poner la excepcion. sin apuro
+Exclusión por hash para aplicación interna | Falso positivo confirmado por el fabricante en el caso abierto. Crear exclusión por hash, no por carpeta, con vencimiento a 90 días.
+Pedido del equipo de desarrollo | Desarrollo pide agregar su programa a las excepciones. El fabricante del antivirus revisó el archivo y confirmó que no es malicioso.
+Quiten esa alerta de troyano por favor!! | Ya se confirmó con el fabricante que no es un troyano, es nuestro propio programa. Registren la excepción para que deje de salir el aviso.
+Excepción pendiente | Queda por registrar la excepción del programa interno. El fabricante validó que la alerta era falsa. Puede hacerse esta semana o la próxima.
+¿Quién registra las excepciones del antivirus? | Tenemos un programa propio marcado por error y la confirmación del fabricante de que está limpio. ¿Qué datos necesitan?
+Gestión de falso positivo | Día 1: alerta sobre el programa interno. Día 2: se envía al fabricante. Día 5: confirma que es una falsa alarma. Pendiente: registrar la excepción.
+Alerta de ransomware en un programa propio | La alerta decía ransomware, pero el fabricante ya la descartó: es nuestro programa que comprime archivos. No hay archivos dañados. Solo pedimos la excepción.
+# MAL-12
+Instalación del agente de protección en equipos nuevos | Se solicita instalar el agente de protección en cinco equipos nuevos que todavía no han sido entregados a los usuarios.
+Poner antivirus a cinco máquinas nuevas | Llegaron cinco computadoras nuevas y hay que ponerles el agente antes de repartirlas.
+Agente en cinco equipos nuevos | Aún no se entregan.
+Preparación de laptops para el nuevo local | La próxima quincena abrimos un local pequeño y compramos cinco laptops. Están en sus cajas en el almacén. Antes de entregarlas necesitamos que tengan el agente de protección y la configuración estándar. Podemos llevarlas a su oficina el día que nos digan.
+antivirus para pcs nuevas | tenemos 5 laptops sin entregar, me ayudan instalando la proteccion cuando puedan?
+Despliegue de agente en cinco estaciones | Equipos en almacén, sin asignar y sin conexión a la red. Incluir en el grupo estándar de políticas. Entrega prevista en dos semanas.
+Solicitud de almacén | Almacén informa que tiene cinco computadoras nuevas guardadas y pide que se les instale el agente antes de asignarlas.
+No entreguen las laptops sin protección! | Son cinco laptops nuevas que siguen en almacén. Por favor instalen el agente antes de que alguien se las lleve.
+Equipos por configurar | Cinco computadoras nuevas esperan el agente de protección. No hay fecha fija de entrega.
+¿Cuándo pueden instalar el agente? | Son cinco equipos nuevos que todavía no entregamos. ¿Los llevamos nosotros o lo hacen a distancia?
+Entrega de equipos nuevos | Lunes: llegan cinco laptops. Martes: inventario. Pendiente: instalar el agente de protección. Fin de mes: entrega a los usuarios.
+Protección contra virus y robo de datos | Para evitar virus y robo de datos en el nuevo local, pedimos instalar el agente en cinco equipos que aún están en sus cajas. No hay ningún incidente.

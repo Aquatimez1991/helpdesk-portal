@@ -1,0 +1,156 @@
+# PHI-01
+Transferencia a cuenta fraudulenta por correo falso de proveedor | Tesorería recibió un correo que simulaba ser de un proveedor habitual e informaba un cambio de cuenta bancaria. Se realizó el pago a la nueva cuenta y el proveedor real confirmó que nunca envió ese mensaje.
+Nos estafaron con un pago | Mi compañera de tesorería pagó una factura a la cuenta que le mandaron por correo y resulta que el correo no era del proveedor. La plata ya salió.
+Pago a estafador | Correo falso de proveedor. Ya se transfirió el dinero.
+Problema con el pago al proveedor de limpieza | Buenos días. La semana pasada estuvimos cerrando el mes y había muchos pagos pendientes. Entre ellos llegó un mensaje del proveedor de limpieza con el logo de siempre, pidiendo que desde ahora depositemos en otro banco. Como venía con la factura adjunta, se hizo el depósito el jueves. Hoy el proveedor llamó a reclamar que no le pagamos y ahí nos dimos cuenta de que la cuenta no era suya.
+pagamos a una cuenta q no era | hola, nos llego un correo del proveedor cambiando el numero de cuenta y se le deposito, ahora dice el proveedor q el no mando nada. q hacemos
+Fraude BEC con desembolso confirmado | Suplantación de proveedor mediante dominio similar (una letra cambiada). Tesorería ejecutó la transferencia a la cuenta indicada por el atacante. Se conserva el correo con cabeceras y el comprobante de la operación.
+Reporte de pago indebido en tesorería | Informo como jefe del área que una persona de mi equipo realizó ayer una transferencia siguiendo instrucciones de un correo que creyó del proveedor. Ya verificamos que el correo era falso y que el dinero llegó a un tercero.
+URGENTE nos robaron con un correo falso | Por favor ayuda ya, se hizo una transferencia grande a unos estafadores que se hicieron pasar por un proveedor. El banco dice que el dinero ya fue abonado en la otra cuenta.
+Consulta sobre un depósito | No sé si corresponde a ustedes. Hicimos un depósito a un proveedor según los datos que llegaron por correo y parece que el correo no era de ellos. El proveedor dice que no recibió nada.
+¿Qué se hace si ya pagamos a un correo falso? | Transferimos el monto de una factura a la cuenta que figuraba en un correo y luego supimos que era una suplantación. ¿Pueden ayudarnos a guardar las pruebas y avisar al banco?
+Cronología de pago fraudulento | Lunes: llega correo con nuevos datos bancarios del proveedor. Martes: tesorería aprueba y transfiere. Miércoles: el proveedor pregunta por su pago. Jueves: se confirma que el correo era falso.
+Error en los datos bancarios de un proveedor | Solicito corregir la cuenta de un proveedor en el sistema. La cuenta que registramos vino en un correo que resultó falso y ya se le abonaron dos facturas. No hay virus en la computadora, el antivirus está limpio.
+# PHI-02
+Credenciales de administrador entregadas en página falsa con accesos no reconocidos | Un administrador de sistemas ingresó su contraseña en una página que imitaba el portal de acceso. El registro muestra ingresos posteriores con su cuenta desde ubicaciones que no reconoce.
+El admin cayó en un correo falso | Uno de los chicos de sistemas puso su clave de administrador en una web trucha que le llegó al correo y ahora hay entradas con su usuario que no son de él.
+Admin engañado, cuenta en uso ajeno | Escribió su clave en un enlace falso. Ya hay ingresos que no son suyos.
+Caso con la cuenta de un administrador | Ayer por la tarde, mientras hacía el cambio de las impresoras, nuestro administrador recibió un aviso de que su buzón estaba lleno. Entró al enlace, puso su usuario y contraseña y la página se quedó en blanco. No le dio importancia. Hoy revisando el historial encontró tres sesiones abiertas de madrugada con su cuenta, desde una ciudad donde no tenemos personal.
+clave de admin en pagina falsa | soy administrador de servidores, puse mi contraseña en un link q parecia de microsoft y ahora veo sesiones mias q yo no abri
+Phishing exitoso contra cuenta privilegiada | Usuario con rol de administrador de dominio envió credenciales a un kit de phishing. Eventos de inicio de sesión posteriores desde dos IP externas no asociadas al usuario. Sesiones aún activas.
+Reporto lo ocurrido a un compañero de infraestructura | Mi compañero, que administra los servidores, entregó su contraseña en una página de inicio de sesión falsa. Hemos visto que alguien está usando su cuenta en este momento.
+AYUDA están dentro con la cuenta del administrador | El administrador puso su clave en un enlace engañoso y ya entraron con ella, se ven conexiones que no son de él. Necesitamos cortar esto ahora mismo.
+Inicios de sesión raros después de un correo | Creo que no es nada grave, pero abrí un correo que pedía validar mi cuenta de administrador, puse mis datos y desde entonces aparecen inicios de sesión en horas en que yo estaba durmiendo.
+¿Cómo cierro sesiones que no son mías? | Administro los sistemas del área. Ingresé mi contraseña en una página que resultó ser una copia falsa y veo sesiones de otra persona con mi usuario. ¿Qué debo revocar primero?
+Secuencia de compromiso de administrador | 16:10 recibe correo de validación. 16:12 ingresa su clave de administrador en el enlace. 02:40 primer acceso desde el extranjero. 03:05 segundo acceso. 08:30 el titular confirma que no fue él.
+Cambio de contraseña de administrador | Pido cambiar mi contraseña de administrador. La escribí en una página que imitaba la nuestra, a la que llegué por un correo, y ya figuran ingresos ajenos. Lo del firewall de ayer es otro tema y ya está resuelto.
+# PHI-03
+Cobros falsos enviados desde un buzón interno tomado | Un tercero accedió al buzón de un trabajador y envió solicitudes de pago falsas a clientes. Varios clientes confirmaron que ya realizaron los pagos.
+Están cobrando a nuestros clientes desde un correo nuestro | Alguien se metió al correo de ventas y mandó facturas falsas a los clientes. Algunos ya pagaron y nos están llamando molestos.
+Buzón tomado, clientes pagaron | Enviaron cobros falsos desde nuestra cuenta. Ya hay pagos hechos.
+Reclamos de clientes por pagos que no recibimos | Desde el lunes recibimos llamadas de clientes que dicen haber pagado una deuda pendiente. Al principio pensamos que era un error de cobranza, porque justo cambiamos de sistema. Después un cliente nos reenvió el mensaje y sí, salió de la cuenta de una compañera, pero ella no lo escribió y la cuenta bancaria no es nuestra. Por lo menos cuatro clientes ya depositaron.
+mandaron cobros desde mi correo | buenas, desde mi correo salieron mensajes a clientes pidiendo q paguen a otra cuenta, yo no los mande y ya pagaron varios
+Compromiso de buzón con fraude a terceros | Cuenta de correo interna usada para enviar facturas con datos bancarios alterados a 26 contactos externos. Existe regla que oculta las respuestas. Tres pagos confirmados por los clientes a la cuenta del atacante.
+Un cliente nos avisa de un cobro sospechoso | Un cliente informa que pagó una factura enviada desde el correo de nuestra asistente. Ella no la envió. Otros dos clientes acaban de decir lo mismo.
+Nos están usando para estafar clientes!!! | Desde una cuenta nuestra siguen saliendo correos de cobro falsos, los clientes ya están pagando a los delincuentes. Hay que detenerlo de inmediato.
+Correos enviados que no recuerdo | En mis enviados hay unos mensajes de cobro a clientes que no recuerdo haber escrito. Un par de clientes me dicen que ya depositaron, aunque el número de cuenta no es el de la empresa.
+¿Pueden bloquear un correo que está cobrando a clientes? | El buzón de facturación está mandando cobros con una cuenta bancaria desconocida. Nadie del área los envía y hay clientes que ya pagaron. ¿Cómo lo paramos y a quiénes avisamos?
+Línea de tiempo de cobros no autorizados | Día 1: ingreso extraño al buzón de cobranza. Día 2: salen 40 correos con cuenta bancaria cambiada. Día 3: dos clientes pagan. Día 4: un tercero paga y nos avisa.
+Actualización de datos bancarios enviada por error | Los clientes preguntan por qué cambiamos de banco. No cambiamos nada: el aviso salió de una cuenta nuestra que otra persona está manejando y varios ya transfirieron. No es una caída del servidor de correo.
+# PHI-04
+Usuario entregó credenciales en sitio que imita el correo institucional | Una trabajadora ingresó su usuario y contraseña en una página que imitaba el acceso al correo institucional. Se revisó el historial y por ahora no hay accesos que ella no reconozca.
+Puse mi clave en una página falsa | Me llegó un correo que decía que mi buzón se iba a cerrar, entré y puse mi clave. Después vi que la dirección era otra. No noto nada raro todavía.
+Clave escrita en web falsa | Imitaba nuestro correo. Sin accesos extraños hasta ahora.
+Posible página falsa de correo | Hola, les cuento por si acaso. Ayer estaba terminando un informe y me salió un mensaje de que debía confirmar mi cuenta para seguir recibiendo correos. Entré, puse mis datos y me devolvió a la página normal del correo. Hoy una amiga me dijo que a ella le pasó lo mismo y que era falso. En mi actividad reciente solo aparece mi computadora y mi celular.
+le di mi contraseña a una pagina falsa creo | abri un link del correo y me pidio usuario y clave, los puse y no paso nada. creo q era falso xq la direccion estaba rara
+Envío de credenciales a sitio de phishing sin uso posterior | Usuaria estándar envió credenciales a un dominio que clona el portal de correo. Sin inicios de sesión anómalos en las últimas 24 horas. Contraseña aún no cambiada.
+Una compañera ingresó sus datos en un enlace falso | Una trabajadora de mi área me comenta que puso su contraseña en una página idéntica a la del correo. Revisamos y solo se ven sus propios ingresos.
+Me robaron la contraseña!! | Caí en un correo falso y escribí mi usuario y mi clave, estoy muy asustada. Todavía puedo entrar a mi correo y no veo movimientos raros, pero ya tienen mi clave.
+Comentario sobre un correo del buzón | Solo para informar: respondí al formulario de verificación de correo con mi usuario y contraseña y luego supe que no era oficial. Todo sigue funcionando normal, así que no hay apuro.
+¿Debo cambiar mi clave? | Ayer ingresé a una página de correo que no era la verdadera y escribí mi contraseña. No he visto accesos de otras personas. ¿Es suficiente con cambiarla?
+Detalle de lo ocurrido con mi cuenta | 9:15 recibo un aviso de cuota llena. 9:17 abro el enlace y escribo usuario y contraseña. 9:20 noto que la dirección no es la nuestra. 9:40 reviso mis accesos y no hay ninguno ajeno.
+Mi correo pide verificación a cada rato | Pido revisar mi cuenta. Hace un rato la validé en un enlace que llegó por mensaje y puse mi contraseña, pero la página no era de la institución. Mi antivirus no dice nada y mis archivos están bien.
+# PHI-05
+Aprobación de verificación de acceso no solicitada tras abrir un enlace | Una persona abrió un enlace recibido por correo y minutos después aprobó en su celular una solicitud de acceso que no había iniciado. Se desconoce quién la originó.
+Acepté un aviso en el celular que no era mío | Abrí un link y al rato me salió en el celular lo de aprobar el ingreso. Le di aceptar sin pensar y yo no estaba entrando a nada.
+Aprobé un acceso ajeno | Me llegó la notificación después de abrir un enlace y la acepté.
+Notificación de acceso aprobada por costumbre | Estaba en una reunión y abrí un mensaje sobre un documento compartido. Me pidió iniciar sesión. Poco después sonó mi teléfono con la aplicación de verificación y, como siempre me la pide en las mañanas, apreté aprobar. Luego pensé que yo no había entrado a ningún sistema en ese momento.
+acepte la notificacion sin querer | me llego lo de verificar en el cel despues de abrir un correo y le puse si, pero yo no estaba ingresando a nada
+MFA aprobado por el usuario sin inicio de sesión propio | Usuario interactuó con enlace de phishing y aprobó una solicitud push de segundo factor que no generó. Posible sesión establecida por un tercero. Pendiente de revisar registros.
+Un trabajador aprobó una solicitud desconocida | Un colaborador de mi equipo aceptó en su teléfono un ingreso que no había pedido. Fue justo después de abrir un enlace que recibió por correo.
+Creo que dejé entrar a alguien!! | Abrí un enlace y me salió aprobar acceso en el celular, lo aprobé y NO era yo. Por favor revisen si alguien está dentro de mi cuenta.
+Aviso en la app de verificación | Me salió el mensaje de siempre para confirmar mi ingreso y lo confirmé, aunque no estaba usando la computadora. Antes había abierto un enlace. Supongo que fue un error del sistema.
+¿Qué pasa si aprobé un ingreso que no hice? | Después de entrar a un enlace de un correo me pidió aprobar en el teléfono y lo hice. Ahora dudo porque no estaba iniciando sesión. ¿Pueden ver quién entró?
+Secuencia de la verificación | 11:02 abro el enlace del correo. 11:04 escribo mi clave. 11:05 llega la solicitud al celular y la apruebo. 11:10 me doy cuenta de que no estaba ingresando a ningún sistema.
+Cambio de celular para la verificación | Quiero registrar un teléfono nuevo para el doble factor. Aprovecho para decir que en el anterior aprobé ayer un ingreso que no era mío, luego de abrir un enlace extraño.
+# PHI-06
+Campaña de suplantación de TI con posibles credenciales entregadas | Cuarenta personas recibieron un correo que imita al área de TI. Tres abrieron el enlace y no recuerdan si llegaron a escribir su usuario y contraseña.
+Correo falso de sistemas a medio mundo | A unas 40 personas les llegó un correo haciéndose pasar por sistemas. Tres entraron al enlace y no se acuerdan si pusieron su clave.
+Correo falso masivo | 40 recibieron, 3 entraron al enlace, no se sabe si dieron su clave.
+Mensaje de actualización de cuentas que no enviamos | Hoy varios trabajadores nos preguntaron por un correo del área de TI que pide actualizar la cuenta antes del viernes. Nosotros no lo enviamos. Contando con los jefes de cada piso, lo recibieron cuarenta personas. La mayoría lo borró, pero tres hicieron clic y cuando les preguntamos si habían puesto su contraseña dijeron que no estaban seguros.
+llego un correo falso de TI a varios | es un correo q dice ser de TI, le llego como a 40. 3 le dieron click y no saben si pusieron su contraseña
+Phishing interno masivo: 40 destinatarios, 3 clics | Remitente falsificado como mesa de ayuda. El proxy registra tres visitas al dominio malicioso. No es posible confirmar si hubo envío del formulario con credenciales.
+Reporte del área administrativa | En mi área y otras cercanas llegó un mensaje a nombre de TI, a unas cuarenta personas. Tres compañeros ingresaron al enlace y no pueden asegurar que no escribieron sus datos.
+Todos están recibiendo un correo falso! | Está llegando a todo el mundo un correo de soporte que es mentira. Ya van tres que entraron y no saben si dieron su clave. Hagan algo por favor.
+Correo parecido a los de soporte | Circuló un correo con nuestro formato. No parece haber problemas, aunque tres de los cuarenta que lo recibieron entraron al enlace y no recuerdan qué escribieron.
+¿El correo de TI de hoy es real? | Nos llegó a cuarenta personas un correo de TI para validar la cuenta. Tres ya entraron y dudan si pusieron su contraseña. ¿Es de ustedes? ¿Deben cambiarla?
+Evolución de la campaña de hoy | 8:00 llega el correo a 40 buzones. 8:30 primera consulta a soporte. 9:00 se confirma que es falso. 9:15 tres usuarios admiten haber abierto el enlace, sin certeza de haber enviado sus claves.
+Aviso de mantenimiento de cuentas | Pido confirmar un mantenimiento de cuentas anunciado por correo. Ya nos dijeron que no es de TI, pero tres de cuarenta personas abrieron la página y no saben si dejaron su contraseña. Ningún equipo muestra virus.
+# PHI-07
+Sitio falso activo que copia el portal institucional | Se detectó en Internet una página que copia el diseño del portal de la institución y solicita datos personales y contraseñas. La página sigue disponible.
+Hay una copia de nuestra web | Encontramos una página igualita a la nuestra pero con otra dirección, y le pide sus datos a la gente. Sigue funcionando.
+Portal clonado en línea | Copia nuestro portal y pide datos. Está activo.
+Usuarios llegan a una página que no es la nuestra | Una persona llamó a la central porque quiso hacer un trámite y le pidieron el número de su tarjeta. Nuestro portal nunca pide eso. Le solicitamos la dirección y vimos que es una copia muy bien hecha, con nuestro logo y colores, que aparece como anuncio en el buscador. En este momento cualquiera puede entrar.
+pagina falsa con nuestro logo | hay una web q usa el logo y pide dni y clave a los usuarios. no es la nuestra, la direccion termina distinto y sigue abierta
+Dominio de suplantación activo | Dominio registrado hace dos días que clona el portal institucional, con certificado válido y formulario de captura de credenciales operativo. Pendiente solicitar la baja al proveedor de alojamiento.
+Aviso recibido de un ciudadano | Un usuario externo nos avisa que hay un sitio que se hace pasar por la institución y pide usuario y contraseña. Verificamos que está en línea y no nos pertenece.
+Están engañando a la gente con nuestra página!! | Hay una página falsa idéntica a la nuestra robando datos y sigue en línea. Hay que bajarla cuanto antes, cualquiera puede caer.
+Otra página con nuestro nombre | Alguien hizo una página parecida a la nuestra. Tal vez sea un homenaje, pero tiene un formulario que pide usuario, clave y documento, y está publicada.
+¿Cómo damos de baja una página falsa? | Encontramos un sitio publicado que imita nuestro portal y recoge datos de los usuarios. ¿A quién se le pide que lo retire?
+Seguimiento de sitio clonado | Lunes: se registra el dominio parecido. Martes: aparece la copia del portal con formulario de datos. Miércoles: lo reporta un usuario. Hoy: continúa accesible.
+Error en el diseño del portal | Un usuario dice que el portal se ve distinto y le pide la clave de su banco. Revisamos: nuestro portal está bien y no fue modificado, él entró a una copia ajena que sigue publicada.
+# PHI-08
+Correo sospechoso con factura adjunta, sin interacción | Una persona recibió un correo de remitente desconocido con una factura adjunta. No abrió el archivo ni respondió. Solicita su revisión.
+Me llegó una factura rara | Me mandaron una factura de una empresa que no conozco. No la abrí ni contesté, solo aviso.
+Factura sospechosa sin abrir | Remitente desconocido. No abrí nada.
+Correo de una empresa que no conocemos | Hoy en la mañana, revisando los pendientes, vi un mensaje con el asunto factura vencida. Nosotros no trabajamos con esa empresa y la redacción tiene errores. Recordé la charla que dieron y no lo toqué. Lo dejé en la bandeja por si quieren revisarlo.
+correo con factura q no pedi | me llego un correo con un adjunto de factura, no lo abri xq no conozco al q lo manda. lo borro?
+Análisis de correo reportado por usuario | Mensaje con adjunto comprimido de remitente externo, SPF en fallo. El usuario indica que no abrió el adjunto ni respondió. Sin alertas en el equipo.
+Consulta de una compañera sobre un correo | Una persona de mi oficina recibió un correo con una supuesta factura. Me asegura que no lo abrió ni contestó y pregunta qué hacer.
+ALERTA ME QUIEREN HACKEAR!!! | Me llegó un correo horrible con una factura falsa, estoy desesperada, seguro es un virus. NO lo abrí ni respondí nada, pero vengan ya por favor.
+Un correo más de esos | Llegó otro correo de factura extraño. No lo abrí ni lo contesté. Lo reporto para que lo tengan en cuenta.
+¿Este correo es seguro? | Recibí un mensaje con una factura adjunta y dudo que sea verdadero. Todavía no lo he abierto. ¿Lo pueden revisar antes?
+Recepción de correo dudoso | 10:20 llega correo con factura. 10:25 noto que el remitente no coincide. 10:30 lo reporto sin haber abierto el archivo ni respondido.
+Posible ransomware en mi bandeja | Creo que me enviaron un ransomware porque el correo trae una factura rara. No abrí el archivo, la computadora funciona normal y no se envió ningún dato.
+# PHI-09
+Suplantación de gerencia por mensajería solicitando tarjetas de regalo | Una persona recibió mensajes de un número desconocido que se presenta como el gerente y le pide comprar tarjetas de regalo. No respondió ni realizó compras.
+Alguien se hace pasar por el gerente | Me escribieron al WhatsApp diciendo que es el gerente y que le compre unas tarjetas de regalo. No le contesté.
+Falso gerente por chat | Pide tarjetas de regalo. No respondí.
+Mensajes extraños del supuesto gerente | Estaba almorzando y me llegó un mensaje de un número con la foto del gerente. Decía que estaba en una reunión, que no podía hablar y que necesitaba con discreción cinco tarjetas de regalo para unos clientes. Me pareció raro porque él nunca me escribe. No compré nada ni le respondí.
+me escribe un falso gerente | un numero nuevo con la foto del gerente me pide q compre tarjetas de regalo, no le hice caso. aviso nomas
+Intento de ingeniería social por mensajería | Suplantación de directivo mediante número externo y foto pública. Solicita códigos de tarjetas prepago. La persona no respondió ni compró. Sin pérdida.
+Reporte de mi asistente | Mi asistente recibió mensajes de alguien que usa mi nombre y mi foto para pedirle tarjetas de regalo. Ella no respondió y me avisó.
+Están usando el nombre del gerente!! | Un estafador está escribiendo como si fuera el gerente y pide tarjetas de regalo. A mí no me engañó, no le contesté, pero es indignante.
+Mensaje del gerente desde otro número | El gerente me escribió desde un número nuevo pidiendo unas tarjetas de regalo. Aún no le respondo porque en su oficina dicen que no fue él.
+¿Es verdad que el gerente pide tarjetas? | Me piden por chat comprar tarjetas de regalo en nombre del gerente. No he contestado. ¿Me confirman si es una estafa?
+Contacto de un supuesto directivo | 13:05 recibo un saludo del gerente desde un número nuevo. 13:07 pide tarjetas de regalo. 13:10 llamo a su oficina y niegan el mensaje. No contesté ni compré.
+Compra de tarjetas para clientes | Consulto por una compra de tarjetas de regalo que pidió el gerente por chat. En su secretaría dicen que él no escribió. No se compró nada y su cuenta de correo está normal.
+# PHI-10
+Llamada de falso soporte técnico sin instalación | Una persona recibió una llamada de alguien que decía ser soporte técnico y le pidió instalar un programa de control remoto. Colgó y no instaló nada.
+Me llamaron de un falso soporte | Me llamó un tipo diciendo que era de soporte y que instale un programa. Le colgué, no instalé nada.
+Llamada falsa de soporte | Pidió instalar un programa. Colgué.
+Llamada extraña esta mañana | Sonó el teléfono de la oficina y una persona muy amable dijo que mi computadora estaba enviando errores y que tenía que descargar una aplicación para que él la arreglara. Le pregunté su nombre y su anexo y se puso nervioso. Terminé la llamada. No descargué nada ni le di mis datos.
+llamaron diciendo q son de microsoft | querian q instale un programa para arreglar mi pc, no lo hice y colgue. lo reporto x si llaman a otros
+Intento de vishing contra usuario final | Llamada externa que suplanta a la mesa de ayuda y solicita instalar una herramienta de acceso remoto. El usuario finalizó la llamada sin ejecutar ninguna acción.
+Aviso de recepción | A la recepcionista la llamó un supuesto técnico para que instalara un programa. Ella cortó la llamada y no hizo nada de lo que le pidió.
+Cuidado, están llamando estafadores! | Me acaba de llamar un falso técnico insistiendo en que instale algo o perdería todos mis archivos. Me asusté mucho, pero colgué y no instalé nada.
+Llamada de soporte que no pude atender bien | Llamaron de soporte para instalar un programa, pero corté porque no me dieron un número de caso. Si fueron ustedes, avísenme. No llegué a instalar nada.
+¿Ustedes llaman para instalar programas? | Alguien llamó en nombre de soporte y pidió que descargue una aplicación. Colgué sin hacerlo. ¿Fue alguien del equipo?
+Registro de llamada sospechosa | 9:00 llamada de número oculto. 9:02 dice ser de soporte. 9:04 pide instalar un programa de control remoto. 9:05 corto la llamada sin instalar nada.
+Mi computadora tendría un virus según una llamada | Me dijeron por teléfono que mi equipo tiene virus y que debía instalar su programa. No lo instalé. La computadora trabaja bien y el antivirus no reporta nada.
+# PHI-11
+Registro de campaña de correo bloqueada por el filtro | El filtro de correo bloqueó una campaña masiva de mensajes fraudulentos antes de que llegara a los buzones. Se solicita dejarla registrada para las estadísticas.
+Anotar una campaña que ya se bloqueó | El filtro paró un montón de correos falsos y no le llegó a nadie. Solo hay que registrarlo.
+Campaña ya bloqueada | Nadie la recibió. Solo registrar.
+Informe del filtro de correo de la semana | Como todos los lunes, revisé el informe del filtro. Esta vez detuvo cerca de seiscientos mensajes que imitaban a un banco. Todos quedaron retenidos y ninguno se entregó. Pido que se abra un registro para que figure en el reporte mensual, no hace falta ninguna otra acción.
+registrar correos bloqueados | el filtro ya bloqueo la campaña de ayer, no entro ningun correo a los buzones. solo es para q quede anotado
+Cierre documental de campaña contenida | 612 mensajes de phishing en cuarentena, 0 entregados, 0 clics. Reglas vigentes sin cambios. Se requiere solo el registro del evento.
+Pedido del responsable de correo | El responsable de correo pide dejar constancia de una campaña fraudulenta que el filtro detuvo por completo. Ningún usuario la recibió.
+ATAQUE MASIVO DE CORREOS (ya bloqueado) | Llegaron cientos de correos falsos, pero el filtro los detuvo todos y ningún buzón fue alcanzado. Por favor registrar para el informe del mes.
+Dato para el reporte mensual | El filtro retuvo una campaña antes de la entrega. Sin afectados. Cuando tengan tiempo, regístrenla.
+¿Dónde registro una campaña bloqueada? | El filtro detuvo todos los correos de una campaña y nadie los recibió. ¿Me ayudan a dejarla en el historial?
+Resumen de campaña detenida | 6:00 inicia el envío masivo. 6:01 el filtro lo clasifica como fraude. 6:20 termina el envío. Entregados: ninguno. Pendiente: solo registrar.
+Estadística de amenazas del mes | Para el informe pido registrar una campaña que buscaba robar contraseñas y distribuir virus. El filtro la bloqueó completa antes de llegar a los usuarios, así que no hay contraseñas ni equipos comprometidos.
+# PHI-12
+Inclusión de dominio en la lista de bloqueo | Se solicita agregar a la lista de bloqueo un dominio usado en una campaña de correo fraudulento del año pasado. La campaña no llegó a la institución.
+Bloquear una dirección antigua | ¿Pueden agregar a los bloqueados un dominio que se usó hace tiempo para correos falsos? A nosotros no nos llegó nada.
+Agregar dominio a bloqueo | De una campaña antigua. No nos afectó.
+Dominio compartido por otra institución | En la reunión mensual del sector, otra institución compartió la lista de dominios que usaron para suplantarla el año pasado. Revisé nuestros registros y nunca recibimos correos de ese origen. Aun así, me parece ordenado incluirlo en la lista de bloqueo cuando hagan la próxima actualización.
+bloquear dominio de correos falsos | hola, para q agreguen este dominio a la lista negra, es de una campaña vieja q no nos llego. sin apuro
+Alta de indicador histórico en lista de bloqueo | Indicador de phishing publicado hace ocho meses. Sin coincidencias en correo ni proxy. Incluir en la próxima ventana de actualización.
+Pedido del comité de seguridad | El comité sugiere incluir en el bloqueo un dominio que se usó para engañar a usuarios de otra entidad. Aquí no se registró ningún correo de esa campaña.
+Bloqueen ese dominio de estafadores ya! | Leí que hace un año estafaban con ese dominio. Aquí nunca llegó nada, pero prefiero que esté en la lista de bloqueados.
+Mantenimiento de la lista de bloqueo | Cuando actualicen la lista, consideren un dominio de una campaña antigua. No tuvimos casos.
+¿Se puede bloquear un dominio por prevención? | Es de una campaña de correos falsos de hace meses que no llegó a la institución. ¿Lo agregan en la próxima revisión?
+Antecedentes del dominio | Marzo: se usa para suplantar a un banco. Abril: lo dan de baja. Hoy: revisamos y nunca llegó a nuestros buzones. Pedido: agregarlo a la lista de bloqueo como prevención.
+Regla preventiva de correo | Pido bloquear un dominio que robaba contraseñas en otra institución. No hay víctimas aquí, no llegó ningún mensaje y el dominio ya ni siquiera responde.

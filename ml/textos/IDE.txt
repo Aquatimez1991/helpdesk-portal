@@ -1,0 +1,156 @@
+# IDE-01
+Uso no autorizado de la cuenta de administrador del dominio | La cuenta de administrador del dominio inició sesión desde otro país y creó dos usuarios nuevos. Nadie del equipo reconoce esas acciones.
+Alguien entró con el administrador del dominio | Entraron con la cuenta principal de administrador desde otro país y crearon dos usuarios. Ninguno de nosotros fue.
+Admin del dominio usado desde fuera | Creó dos usuarios que nadie reconoce.
+Dos usuarios nuevos que nadie pidió | Haciendo la limpieza trimestral de cuentas encontré dos usuarios creados el domingo en la noche. Pregunté a todo el equipo y nadie sabe de ellos. Al revisar quién los creó, aparece la cuenta de administrador del dominio, conectada desde un país donde no tenemos a nadie. Los usuarios siguen activos.
+crearon usuarios con el admin del dominio | aparecieron 2 cuentas nuevas creadas por el administrador del dominio, el ingreso fue desde otro pais y ninguno de nosotros lo hizo
+Compromiso de cuenta Domain Admin | Evento 4624 desde IP extranjera con la cuenta de administrador del dominio, seguido de dos eventos 4720. Las cuentas creadas fueron agregadas a un grupo privilegiado. Sin cambio autorizado asociado.
+Reporte del turno de noche | El operador de turno vio que la cuenta de administrador del dominio ingresó desde el extranjero y generó dos usuarios. Llamó a los responsables y ninguno lo había hecho.
+NOS TOMARON EL DOMINIO | Hay alguien usando la cuenta de administrador desde otro país, ya creó dos usuarios. Nadie de aquí está conectado. Necesito apoyo ahora.
+Actividad curiosa del administrador | Vi que el administrador del dominio creó dos cuentas el fin de semana desde otro país. Pregunté y nadie las reconoce. Lo dejo anotado para cuando puedan verlo.
+¿Alguien creó estos dos usuarios? | Figuran creados por el administrador del dominio en una conexión desde el extranjero. Nadie del equipo dice haberlo hecho. ¿Los desactivo?
+Actividad de la cuenta de dominio | Domingo 23:10: ingreso del administrador desde otro país. 23:14: crea el primer usuario. 23:16: crea el segundo. Lunes 8:00: el equipo confirma que no fue ninguno.
+Eliminar dos usuarios sobrantes | Pido borrar dos usuarios que sobran en el dominio. Los creó la cuenta de administrador desde el extranjero y nadie los solicitó. El firewall y el antivirus no muestran alertas.
+# IDE-02
+Eliminación de carpetas por un extrabajador con cuenta activa | Un extrabajador ingresó con su cuenta, que no había sido desactivada, y eliminó carpetas compartidas de su antigua área.
+Un exempleado borró nuestras carpetas | Uno que ya no trabaja aquí todavía tenía su usuario, entró y borró las carpetas del área.
+Extrabajador borró archivos | Su cuenta seguía activa.
+No encontramos las carpetas del área | Llegamos el lunes y faltaban las carpetas de los proyectos de este año. Pensamos que alguien las había movido. Soporte revisó y dice que fueron eliminadas el sábado con el usuario de un compañero que renunció hace tres semanas. Nadie había pedido la baja de su cuenta y parece que se fue molesto.
+el q renuncio borro todo | un ex compañero entro con su usuario q nunca lo dieron de baja y borro las carpetas compartidas del area
+Sabotaje con cuenta no revocada | Cuenta de un usuario cesado aún habilitada. Registro del servidor de archivos: 1.840 eliminaciones en carpetas del área desde conexión remota. Se requiere revocar el acceso y restaurar.
+Informe de jefatura | Informo que una persona que dejó de laborar en mi área ingresó con su cuenta y eliminó las carpetas compartidas del equipo. El registro muestra su usuario.
+Nos borraron todo el trabajo!! | Un extrabajador entró con su cuenta y eliminó nuestras carpetas. Meses de trabajo perdidos, por favor corten su acceso y recuperen los archivos.
+Archivos que ya no aparecen | Faltan unas carpetas del área. Según el registro las borró un compañero que se retiró el mes pasado. Supongo que su usuario seguía funcionando.
+¿Se pueden recuperar carpetas borradas por un exempleado? | Entró con su usuario, que nadie cerró, y las eliminó. ¿También pueden impedir que vuelva a ingresar?
+Hechos del fin de semana | Viernes 5: último día del trabajador. Sábado 20: ingreso remoto con su cuenta. 15:30: elimina las carpetas del área. Lunes 22: el equipo nota que faltan.
+Restaurar respaldo de carpetas del área | Pido restaurar unas carpetas. No fue una falla del disco ni un virus: las borró una persona que ya no trabaja aquí, usando su cuenta todavía habilitada.
+# IDE-03
+Cambios de permisos no autorizados con cuenta de servicio privilegiada | Una cuenta de servicio con privilegios modificó permisos en varios servidores. El equipo confirma que no hubo tareas programadas ni cambios autorizados.
+Una cuenta de servicio cambió permisos sola | La cuenta que usamos para los servicios, que tiene permisos altos, cambió accesos en varios servidores y ninguno de nosotros lo hizo.
+Cuenta de servicio cambió permisos | En varios servidores. Nadie del equipo fue.
+Permisos distintos en los servidores | Hoy un compañero no pudo entrar a una carpeta de un servidor. Al revisar vi que los permisos habían cambiado en ese y en otros cuatro servidores. El cambio lo hizo la cuenta de servicio de las copias, que tiene privilegios de administrador. Preguntamos a todos, no hay ningún trabajo programado que haga eso y nadie usó esa cuenta.
+cambiaron permisos en los servidores | la cuenta de servicio con privilegios modifico permisos en varios servers, nadie del equipo lo hizo ni habia mantenimiento
+Abuso de cuenta de servicio privilegiada | Inicio de sesión interactivo inusual de cuenta de servicio y modificación de ACL en cinco servidores. Se agregó un grupo desconocido con control total. Sin ticket de cambio.
+Observación de auditoría interna | El auditor encontró que una cuenta de servicio con altos privilegios modificó permisos en varios servidores. El área de sistemas indica que no realizó esa acción.
+Alguien está cambiando permisos ahora mismo | Con la cuenta de servicio de administrador están dando permisos en un servidor tras otro. Ninguno de nosotros es. Ayuda.
+Pequeña rareza en permisos | Nada importante, creo. La cuenta de servicio que tiene permisos de administrador cambió accesos en unos cuantos servidores anoche y ninguno del equipo recuerda haberlo programado.
+¿Por qué una cuenta de servicio cambia permisos? | La nuestra tiene privilegios y anoche modificó accesos en varios servidores. No había nada programado y nadie la usó. ¿Es normal?
+Actividad de la cuenta de servicio | 1:00 la cuenta inicia sesión en un servidor donde nunca lo hace. 1:10 cambia permisos. 1:25 repite en otros cuatro servidores. 8:00 el equipo niega haberlo hecho.
+Usuarios sin acceso a una carpeta | Varios no pueden abrir una carpeta. La causa es que una cuenta de servicio con privilegios cambió los permisos en varios servidores sin que nadie del equipo lo ordenara. La red funciona bien.
+# IDE-04
+Conexión VPN con cuenta de extrabajador | Una persona dejó la institución hace un mes y su acceso VPN continúa activo. Anoche se registró una conexión con su cuenta.
+La VPN de un exempleado sigue activa y se conectó | Se fue hace un mes, nadie le quitó la VPN y ayer en la noche alguien entró con su usuario.
+Exempleado conectado por VPN | Se retiró hace un mes. Conexión anoche.
+Revisión de conexiones remotas | Mientras preparaba el reporte de conexiones del mes, noté el nombre de un analista que se despidió de nosotros hace unas cuatro semanas. Su usuario de VPN nunca se dio de baja y tiene una conexión de cuarenta minutos anoche. No sé qué hizo mientras estuvo conectado.
+vpn activa de alguien q ya no trabaja | renuncio hace un mes y anoche se conecto a la vpn, no sabemos a q entro
+Sesión VPN de usuario cesado | Usuario con baja en recursos humanos hace 30 días. Cuenta VPN habilitada. Sesión registrada anoche de 22:14 a 22:55. Sin evidencia todavía de los recursos accedidos.
+Recursos humanos nos consulta | Recursos humanos pregunta por qué una persona que se retiró el mes pasado aparece conectada a la VPN anoche. Confirmamos que su acceso nunca fue retirado.
+Entró por la VPN y ya no trabaja aquí! | Un extrabajador se conectó anoche con su cuenta de VPN. Hay que quitarle el acceso de inmediato y ver a qué entró.
+Baja pendiente de VPN | Falta dar de baja la VPN de una persona que se fue hace un mes. Dicho sea de paso, tiene una conexión de anoche.
+¿Cómo saber qué hizo un usuario de VPN? | La persona ya no trabaja con nosotros desde hace un mes, pero su cuenta seguía activa y anoche se conectó. ¿Pueden revisarlo?
+Baja incompleta de personal | Día 1: renuncia. Día 2: se cierra su correo. La VPN no se cierra. Día 30: conexión nocturna con su cuenta. Día 31: lo detectamos.
+Liberar licencia de VPN | Quisiera liberar la licencia de una persona que se retiró hace un mes. Al revisar vi que anoche se usó para conectarse. La VPN en sí funciona sin cortes.
+# IDE-05
+Contraseña compartida publicada en un chat grupal | La contraseña de un sistema que contiene datos de usuarios fue publicada en un chat grupal con numerosos integrantes.
+Pusieron la clave en el grupo | Alguien escribió en el grupo de WhatsApp la contraseña del sistema donde están los datos de los usuarios. Lo vio todo el mundo.
+Clave publicada en un chat | Es del sistema con datos de usuarios.
+Contraseña en el grupo de la oficina | En el grupo de coordinación somos como noventa personas, incluidos practicantes y gente que ya se fue. Hoy un compañero, para ayudar a otro, escribió ahí el usuario y la contraseña que todos usamos para entrar al sistema de atención, donde están los datos de las personas. Borró el mensaje, pero muchos ya lo habían leído.
+pasaron la contraseña x el grupo | en el grupo de whatsapp pusieron la clave del sistema donde estan los datos de los usuarios, todos la usamos y ya la vieron
+Exposición de credencial compartida | Credencial genérica del sistema de atención difundida en un canal grupal con miembros externos. El sistema almacena datos personales. Requiere cambio de contraseña y revisión de accesos.
+Me informan de una clave difundida | Una colaboradora me avisa que en el chat del área se publicó la contraseña común del sistema de usuarios. La contraseña todavía no se cambia.
+Todos tienen la clave del sistema!! | Publicaron la contraseña del sistema con datos de usuarios en un chat enorme. Cualquiera puede entrar. Cámbienla ya por favor.
+Mensaje con una clave en el chat | Compartieron en el chat del grupo la clave del sistema de usuarios para ir más rápido. Es práctico, pero hay gente que ya no trabaja con nosotros en ese grupo.
+¿Es un problema compartir la clave por el grupo? | Un compañero la publicó en el chat de toda la sede. Es la del sistema donde están los datos de los usuarios. ¿Debemos cambiarla?
+Difusión de contraseña | 10:00 un compañero pide la clave del sistema. 10:01 otro la escribe en el chat general. 10:20 la borran. En el chat hay 85 personas. El sistema guarda datos de usuarios.
+Crear usuarios individuales en un sistema | Pedimos una cuenta para cada persona en el sistema de atención. Hoy usamos una sola, y su contraseña terminó publicada en un chat grupal. No vimos descargas ni ingresos extraños, aunque ahí hay datos de usuarios.
+# IDE-06
+Ingreso correcto tras cientos de intentos fallidos | Una cuenta de usuario registró cientos de intentos fallidos durante la madrugada y luego un inicio de sesión correcto.
+Probaron claves hasta que entraron | En la madrugada intentaron muchísimas veces entrar a una cuenta y al final pudieron.
+Muchos fallos y un ingreso correcto | De madrugada, en la misma cuenta.
+Inicio de sesión de madrugada | Revisando por qué una cuenta aparecía con advertencias, vi una lista larguísima de contraseñas incorrectas entre las dos y las cuatro de la mañana, más de cuatrocientas. La última línea dice que el ingreso fue correcto. El dueño de la cuenta trabaja solo de día y me dijo que a esa hora dormía.
+entraron a una cuenta despues de muchos intentos | hay como 300 intentos fallidos en la madrugada y despues uno q si entro. el usuario dice q no fue
+4625 x 412 seguido de 4624 | Cuenta estándar. Origen: una sola IP externa. Ventana 02:07 a 03:51. Tipo de inicio 10. Sin MFA.
+Aviso del dueño de la cuenta | Un usuario me muestra un reporte donde alguien falló su contraseña cientos de veces y luego logró ingresar en la madrugada. Él no estaba conectado.
+Hackearon una cuenta anoche | Estuvieron horas probando contraseñas y a las 4 de la mañana lograron entrar. Por favor bloquéenla.
+Avisos de intentos de ingreso | Recibí muchos avisos de contraseña incorrecta en la madrugada y uno de ingreso exitoso al final. Quizás fue mi celular, aunque estaba apagado.
+¿Qué significa este registro? | Muestra 380 accesos fallidos seguidos y después uno aceptado, todos de madrugada y con la misma cuenta. ¿Alguien adivinó la contraseña?
+Registro de accesos de la cuenta | 02:00 a 03:40: 350 intentos con contraseña incorrecta. 03:41: ingreso aceptado. 03:58: cierre de sesión. El titular no trabajó esa noche.
+Mi cuenta se bloquea en las noches | Pido revisar los bloqueos de mi cuenta. El registro tiene cientos de fallos en la madrugada y un ingreso correcto que no hice. No abrí correos extraños y mi equipo no tiene virus.
+# IDE-07
+Credenciales VPN de dos usuarios en filtración pública | Se identificaron las credenciales de VPN de dos usuarios en una filtración publicada en Internet. No se conocen accesos indebidos.
+Las claves de VPN de dos personas están en Internet | En una lista filtrada salieron el usuario y la contraseña de la VPN de dos compañeros.
+Claves de VPN filtradas | Dos usuarios. Están publicadas en Internet.
+Aviso sobre contraseñas filtradas | Recibimos el boletín semanal de un servicio que revisa filtraciones. Normalmente no trae nada nuestro, pero esta vez figuran dos correos de la institución con la contraseña al lado. Probamos con los dueños y nos confirmaron que son las mismas que usan para conectarse a la VPN. Todavía no las cambian.
+salieron claves nuestras en una filtracion | son de 2 usuarios y son las mismas q usan en la vpn. estan publicadas en una pagina
+Credenciales válidas en volcado público | Dos pares usuario y contraseña de VPN presentes en un volcado publicado esta semana. Vigencia confirmada. Sin sesiones anómalas en los registros.
+Comunicación de un aliado | Una entidad aliada nos informa que en una filtración pública encontró los accesos de VPN de dos de nuestros trabajadores.
+Nuestras contraseñas están en Internet!!! | Publicaron las claves de la VPN de dos personas, cualquiera puede verlas. Hay que cambiarlas ahora.
+Dos claves en una lista de Internet | En una lista pública aparecen las claves de VPN de dos usuarios. Es una lista enorme con miles de personas, así que quizás nadie las use.
+¿Qué hacemos con claves filtradas? | Encontramos en Internet los datos de acceso a la VPN de dos compañeros. ¿Basta con cambiar la contraseña o hay que revisar algo más?
+Hallazgo de filtración | Lunes: se publica un archivo con contraseñas. Martes: el servicio de vigilancia nos alerta. Miércoles: confirmamos que dos son de nuestra VPN y siguen vigentes.
+Cambio de contraseña para dos usuarios | Pido restablecer la contraseña de VPN de dos usuarios porque aparecieron en una filtración de otra página publicada en Internet. Nuestro servidor no fue vulnerado.
+# IDE-08
+Intentos fallidos masivos sin ingreso exitoso | Una cuenta registró cientos de intentos fallidos de inicio de sesión durante la noche. Ninguno tuvo éxito.
+Quisieron entrar a una cuenta y no pudieron | Toda la noche estuvieron probando claves en una cuenta, pero no lograron entrar.
+Muchos intentos fallidos | Ninguno entró.
+Muchos intentos sobre la cuenta de un usuario | Al llegar vi que el panel tenía una alerta amarilla. Eran unos quinientos intentos de ingreso con contraseña incorrecta sobre la cuenta de una persona de archivo, entre medianoche y las seis. Revisé con cuidado y no hay ni un solo ingreso aceptado. La cuenta se bloqueó sola varias veces, como debe ser.
+intentos fallidos en la noche | una cuenta tiene como 400 intentos fallidos anoche, ninguno logro entrar. aviso para q lo revisen
+Fuerza bruta sin éxito | 537 eventos 4625 contra una cuenta estándar entre 00:10 y 05:50. Cero eventos 4624 en la misma ventana. La política de bloqueo actuó.
+Consulta de un usuario por avisos | Un usuario recibió muchos avisos de contraseña incorrecta anoche. Revisamos su cuenta y nadie consiguió ingresar.
+Me están intentando hackear!! | Tengo cientos de intentos de entrar a mi cuenta en la noche. Ninguno funcionó, según el registro, pero estoy muy preocupado.
+Alertas de contraseña incorrecta | Hubo varios cientos de fallos de contraseña anoche en una cuenta. Todos rechazados. Lo informo por si se repite.
+¿Debo preocuparme por estos intentos? | Mi cuenta muestra cientos de ingresos rechazados durante la noche y ninguno aceptado. ¿Cambio mi contraseña?
+Intentos de la noche | 23:50 empiezan los rechazos por contraseña incorrecta. 01:00 la cuenta se bloquea. 05:30 terminan los intentos. Ingresos aceptados: cero.
+Mi cuenta amanece bloqueada | Mi cuenta estaba bloqueada al llegar y ya la recuperé. En la noche hubo cientos de intentos fallidos y ninguno correcto. No abrí enlaces ni compartí mi clave.
+# IDE-09
+Desbloqueo de cuenta de usuario | Una persona tiene la cuenta bloqueada desde primera hora y no puede realizar sus labores. Se solicita el desbloqueo.
+No puedo entrar a mi cuenta | Mi usuario está bloqueado desde la mañana y no puedo trabajar. ¿Me ayudan?
+Cuenta bloqueada | No puedo trabajar desde temprano.
+No me deja ingresar desde que llegué | Volví hoy de vacaciones y no me acordaba bien de mi contraseña. Probé varias veces y me salió que la cuenta estaba bloqueada. Tengo que atender al público y no puedo abrir ningún sistema, estoy de brazos cruzados desde las ocho.
+mi usuario esta bloqueado | desde las 8 no puedo entrar a nada, dice cuenta bloqueada. necesito trabajar porfa
+Cuenta en estado bloqueado por política | Usuario supera el umbral de intentos tras olvidar su contraseña. Origen de los intentos: su propio equipo. Sin acceso a sus aplicaciones. Requiere desbloqueo.
+Trabajador sin acceso | Una persona de mi equipo no puede ingresar a su cuenta desde temprano porque figura bloqueada. No puede avanzar con sus tareas.
+URGENTÍSIMO NO PUEDO TRABAJAR!!!! | Mi cuenta está bloqueada desde temprano, tengo mil cosas que entregar y nadie me contesta. Desbloquéenla YA.
+Desbloqueo cuando puedan | Mi cuenta quedó bloqueada esta mañana y no puedo hacer mi trabajo. Mientras tanto estoy ordenando papeles.
+¿Pueden desbloquear mi usuario? | Me equivoqué varias veces de contraseña y me bloqueó. Sin eso no puedo entrar a ningún sistema para trabajar.
+Bloqueo de mi usuario | 8:00 intento ingresar. 8:03 la cuenta se bloquea por contraseña incorrecta. 8:10 llamo a soporte. 11:00 sigo sin poder trabajar.
+Creo que me hackearon la cuenta | Dice que mi cuenta está bloqueada y no puedo trabajar. Soporte vio que fui yo quien falló la contraseña muchas veces, nadie más. Solo necesito que la desbloqueen.
+# IDE-10
+Permisos incorrectos sobre carpetas de otra área | Un usuario puede ver en la red carpetas de otra área que no le corresponden. No abrió su contenido y lo informó.
+Veo carpetas que no son mías | En la red me aparecen las carpetas de otra oficina. No las abrí, pero creo que no debería verlas.
+Veo carpetas de otra área | No las abrí. No me corresponden.
+Carpetas de más en la unidad compartida | Me cambiaron de computadora la semana pasada y desde entonces, en la unidad compartida, además de las carpetas de mi oficina me salen las de planillas. Yo no trabajo con eso. No entré a ninguna, solo vi los nombres. Lo comunico para que lo corrijan.
+me salen carpetas de otra area | en la red veo carpetas de contabilidad y yo soy de almacen. no abri nada, avisenme si es normal
+Permisos heredados de forma incorrecta | Usuario de almacén con permiso de lectura sobre carpetas de contabilidad por pertenencia errónea a un grupo. Sin registros de apertura. Corregir la asignación.
+Me avisan de un acceso que no corresponde | Un trabajador me comenta que ve carpetas de otra área en la red. Dice que no las abrió y prefirió avisar.
+Cualquiera puede ver las carpetas de otros! | Me aparecen carpetas de otra oficina en la red y eso no puede ser. Yo no abrí ninguna, pero corríjanlo pronto.
+Carpetas ajenas en mi unidad | Me salen algunas carpetas de otra oficina. No molestan y no las he abierto. Por si quieren ordenarlo.
+¿Es normal que vea carpetas de otra oficina? | Aparecen en mi unidad de red y no son de mi área. No entré a ninguna. ¿Me quitan ese permiso?
+Detección de un permiso de más | Lunes: me agregan a un grupo nuevo. Martes: veo carpetas de otra área. Martes: aviso sin abrirlas. Pendiente: quitar el permiso.
+Unidad de red desordenada | Pido ordenar mi unidad de red: tengo carpetas de otra área que no debería ver. No las abrí, no se copió ni se envió nada, y la red funciona bien.
+# IDE-11
+Alta de cuenta y acceso VPN para nuevo ingreso | Se solicita crear la cuenta de usuario y habilitar el acceso a la VPN para una persona que se incorpora la próxima semana.
+Usuario para una persona nueva | La otra semana entra una compañera y va a necesitar su cuenta y la VPN.
+Crear cuenta y VPN | Persona nueva, ingresa la próxima semana.
+Preparativos para una incorporación | El próximo lunes se suma una persona a nuestro equipo de atención. Trabajará dos días desde su casa, así que además del usuario y el correo necesitará conectarse por VPN. Ya tenemos la aprobación de la jefatura y la laptop está asignada.
+cuenta para nuevo trabajador | entra alguien nuevo la otra semana, me ayudan creando su usuario y dandole vpn? gracias
+Aprovisionamiento de identidad | Alta de usuario estándar, grupo del área y perfil VPN con MFA. Fecha de inicio: próximo lunes. Aprobación adjunta.
+Solicitud de recursos humanos | Recursos humanos comunica el ingreso de una persona la próxima semana y pide su cuenta institucional con acceso remoto.
+URGENTE usuario nuevo | Necesito sí o sí la cuenta y la VPN de la persona que entra la próxima semana, no quiero que pase como la última vez.
+Próxima incorporación | Para ir adelantando, la próxima semana empieza una persona nueva. Necesitará usuario y VPN.
+¿Qué necesito para pedir una cuenta nueva? | La persona empieza la semana que viene y usará la VPN. ¿Me crean el usuario o falta algún formulario?
+Ingreso de personal | Hoy: solicitud de cuenta. Jueves: entrega de laptop. Lunes: primer día de la persona. Necesita usuario, correo y VPN.
+Accesos para nueva analista | La nueva analista verá casos de phishing y malware desde la próxima semana. Se pide crear su cuenta y darle acceso a la VPN.
+# IDE-12
+Renovación de acceso VPN de proveedor | Se solicita renovar el acceso VPN de un proveedor de mantenimiento. El permiso actual vence a fin de mes.
+Renovar la VPN de un proveedor | Al proveedor se le vence la VPN a fin de mes y va a seguir trabajando con nosotros.
+VPN de proveedor por vencer | Vence a fin de mes. Renovar.
+Continuidad del proveedor del sistema de trámites | El contrato con la empresa que mantiene el sistema de trámites se amplió seis meses más. Su técnico se conecta por VPN con un permiso que termina el último día de este mes. Pedimos ampliarlo con las mismas condiciones, solo hacia el servidor que ya tiene autorizado.
+ampliar vpn del proveedor | a fin de mes se vence el acceso del proveedor, pueden renovarlo x 3 meses mas?
+Extensión de cuenta VPN de tercero | Cuenta externa con caducidad el día 30. Extender 90 días, mismo perfil y mismos destinos. Contrato vigente y MFA activo.
+Pedido del administrador del contrato | El administrador del contrato pide prolongar el acceso VPN del proveedor, que caduca al cierre del mes.
+No se olviden de la VPN del proveedor!! | Vence a fin de mes y si no la renuevan se nos atrasa el proyecto. Por favor prográmenlo.
+Vencimiento de acceso externo | A fin de mes caduca el acceso de un proveedor. Continúa con nosotros, así que habría que renovarlo cuando puedan.
+¿Cómo renuevo el acceso de un proveedor? | Su VPN vence a fin de mes y su contrato sigue vigente. ¿Lo gestionan ustedes?
+Acceso de proveedor | Enero: se otorga VPN por seis meses. Fin de este mes: caduca. Contrato: ampliado hasta diciembre. Pedido: renovar por el mismo plazo.
+Permiso para revisar vulnerabilidades | El proveedor que revisa nuestras vulnerabilidades necesita que se renueve su acceso VPN, que vence a fin de mes. Sin cambios en sus permisos.

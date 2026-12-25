@@ -67,6 +67,7 @@ La migración V4 agrega `ticket_ai_summary`, con un resumen por ticket. Es texto
 
 - Seis pruebas HTTP con PostgreSQL y un Ollama simulado, una prueba con la IA desactivada y nueve pruebas de Angular.
 - Modelo real, con 19 casos sintéticos en español: categoría esperada en 19 y prioridad en 15. Los cuatro restantes quedaron un nivel por debajo. Las instrucciones se ajustaron con estos mismos casos: **es una orientación, no una medida de precisión**.
+- Medición posterior con 336 textos sintéticos que no se usaron para ajustar las instrucciones: 82 % en categoría y 65 % en prioridad. **Solo reconoce como críticos 23 de 72 textos críticos**, por lo que la prioridad sugerida debe revisarse siempre. Datos, comparación con un modelo propio y mejora propuesta en [ml/README.md](../ml/README.md).
 - En una RTX 3050 de 6 GB, cada respuesta tardó entre 1,5 y 3 segundos; la primera, con el modelo sin cargar, unos 16.
 - Los resúmenes pueden contener imprecisiones. En una prueba escribió «contraseña recuperada» en lugar de «restablecida».
 - Recorrido en navegador del alta, el resumen y el borrador, en claro a 1280 px y en oscuro a 360 px. No es una auditoría de accesibilidad.

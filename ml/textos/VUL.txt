@@ -1,0 +1,156 @@
+# VUL-01
+Servidor web comprometido por explotación de un fallo | Un atacante aprovechó un fallo del servidor web y dejó un archivo que le permite ejecutar órdenes en el equipo.
+Se metieron al servidor web por un hueco | Usaron una falla de la página y dejaron un archivo con el que pueden mandar órdenes al servidor.
+Archivo de control en el servidor web | Entraron por un fallo sin corregir.
+Archivo extraño en la carpeta de la web | Actualizando unas fotos de la web noté un archivo que no era nuestro, con fecha del domingo. Un compañero de desarrollo lo abrió y dice que sirve para escribir comandos desde el navegador y que el servidor los ejecuta. Según los registros, lo subieron aprovechando un error del formulario de carga que teníamos pendiente de corregir.
+dejaron un archivo en el servidor de la web | aprovecharon una falla para subirlo y con eso pueden ejecutar comandos, ya vimos q lo usaron
+Webshell por carga de archivos sin validar | Explotación de vulnerabilidad en el módulo de carga. Webshell activa con ejecución de comandos como usuario del servicio. Peticiones del atacante registradas hoy.
+Informe de la empresa de alojamiento | La empresa que aloja la web nos avisa que alguien usó una vulnerabilidad del sitio para dejar un archivo que ejecuta órdenes en el servidor.
+TIENEN CONTROL DE NUESTRO SERVIDOR WEB | Por una falla de la web subieron un archivo y pueden ejecutar lo que quieran en el servidor. Ayuda urgente.
+Un archivo de más en la web | Borré un archivo que no conocía de la carpeta de la web. Servía para mandar órdenes al servidor y lo habían subido por un error del formulario. Volvió a aparecer hoy.
+¿Cómo limpiamos el servidor web? | Alguien explotó un fallo de la aplicación y dejó una puerta trasera para ejecutar comandos. ¿Restauramos o lo desconectamos?
+Reconstrucción del ataque a la web | Sábado: pruebas contra el formulario. Domingo 02:10: suben un archivo por el fallo de carga. 02:15: ejecutan órdenes en el servidor. Lunes: lo encontramos.
+Error en el formulario de carga | Pido corregir el formulario de carga porque acepta cualquier archivo. Ya lo aprovecharon para dejar uno que ejecuta órdenes en el servidor. El portal se ve normal y nadie entregó contraseñas.
+# VUL-02
+Alteración de la portada del portal institucional | La página principal del portal fue reemplazada por un mensaje de un grupo atacante. El contenido alterado es visible para el público.
+Cambiaron la portada de nuestra página | Al entrar a nuestra web sale un mensaje de unos hackers en vez de la portada.
+Portada del portal reemplazada | Muestra un mensaje de un grupo atacante.
+La página principal no es la nuestra | Un familiar me escribió para preguntarme qué pasaba con la web de mi trabajo. Entré y en lugar de las noticias hay un fondo negro, una calavera y el nombre de un grupo que dice habernos hackeado. Probé desde el celular y desde otra red y se ve igual.
+hackearon la pagina web | sale un mensaje de un grupo de hackers en la portada, ya no esta nuestra pagina
+Defacement del portal público | Archivo de inicio sustituido a las 06:42. El contenido lleva la firma de un grupo conocido. Vector probable: complemento desactualizado del gestor de contenidos.
+Llamadas del público por la web | La central recibe llamadas de personas que ven un mensaje ofensivo de un grupo de atacantes en nuestra página de inicio.
+NOS HACKEARON LA WEB, LA ESTÁ VIENDO TODO EL MUNDO | La portada del portal tiene un mensaje de atacantes y ya circula en redes. Hay que bajarla ahora.
+Contenido distinto en la portada | La portada del portal muestra una imagen que no publicamos, con el nombre de un grupo que dice que entró al sitio. Las demás páginas parecen estar bien.
+¿Ustedes cambiaron la portada? | En la página principal aparece un mensaje de un grupo que afirma haber atacado el sitio. Comunicaciones no publicó nada. ¿Qué hacemos?
+Alteración del portal | 06:42 cambia la portada. 07:15 primer aviso de un usuario. 07:30 confirmamos el mensaje del grupo atacante. 07:45 sigue visible al público.
+Corregir una imagen de la web | Comunicaciones pide cambiar la imagen de portada. La actual la puso un grupo atacante que reemplazó nuestro contenido. Es nuestro portal verdadero, no una copia.
+# VUL-03
+Vulnerabilidad con ataque público en servidor expuesto a Internet | El análisis detectó en un servidor web publicado en Internet un fallo para el que existe un ataque público. No se observan señales de explotación.
+Un servidor de la web tiene un hueco conocido | El escaneo encontró una falla grave en un servidor que está en Internet y ya circula cómo atacarla. No parece que nos hayan atacado.
+Fallo con ataque público en servidor web | Está en Internet. Sin señales de ataque.
+Resultados del análisis mensual | Adjunto el resumen del análisis de este mes. Casi todo son avisos menores, salvo uno: el servidor que publica los formularios tiene una versión con un fallo grave, y en Internet ya hay un programa listo para aprovecharlo. Revisé los registros de los últimos quince días y no hay nada que indique que alguien lo haya usado contra nosotros.
+falla en el servidor web | el analisis salio con una vulnerabilidad q ya tiene exploit y el servidor esta publicado. no vemos ataques aun
+CVE con exploit público en servidor perimetral | Puntuación 9,8. Servicio HTTP accesible desde Internet. Prueba de concepto publicada hace tres días. Sin indicadores de compromiso en los registros. Parche disponible.
+Alerta de un centro de respuesta | Un centro de respuesta nos avisa que uno de nuestros servidores web en Internet tiene una versión vulnerable, con ataque ya conocido. No encontramos rastros de intrusión.
+Estamos expuestos, hay que parchar YA! | Nuestro servidor web tiene una falla que ya saben atacar y está en Internet. Por ahora nadie entró, pero es cuestión de tiempo.
+Un punto del análisis | En el reporte sale un fallo en un servidor web publicado en Internet, con un ataque conocido. No hemos visto nada extraño, podemos incluirlo en el próximo mantenimiento.
+¿Qué hacemos con este hallazgo? | Afecta a un servidor web accesible desde Internet y ya existe un método público para atacarlo. No hay señales de que haya ocurrido. ¿Lo parchamos fuera de horario?
+Seguimiento de hallazgo | Lunes: se publica el fallo. Miércoles: aparece el ataque público. Jueves: el análisis lo encuentra en nuestro servidor de Internet. Viernes: registros revisados, sin intrusión.
+Actualizar versión del servidor web | Pido actualizar un servidor web publicado. La versión actual tiene un fallo que se puede atacar desde Internet con herramientas ya disponibles. No hay datos robados ni cambios en la página.
+# VUL-04
+Panel de administración accesible desde Internet con contraseña de fábrica | El panel de administración de una aplicación está publicado en Internet y permite ingresar con la contraseña predeterminada del fabricante.
+Se puede entrar al panel con la clave de fábrica | El panel de una aplicación se abre desde cualquier lugar y entra con el usuario y clave que vienen por defecto.
+Panel abierto con clave de fábrica | Se llega desde Internet.
+Prueba desde mi casa | Anoche quise ver si podía avanzar trabajo desde casa y escribí la dirección del sistema de colas. Se abrió la pantalla de administración sin necesidad de VPN. Por curiosidad probé el usuario y la contraseña que vienen en el manual y entró. Salí sin tocar nada. Creo que nunca se cambió desde que lo instalaron.
+la clave del panel es la de fabrica | y se puede entrar desde internet, lo probe con admin admin y abrio
+Credenciales por defecto en interfaz de gestión expuesta | Interfaz de administración publicada en Internet sin restricción de origen. Usuario y contraseña del fabricante vigentes. Sin accesos externos en el registro disponible.
+Observación de un consultor | Un consultor nos mostró que entra desde su casa a la administración de una de nuestras aplicaciones usando la contraseña que trae de fábrica.
+Cualquiera puede entrar al panel!! | El panel de administración está en Internet y tiene la contraseña de fábrica. Es gravísimo, hay que cerrarlo.
+Acceso sencillo al panel | Entrar al panel desde fuera es muy cómodo, solo hay que poner la contraseña del manual. No sé si eso está bien.
+¿Cómo cambio la contraseña de fábrica? | Es la del panel de administración de una aplicación que se puede abrir desde Internet. Nunca se cambió.
+Revisión del panel | Año pasado: instalan la aplicación. Nadie cambia la contraseña de fábrica. Mayo: se publica en Internet. Hoy: comprobamos que se puede entrar desde fuera con esa contraseña.
+Olvidé la contraseña de un panel | Pedí ayuda para recuperar la contraseña del panel y resultó ser la de fábrica. Además, el panel se abre desde Internet. Nadie extraño ha ingresado, que sepamos.
+# VUL-05
+Inyección SQL en formulario público detectada en prueba propia | Una prueba interna confirmó que un formulario público permite consultar la base de datos manipulando uno de sus campos.
+El formulario deja ver la base de datos | Probando nuestro formulario de la web nos dimos cuenta de que, si pones ciertos textos en un campo, devuelve datos de la base.
+Formulario permite leer la base | Lo encontramos en una prueba nuestra.
+Hallazgo durante las pruebas del portal | Estábamos probando los cambios de la próxima versión y a un compañero se le ocurrió poner una comilla en el campo de búsqueda del formulario de consultas. La página mostró un error con el nombre de la tabla. Siguió probando y logró listar registros. El mismo formulario está publicado para todo el público.
+falla en el formulario de la web | si escribes codigo en el campo de busqueda te muestra datos de la base, lo descubrimos nosotros probando
+SQLi en parámetro de búsqueda | Inyección basada en unión, sin autenticación, en formulario publicado. Confirmada en prueba controlada con usuario de solo lectura. Sin peticiones similares de terceros en los registros.
+Reporte de control de calidad | El equipo de calidad encontró que un campo del formulario público permite obtener información de la base de datos. Lo descubrieron en sus pruebas.
+La base de datos se puede leer desde la web!! | Lo acabamos de comprobar con una prueba nuestra: el formulario público deja consultar la base. Hay que corregirlo o bajarlo.
+Un error curioso en el formulario | Al escribir ciertos símbolos en el formulario público, aparecen registros de la base de datos. Lo vimos en una prueba. Quizás podamos corregirlo en la próxima versión.
+¿Quitamos el formulario mientras se corrige? | En nuestras pruebas vimos que un campo permite consultar la base de datos y está disponible para cualquiera en Internet.
+Pruebas del formulario | 10:00 prueba con comillas en el campo. 10:05 aparece un error de base de datos. 10:30 se logra leer una tabla. 11:00 confirmamos que la versión pública tiene el mismo fallo.
+Mensaje de error en la web | Un campo del formulario público da un error cuando se escribe una comilla. No es solo estético: manipulándolo se consulta la base. Fue una prueba nuestra, nadie externo extrajo datos.
+# VUL-06
+Parche pendiente en equipo de VPN con explotación activa conocida | El equipo de VPN no tiene instalado un parche que corrige un fallo que ya se está atacando en otras organizaciones.
+Falta actualizar la VPN | Hay un parche para el equipo de VPN que no hemos puesto y a otras empresas ya las están atacando por eso.
+VPN sin parche | El fallo ya se ataca en otras organizaciones.
+Mantenimiento del equipo de VPN | Pido programar el mantenimiento del equipo de VPN. Toca instalar la versión que salió hace diez días. El fabricante dice en su nota que corrige un fallo que se está usando para entrar a organizaciones en varios países. El nuestro todavía tiene la versión anterior. Propongo hacerlo en la ventana mensual, después de la capacitación.
+actualizar equipo de vpn | nos falta el parche nuevo, dicen q ya estan atacando a otras empresas x esa falla
+Actualización de concentrador VPN, fallo explotado activamente | Versión instalada anterior a la corregida. Fallo incluido en catálogos de explotación activa. Servicio publicado en Internet. Sin indicios locales de compromiso.
+Recomendación del proveedor de red | Nuestro proveedor recomienda actualizar el equipo de VPN porque a otros clientes los atacaron por un fallo que esa actualización corrige. Nosotros no la tenemos.
+Nos pueden entrar por la VPN! | Salió en las noticias que están atacando equipos de VPN como el nuestro y no tenemos el parche. Instálenlo hoy por favor.
+Actualización de rutina | Queda pendiente la actualización del equipo de VPN. Corrige un fallo que ya usan contra otras organizaciones. Lo dejo en la lista de mantenimientos.
+¿Cuándo se actualiza el equipo de VPN? | Sigue sin el parche de un fallo que está siendo aprovechado en otras instituciones. ¿Hay una fecha?
+Estado del parche de VPN | Día 1: el fabricante publica el parche. Día 4: se informan ataques a otras organizaciones. Día 10: nuestro equipo continúa sin actualizar.
+La VPN pide reinicio | El equipo de VPN muestra un aviso de actualización pendiente. Funciona sin cortes, pero esa actualización cierra un fallo que ya están atacando en otras entidades.
+# VUL-07
+Servidor interno con sistema operativo sin soporte | Un servidor interno utiliza un sistema operativo que ya no recibe actualizaciones de seguridad. No está publicado en Internet.
+Tenemos un servidor muy viejo | Un servidor de adentro usa un Windows que ya no se actualiza. No sale a Internet.
+Servidor interno sin soporte | No está expuesto a Internet.
+Inventario de servidores | Haciendo el inventario anual encontré el servidor del reloj de asistencia. Tiene un sistema operativo de hace más de diez años y el fabricante dejó de publicar correcciones. Solo se usa desde la red interna y no tiene salida a Internet. El programa de asistencia no funciona en versiones nuevas, así que hay que ver opciones.
+servidor con windows antiguo | es interno y no esta en internet pero ya no recibe parches, habria q migrarlo
+Sistema fuera de soporte en red interna | Sistema operativo sin actualizaciones de seguridad. Sin publicación externa ni salida a Internet. Evaluar migración o segmentación. Sin indicios de ataque.
+Observación del auditor | El auditor señala que un servidor interno trabaja con un sistema sin soporte del fabricante. No tiene acceso desde Internet.
+Ese servidor es una bomba de tiempo! | Es un servidor interno con un sistema que ya nadie actualiza. Por suerte no está en Internet, pero no podemos seguir así.
+Equipo antiguo en funcionamiento | Un servidor interno sigue con un sistema antiguo sin actualizaciones. Funciona bien y no se accede desde Internet.
+¿Podemos seguir usando un sistema sin soporte? | Es un servidor de uso interno, sin acceso desde Internet. El fabricante ya no publica parches. ¿Qué recomiendan?
+Situación del servidor antiguo | 2012: instalación. 2023: termina el soporte del fabricante. Hoy: sigue en uso solo dentro de la red, sin publicación en Internet.
+Renovación de un servidor | Pedimos cotizar un servidor nuevo. El actual usa un sistema sin parches de seguridad. No tiene virus, no guarda datos personales y no es accesible desde Internet.
+# VUL-08
+Política de contraseñas débil en aplicación interna | Una aplicación de uso interno acepta contraseñas de cuatro caracteres. No se han detectado accesos indebidos.
+La aplicación acepta claves muy cortas | En un sistema interno puedes poner una clave de cuatro letras y la acepta.
+Contraseñas de cuatro caracteres | Las permite una aplicación interna.
+Contraseñas en el sistema de almacén | Al registrar a un compañero en el sistema de almacén puse una contraseña temporal de cuatro números, esperando que me la rechazara, y la aceptó. Consulté con el que lo desarrolló y dice que nunca se programó un mínimo. El sistema se usa solo dentro de la oficina.
+claves cortas en el sistema interno | deja poner contraseñas de 4 caracteres, deberia pedir mas no?
+Requisitos de contraseña insuficientes | Aplicación interna sin longitud mínima efectiva: acepta 4 caracteres y no limita la reutilización. Solo accesible desde la red local.
+Comentario de una usuaria | Una usuaria nota que la aplicación interna le permitió una contraseña de cuatro letras. Pregunta si eso cumple nuestras normas.
+Qué inseguro ese sistema! | La aplicación interna deja poner cualquier clave, hasta de cuatro letras. Así cualquiera la adivina. Corríjanlo.
+Mejora para la aplicación interna | Sería bueno que la aplicación interna pida contraseñas más largas. Ahora acepta de cuatro caracteres.
+¿Cuál es el mínimo para una contraseña? | Una de nuestras aplicaciones internas acepta cuatro caracteres. ¿Debe corregirse?
+Verificación de contraseñas | Prueba con ocho caracteres: aceptada. Prueba con seis: aceptada. Prueba con cuatro: aceptada. Aplicación interna, sin publicación externa.
+Crear una cuenta en almacén | Al crear una cuenta en el sistema de almacén vi que acepta claves de cuatro dígitos. La cuenta ya está creada. Lo que pido es corregir la validación. Nadie ha entrado sin permiso.
+# VUL-09
+Sistema inoperativo después de un parche de seguridad | Tras instalar un parche de seguridad, un área no puede abrir su sistema de trabajo. Se requiere una solución que mantenga la corrección.
+Con la actualización dejó de abrir el sistema | Anoche pusieron un parche de seguridad y hoy nuestro sistema no abre. Estamos parados.
+Parche impide abrir un sistema | Un área no puede trabajar.
+No abre el programa de la oficina de personal | Ayer nos avisaron que reiniciarían las computadoras por una actualización de seguridad. Hoy el programa de personal muestra un error al iniciar en las siete computadoras del área. Sin ese programa no podemos registrar nada. Reiniciamos dos veces y sigue igual.
+no abre el sistema desde el parche | despues de la actualizacion de seguridad de ayer ya no entra el sistema en ninguna pc del area, no podemos trabajar
+Regresión por parche de seguridad | Tras el parche acumulado, la aplicación cliente falla al cargar una biblioteca. Siete usuarios sin servicio. Evaluar reversión temporal con mitigación.
+Área detenida por una actualización | La jefa de personal informa que su equipo no puede trabajar porque el sistema dejó de abrir después del parche de seguridad.
+NO ABRE NADA DESDE SU ACTUALIZACIÓN!!! | Instalaron el parche y nos dejaron sin sistema, toda el área está sin trabajar. Arréglenlo ya.
+Detalle con la última actualización | Desde el parche de seguridad el sistema del área no abre. Mientras tanto estamos anotando en papel.
+¿Se puede quitar el parche? | Desde que lo instalaron nuestro sistema no abre y el área no puede trabajar. Entiendo que era de seguridad, ¿hay otra forma?
+Efectos de la actualización | 20:00 se instala el parche de seguridad. 08:00 el sistema del área no abre. 08:30 se reinician los equipos sin éxito. 09:00 siete personas siguen sin trabajar.
+Creemos que hackearon nuestro sistema | El sistema no abre desde hoy y pensamos en un ataque. Soporte confirma que es por el parche de seguridad de anoche. Nadie del área puede trabajar.
+# VUL-10
+Actualización de seguridad menor para impresoras | Está disponible una actualización de seguridad de baja severidad para las impresoras. No se conocen ataques relacionados.
+Actualizar las impresoras | Salió una actualización pequeña de seguridad para las impresoras. No es nada grave.
+Actualización menor de impresoras | Sin ataques conocidos.
+Aviso del fabricante de impresoras | El fabricante de las impresoras del segundo piso publicó una nueva versión del programa interno. En las notas dice que corrige un problema de seguridad de nivel bajo y que no conoce casos en los que se haya usado. Podemos aprovechar la próxima visita técnica para instalarla.
+parche para las impresoras | hay una actualizacion de seguridad de nivel bajo, cuando tengan tiempo la instalan
+Firmware de impresoras, severidad baja | CVSS 3,1. Requiere acceso físico. Sin explotación conocida. Programar en ventana de mantenimiento ordinaria.
+Pedido del proveedor de impresión | El proveedor de impresoras sugiere instalar una actualización de seguridad menor en su próxima visita. No hay ataques reportados.
+Las impresoras tienen una vulnerabilidad!! | Leí que las impresoras tienen una falla de seguridad. El fabricante dice que es leve y que nadie la ha usado, pero actualícenlas por favor.
+Tarea para el próximo mantenimiento | Agregar la actualización de las impresoras. Corrige algo de seguridad de baja importancia.
+¿Vale la pena actualizar las impresoras? | El fabricante sacó una corrección de seguridad menor, sin ataques conocidos. ¿La incluimos en el mantenimiento del mes?
+Actualización de impresoras | Lunes: el fabricante avisa de una versión nueva. Martes: revisamos, severidad baja. Pendiente: instalarla en el mantenimiento de fin de mes.
+La impresora muestra una alerta | La impresora indica que hay una actualización de seguridad. Imprime sin problemas. Es un ajuste menor y no se conocen ataques.
+# VUL-11
+Programación de análisis de vulnerabilidades previo a publicación | Se solicita programar un análisis de vulnerabilidades para una aplicación que será publicada dentro de dos meses.
+Revisar una aplicación antes de sacarla | En dos meses vamos a publicar una aplicación y queremos que la analicen antes.
+Análisis de aplicación nueva | Se publica en dos meses.
+Planificación del nuevo sistema de citas | Estamos desarrollando un sistema para que las personas saquen citas por Internet. La fecha de salida es dentro de dos meses. En el cronograma reservamos una semana para que ustedes busquen fallos de seguridad y otra para corregirlos. Quisiéramos coordinar qué semana les conviene.
+escaneo de seguridad para app nueva | sale en 2 meses, queremos agendar el analisis de vulnerabilidades. nos dicen q dia pueden
+Solicitud de análisis en ambiente de pruebas | Aplicación web en desarrollo, publicación prevista en 60 días. Ambiente de pruebas disponible. Requiere análisis autenticado y no autenticado.
+Pedido del líder de proyecto | El líder del proyecto solicita reservar una fecha para analizar la seguridad de la aplicación que se lanzará en dos meses.
+Necesitamos fecha para el análisis cuanto antes!! | La aplicación sale en dos meses y el cronograma no puede moverse. Por favor confirmen la fecha del análisis de vulnerabilidades.
+Reserva de fecha | Queremos reservar una fecha para el análisis de una aplicación en desarrollo. Faltan dos meses para publicarla.
+¿Con cuánta anticipación se pide un análisis? | Tenemos una aplicación que se publicará en unos dos meses. ¿Podemos agendar ya la revisión de vulnerabilidades?
+Cronograma de la aplicación | Este mes: desarrollo. Próximo mes: análisis de vulnerabilidades. Mes siguiente: publicación. Pedido: confirmar la semana del análisis.
+Evitar que nos hackeen la nueva aplicación | Para prevenir robos de datos o cambios en la portada, pedimos programar un análisis de la aplicación que saldrá en dos meses. Todavía no está en Internet.
+# VUL-12
+Cierre de hallazgo corregido y verificado | Se solicita cerrar un hallazgo del último análisis. La corrección fue aplicada y el nuevo análisis confirmó que ya no existe.
+Cerrar un hallazgo que ya se arregló | Ya corregimos la falla y la volvieron a revisar. Falta que la marquen como cerrada.
+Cerrar hallazgo | Corregido y verificado.
+Pendiente administrativo del análisis anterior | En el último análisis salió un fallo en el servidor de correo. Lo corregimos el día 3, pedimos una nueva revisión y el día 10 nos enviaron el resultado limpio. En el tablero todavía figura abierto y eso afecta nuestro indicador del mes. Solo falta cambiar el estado.
+falta cerrar un hallazgo | ya esta corregido y validado pero sigue saliendo abierto en la lista, lo pueden cerrar?
+Hallazgo remediado, verificación satisfactoria | Reanálisis sin detección. Evidencia adjunta. Actualizar el estado a cerrado en el registro de vulnerabilidades.
+Pedido del responsable del servidor | El responsable del servidor pide cerrar el hallazgo crítico del mes pasado. Ya fue corregido y la verificación salió conforme.
+URGENTE CERRAR HALLAZGO CRÍTICO HOY!!!! | El hallazgo crítico YA ESTÁ CORREGIDO Y VERIFICADO y sigue abierto en el reporte. Ciérrenlo ya, me lo están reclamando.
+Estado por actualizar | Un hallazgo figura abierto, aunque se corrigió y se verificó. Cuando puedan, actualicen el registro.
+¿Quién cierra los hallazgos? | Tenemos uno ya corregido, con la verificación conforme, que continúa abierto en el sistema.
+Historial del hallazgo | Día 1: se reporta el fallo. Día 3: se aplica la corrección. Día 10: la verificación sale limpia. Día 15: continúa abierto en el registro. Pedido: cerrarlo.
+Fallo crítico en servidor de Internet | El fallo crítico de ejecución de comandos en el servidor de Internet ya se corrigió y un segundo análisis lo confirmó. No hubo ataque. Solo pido cerrar el registro.

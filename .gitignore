@@ -53,3 +53,6 @@ Thumbs.db
 *.dump
 *.dump.sha256
 *.dump.json
+
+# Python
+__pycache__/

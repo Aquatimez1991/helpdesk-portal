@@ -1,0 +1,156 @@
+# CON-01
+Revisión de seguridad pendiente que detiene la publicación de un sistema | Un área no puede publicar su sistema hasta contar con la revisión de seguridad. El proyecto se encuentra detenido por este motivo.
+Falta su visto bueno para sacar el sistema | No podemos publicar el sistema hasta que seguridad lo revise y estamos parados esperando.
+Proyecto detenido por revisión de seguridad | No podemos publicar el sistema.
+Sistema de inscripciones a la espera | Terminamos el sistema de inscripciones la semana pasada y las pruebas de uso salieron bien. Según el procedimiento, falta el informe de seguridad para publicarlo. Lo pedimos hace días y mientras tanto las cuatro personas del proyecto no tienen en qué avanzar, porque el siguiente paso depende de la salida.
+necesitamos la revision de seguridad | el sistema ya esta listo pero no podemos publicarlo sin su revision, el proyecto esta parado
+Bloqueo por aprobación de seguridad pendiente | Entrega lista en ambiente de pruebas. Control de salida requiere conformidad de seguridad. Equipo sin tareas hasta resolver.
+Consulta del jefe de proyectos | El jefe de proyectos pregunta por la revisión de seguridad de un sistema. Sin ella no se puede publicar y el equipo está detenido.
+TODO EL PROYECTO PARADO POR USTEDES!!! | No podemos publicar porque falta la revisión de seguridad. Llevamos días sin avanzar, por favor atiéndanlo.
+A la espera de su revisión | El sistema está terminado y solo falta la revisión de seguridad para publicarlo. El equipo está detenido hasta entonces.
+¿Cuándo revisarán nuestro sistema? | No nos dejan publicarlo sin la conformidad de seguridad y el proyecto no puede continuar.
+Estado del proyecto | Lunes: sistema terminado. Martes: se pide la revisión de seguridad. Viernes: sin respuesta. Hoy: el equipo sigue detenido y sin poder publicar.
+Riesgo de fallos en un sistema nuevo | Puede que el sistema tenga vulnerabilidades, todavía no lo sabemos, por eso pedimos la revisión. No está publicado. Mientras no se haga, el proyecto queda detenido.
+# CON-02
+Evidencias de seguridad faltantes para auditoría en curso | Una auditoría está detenida porque faltan evidencias de seguridad cuya entrega vence hoy.
+La auditoría está parada por unos documentos | Los auditores piden evidencias de seguridad para hoy y no las tenemos. No pueden seguir.
+Faltan evidencias para la auditoría | Se entregan hoy. Está detenida.
+Pedido de los auditores | Los auditores llegaron el lunes y ya revisaron casi todo. Les falta ver las constancias de revisión de accesos y de las capacitaciones de seguridad. Dijeron que el plazo termina hoy y que mientras no las reciban no pueden continuar. Buscamos en nuestras carpetas y solo ustedes las tienen.
+documentos para auditoria hoy | nos piden evidencias de seguridad y vence hoy, la auditoria esta detenida x eso
+Evidencias de control pendientes, plazo de hoy | Requerimiento: revisión de accesos, copias de seguridad y capacitación. Auditoría suspendida hasta recibirlas. Entrega: 18:00.
+Solicitud del área de control | El área de control informa que la auditoría se detuvo y pide las evidencias de seguridad durante el día.
+LO NECESITO HOY SÍ O SÍ!!! | La auditoría está parada porque no entregamos las evidencias de seguridad. El plazo vence hoy.
+Documentos para los auditores | Los auditores esperan unas evidencias de seguridad para poder continuar. El plazo es hoy.
+¿Tienen las evidencias de seguridad del año? | Nos las exige la auditoría para hoy y no puede avanzar sin ellas.
+Requerimiento de auditoría | Lunes: piden evidencias de seguridad. Miércoles: entregamos una parte. Hoy: vence el plazo y la auditoría sigue detenida por lo que falta.
+Incidentes del año para la auditoría | Los auditores piden hoy la lista de incidentes de malware y de robo de datos del año, y sin eso no continúan. Son casos antiguos ya cerrados, solo necesitamos el documento.
+# CON-03
+Consulta sobre acceso a datos por parte de un proveedor nuevo | Un proveedor nuevo solicita acceso a datos y el área no tiene certeza de que el contrato lo permita. No se le ha entregado nada.
+Un proveedor quiere nuestros datos | Entró un proveedor nuevo y pide acceso a los datos. No sabemos si el contrato lo permite y todavía no le dimos nada.
+Proveedor nuevo pide acceso a datos | Dudamos de que el contrato lo permita.
+Solicitud de una empresa contratada | Contratamos una empresa para hacer encuestas. Ayer su coordinador nos pidió la base de usuarios con teléfonos y direcciones para empezar. Leímos el contrato y habla del servicio, pero no dice nada claro sobre entregar información. Antes de responder queremos su opinión. No hemos enviado nada.
+puedo darle datos al proveedor? | es nuevo y pide la base, no estoy seguro si el contrato lo cubre. aun no le mando nada
+Evaluación de cesión de datos a tercero | Proveedor solicita lectura de registros de usuarios. Contrato sin cláusula explícita de tratamiento. Acceso no otorgado. Requiere dictamen.
+Duda del área usuaria | El área usuaria pregunta si puede dar acceso a sus datos a un proveedor recién contratado. El contrato no es claro y aún no le han dado acceso.
+Este proveedor quiere TODOS los datos! | Recién llega y pide acceso a la información. No creo que el contrato lo permita. No le di nada, díganme qué hago.
+Acceso para un proveedor | El proveedor nuevo pidió ver algunos datos. Me parece razonable, aunque el contrato no lo menciona. Prefiero confirmar antes de dárselo.
+¿El contrato permite compartir datos? | Un proveedor recién contratado los solicita y tenemos dudas. Por ahora no le hemos dado acceso.
+Pedido de un proveedor | Lunes: firma del contrato. Miércoles: el proveedor pide acceso a datos. Jueves: el área revisa el contrato y tiene dudas. Hoy: consultamos, sin haber dado acceso.
+Crear usuario para un proveedor | Nos piden una cuenta para que un proveedor nuevo consulte datos. Antes de crearla queremos saber si el contrato lo permite. La cuenta no existe todavía.
+# CON-04
+Orientación sobre uso de herramienta gratuita en la nube | Un área utiliza desde hace meses una herramienta gratuita en la nube para documentos internos y solicita orientación sobre su uso.
+Usamos una página gratis para los documentos | Desde hace meses guardamos documentos del área en una herramienta gratuita de Internet. ¿Está bien o nos recomiendan otra?
+Herramienta gratuita en la nube | La usamos con documentos internos. Pedimos orientación.
+Forma de trabajo del área | Cuando empezamos a trabajar por turnos, una compañera propuso usar una aplicación gratuita para organizar tareas y adjuntar los documentos internos. Nos ha ido muy bien. En la última charla dijeron que las herramientas debían consultarse con seguridad, así que escribimos para saber si podemos continuar o qué opción nos sugieren.
+app gratis para documentos | la usamos hace meses en el area con archivos internos, queria saber si se puede o hay otra
+Evaluación de servicio en la nube no autorizado | Uso de plataforma gratuita desde hace siete meses para documentos internos. Sin contrato. No se conoce exposición. Se solicita recomendación y alternativa.
+Consulta de una jefatura | Una jefatura comenta que su equipo usa hace meses una herramienta gratuita en la nube para sus documentos y desea saber qué recomienda seguridad.
+Díganme si estamos haciendo algo malo!! | Llevamos meses usando una herramienta gratis de la nube para los documentos internos y ahora me preocupa. Necesitamos que nos orienten.
+Herramienta práctica para el área | Tenemos una aplicación gratuita en la nube donde ponemos los documentos internos. Funciona muy bien desde hace meses. Si tienen alguna recomendación, la escuchamos.
+¿Qué herramienta debemos usar? | Hoy usamos una gratuita en la nube para documentos internos, desde hace varios meses. ¿Nos orientan?
+Uso de una herramienta externa | Mayo: el área empieza a usar una aplicación gratuita. Desde entonces guarda ahí documentos internos. Noviembre: escucha la charla de seguridad. Hoy: pide orientación.
+¿Se pueden filtrar nuestros documentos? | Los tenemos hace meses en una herramienta gratuita de la nube. No ha pasado nada ni están públicos. Queremos que seguridad nos diga si conviene cambiar.
+# CON-05
+Orientación para la política de contraseñas | Se solicita orientación para redactar la política de contraseñas que regirá el próximo año.
+Ayuda para escribir la norma de contraseñas | Estamos armando la política de contraseñas del otro año y queremos que nos guíen.
+Política de contraseñas | Orientación para la del próximo año.
+Actualización de normas internas | Cada fin de año revisamos las normas internas. La de contraseñas es de hace seis años y pide cambiarlas cada mes, algo que la gente resuelve anotándolas en papelitos. Queremos una versión moderna y fácil de entender para el próximo año. ¿Nos pueden dar pautas o un modelo?
+norma de contraseñas | me ayudan con ideas para la politica del proximo año? largo minimo y esas cosas
+Asesoría para estándar de autenticación | Actualizar longitud, vigencia, bloqueo y uso de gestor de contraseñas. Entrada en vigor: enero. Se requiere alineación con guías reconocidas.
+Encargo de la gerencia | La gerencia encargó preparar la política de contraseñas del próximo año y pide la orientación de seguridad.
+Ayúdenme con la política por favor!! | Me encargaron la política de contraseñas para el próximo año y no sé por dónde empezar.
+Borrador de política | Tengo un primer borrador de la política de contraseñas del próximo año. Cuando puedan, me dan sus comentarios.
+¿Cada cuánto deben cambiarse las contraseñas? | Es para la política que estamos escribiendo para el próximo año. También queremos saber qué largo recomiendan.
+Preparación de una norma | Noviembre: borrador. Diciembre: revisión. Enero: entra en vigor. Pedido: orientación de seguridad sobre las contraseñas.
+Contraseñas robadas en otras empresas | En las noticias se habla de contraseñas robadas. Aquí no pasó nada, pero queremos orientación para escribir bien la política del próximo año.
+# CON-06
+Programación de capacitación de seguridad para el personal | Se solicita programar una capacitación de seguridad de la información dirigida a todo el personal.
+Queremos una charla de seguridad | Nos gustaría organizar una capacitación para todos sobre temas de seguridad.
+Capacitación de seguridad | Para todo el personal. Programar fecha.
+Plan anual de capacitación | Estamos cerrando el plan de capacitación del próximo semestre. Queremos incluir una sesión de seguridad para todo el personal, de unas dos horas y con ejemplos de la vida diaria. Tenemos auditorio para ochenta personas, así que probablemente serían tres fechas. ¿Quién podría dictarla?
+charla para el personal | queremos agendar una capacitacion de seguridad para todos, q fechas tienen?
+Sensibilización en seguridad de la información | Público: todo el personal, 230 personas. Modalidad mixta. Contenido básico y evaluación final. Fecha por definir.
+Pedido de bienestar | El área de bienestar propone una capacitación de seguridad para todo el personal y pide coordinar fecha y contenido.
+La gente necesita capacitación YA! | Nadie sabe de seguridad aquí. Programemos una charla para todos, por favor, lo vengo pidiendo desde el año pasado.
+Idea para el próximo trimestre | Sería bueno tener una capacitación de seguridad para todo el personal. Sin fecha definida.
+¿Dictan capacitaciones? | Quisiéramos una de seguridad para todos los trabajadores. ¿Con cuánto tiempo hay que pedirla?
+Organización de una charla | Este mes: definir contenido. Próximo mes: invitaciones. Mes siguiente: capacitación de seguridad para todo el personal.
+Charla sobre virus y correos falsos | Queremos capacitar a todo el personal para que reconozca virus, correos falsos y robo de contraseñas. Es preventivo, no hubo ningún caso.
+# CON-07
+Revisión de condiciones de seguridad de un contrato | Se solicita revisar las condiciones de seguridad de un contrato que será firmado el próximo mes.
+Revisar un contrato | El otro mes firmamos con un proveedor y queremos que miren la parte de seguridad del contrato.
+Revisar contrato | Condiciones de seguridad. Se firma el próximo mes.
+Contrato de mantenimiento de equipos | El área legal nos pasó el borrador del contrato de mantenimiento que se firmará el próximo mes. Trae dos páginas sobre confidencialidad, plazos para avisar problemas y manejo de equipos. No sabemos si es suficiente. Adjuntamos el borrador para que lo comenten en las próximas dos semanas.
+clausulas de seguridad | me ayudan a revisar un contrato? se firma el proximo mes, solo la parte de seguridad
+Revisión contractual de requisitos de seguridad | Borrador en revisión legal. Evaluar confidencialidad, notificación de incidentes y derecho de auditoría. Firma prevista en cuatro semanas.
+Encargo del área legal | El área legal pide que seguridad opine sobre las condiciones de un contrato antes de su firma, el próximo mes.
+Que no se nos pase la revisión del contrato!! | Se firma el próximo mes y nadie de seguridad lo ha visto. Por favor revisen las condiciones.
+Un contrato por revisar | Cuando tengan un espacio, revisen las condiciones de seguridad de un contrato. La firma es el próximo mes.
+¿Qué debe incluir un contrato en seguridad? | Tenemos uno por firmar el próximo mes y quisiéramos que lo revisen.
+Etapas del contrato | Esta semana: borrador. Próximas dos semanas: revisión de seguridad. Próximo mes: firma. Pedido: comentarios sobre las condiciones.
+Contrato en caso de robo de datos | Queremos saber si el contrato que firmaremos el próximo mes dice bien qué hacer en caso de robo de datos o de ataque. No ha ocurrido nada y aún no trabajan con nosotros.
+# CON-08
+Consulta sobre uso de inteligencia artificial en tareas del área | Un área consulta si está permitido utilizar una herramienta de inteligencia artificial en sus tareas.
+¿Podemos usar inteligencia artificial? | En el área queremos usar una IA para redactar y resumir. ¿Se puede?
+Uso de IA en el área | ¿Está permitido?
+Propuesta para redactar más rápido | En una feria vimos una herramienta de inteligencia artificial que ayuda a redactar cartas y ordenar ideas. Creemos que nos ahorraría tiempo con los comunicados. Todavía no la usamos. Antes queremos saber si la institución lo permite y qué cuidados debemos tener con lo que escribimos ahí.
+usar chatgpt en el trabajo | se puede usar para redactar documentos o esta prohibido? todavia no lo usamos
+Evaluación de herramienta de IA generativa | Uso previsto: redacción de comunicados sin datos personales. Aún no implementada. Se consulta política aplicable y requisitos.
+Consulta de comunicaciones | El área de comunicaciones pregunta si puede emplear una herramienta de inteligencia artificial para sus textos.
+Todos usan IA menos nosotros! | Queremos saber de una vez si podemos usar inteligencia artificial en nuestras tareas o no.
+Una duda sobre IA | Pensamos probar una herramienta de inteligencia artificial en el área. No hay prisa, solo queremos saber si está permitido.
+¿Hay reglas para usar IA? | Nos interesa una herramienta para resumir textos en el área. ¿Qué podemos y qué no podemos hacer?
+Evaluación de una herramienta | Lunes: vemos una demostración de una IA. Martes: el área se interesa. Hoy: consultamos si está permitido antes de usarla.
+¿La IA puede robar información? | Hemos leído que algunas IA guardan lo que uno escribe. Por eso, antes de usar una en el área, queremos saber si está permitido. Aún no escribimos nada en ella.
+# CON-09
+Actualización del plan de respuesta ante incidentes | Se solicita apoyo para actualizar el plan de respuesta ante incidentes, incluyendo escenarios como ransomware y robo de datos.
+Actualizar el plan de incidentes | El plan que tenemos es viejo y hay que ponerlo al día. Que incluya qué hacer con un ransomware, por ejemplo.
+Plan de respuesta ante incidentes | Actualizarlo. Incluir ransomware y robo de datos.
+Documento de respuesta del año 2019 | El plan que tenemos es de 2019 y menciona a personas que ya no trabajan aquí. Queremos actualizarlo durante el próximo trimestre con los nuevos responsables y teléfonos. También debería tener una guía de una página para casos típicos, como archivos cifrados por ransomware, robo de datos o caída del portal.
+plan ante incidentes | hay q actualizarlo, poner q hacer si hay ransomware o robo de datos. es para el otro trimestre
+Revisión del plan de respuesta | Incorporar guías para ransomware, exfiltración y DDoS. Actualizar matriz de contactos y criterios de escalamiento. Revisión anual programada.
+Acuerdo del comité | El comité acordó actualizar el plan de respuesta ante incidentes y agregar casos como ransomware o fuga de datos.
+Si nos cae un ransomware no sabríamos qué hacer!! | El plan de respuesta está desactualizado. Hay que rehacerlo para estar preparados. Felizmente nunca nos ha pasado.
+Plan por actualizar | El plan de respuesta ante incidentes necesita una revisión. Podemos usar como ejemplo un robo de datos o un ransomware.
+¿Tienen un modelo de plan de respuesta? | Queremos actualizar el nuestro, con pasos para ransomware y para robo de datos.
+Revisión anual del plan | Enero: recoger observaciones. Febrero: agregar casos de ransomware y robo de datos. Marzo: aprobar la nueva versión del plan de respuesta.
+Ransomware, robo de datos y cuentas tomadas | Son los tres casos que debe cubrir la nueva versión del plan de respuesta ante incidentes. No estamos ante un incidente, es la actualización del documento.
+# CON-10
+Indicadores de seguridad para presentación de gerencia | Se solicitan indicadores de seguridad para una presentación que realizará la gerencia.
+Datos para una presentación | La gerencia va a presentar resultados y necesita unos indicadores de seguridad.
+Indicadores de seguridad | Para una presentación de la gerencia.
+Presentación de resultados del año | La gerencia está preparando la presentación anual y quiere una lámina sobre seguridad. Basta con tres o cuatro cifras fáciles de entender: cuántos casos se atendieron, en cuánto tiempo y cuántas personas se capacitaron. La reunión todavía no tiene fecha confirmada.
+cifras de seguridad para gerencia | me pasan algunos indicadores para una ppt? casos atendidos y tiempos
+Métricas para informe ejecutivo | Volumen de casos, tiempo medio de atención, cumplimiento de plazos y cobertura de parches. Periodo: enero a noviembre. Formato resumido.
+Pedido de la asistente de gerencia | La asistente de gerencia pide indicadores de seguridad para incluirlos en una presentación.
+URGENTE URGENTE INDICADORES PARA GERENCIA!!!! | Necesito los indicadores de seguridad para la presentación, la gerencia me los está pidiendo, por favor contesten ya mismo!!!
+Un par de cifras | ¿Me comparten algunas cifras de seguridad para la presentación de la gerencia? Las que tengan a mano.
+¿Qué indicadores nos recomiendan? | La gerencia quiere mostrar el avance en seguridad en su próxima presentación.
+Preparación de láminas | Lunes: gerencia define los temas. Martes: pedimos indicadores de seguridad. Próxima semana: armamos la presentación.
+Cantidad de ataques del año | La gerencia quiere mostrar cuántos ataques, virus y correos falsos se detuvieron este año. Es para una presentación, todos los casos ya están cerrados.
+# CON-11
+Organización de simulacro de phishing | Se propone organizar un simulacro de phishing para el personal durante el próximo trimestre.
+Hacer un simulacro de correos falsos | Queremos mandar correos falsos de prueba al personal para ver cuántos caen. Sería el próximo trimestre.
+Simulacro de phishing | Para el próximo trimestre.
+Ejercicio para medir la capacitación | Este año dimos tres charlas y nos gustaría saber si sirvieron. La idea es enviar un correo de prueba, controlado, que imite un aviso de paquetería, y medir cuántas personas lo reportan. Lo haríamos el próximo trimestre, con permiso de la gerencia y sin señalar a nadie.
+simulacro de phishing | queremos hacer uno el otro trimestre, nos ayudan a planificarlo?
+Campaña simulada de phishing | Alcance: 230 usuarios. Plantilla de dificultad media. Medir clics y reportes. Ventana: próximo trimestre. Requiere autorización y lista de remitentes permitidos.
+Propuesta del comité de seguridad | El comité propone un simulacro de correos engañosos con el personal en el próximo trimestre y pide apoyo para prepararlo.
+A ver si por fin aprenden a no abrir correos falsos!! | Propongo un simulacro de phishing para todos el próximo trimestre. Hay que prepararlo bien.
+Ejercicio de correos de prueba | Pensamos en un simulacro de phishing para más adelante, quizás el próximo trimestre.
+¿Cómo se organiza un simulacro de phishing? | Nos interesa hacerlo con todo el personal en el próximo trimestre. ¿Qué permisos se necesitan?
+Plan del simulacro | Enero: aprobación. Febrero: diseño del correo de prueba. Marzo: envío simulado al personal y resultados.
+Página falsa y robo de contraseñas de prueba | Para el simulacro del próximo trimestre necesitaremos una página falsa de práctica que no guarde contraseñas. Es un ejercicio autorizado, nadie ha sido engañado.
+# CON-12
+Evaluación inicial para certificación de seguridad de la información | Se solicita una evaluación inicial para iniciar el camino hacia una certificación de seguridad de la información.
+Queremos certificarnos | Estamos pensando en sacar una certificación de seguridad y queremos saber qué nos falta.
+Evaluación para certificación | Seguridad de la información. Etapa inicial.
+Primer paso hacia la certificación | En el plan de los próximos dos años figura obtener una certificación de seguridad de la información. Antes de contratar a una empresa, queremos una evaluación sencilla de cómo estamos: qué documentos tenemos, qué controles funcionan y qué nos falta. Con eso prepararemos el presupuesto.
+certificacion iso 27001 | queremos una evaluacion inicial para ver q nos falta, no hay fecha todavia
+Análisis de brechas ISO/IEC 27001 | Alcance preliminar: servicios digitales. Entregable: matriz de brechas y hoja de ruta. Horizonte: 18 a 24 meses.
+Iniciativa de planeamiento | Planeamiento solicita una evaluación inicial de seguridad para saber si es viable obtener una certificación.
+Vamos por la certificación!! | La dirección está muy entusiasmada con obtener la certificación de seguridad. Necesitamos una evaluación inicial para comenzar.
+Certificación a futuro | Nos gustaría evaluar cómo estamos frente a una norma de seguridad de la información. Es un proyecto a largo plazo.
+¿Qué se necesita para certificarnos en seguridad? | Quisiéramos una evaluación inicial para conocer lo que nos falta.
+Hoja de ruta | Primer trimestre: evaluación inicial. Segundo semestre: corregir lo que falte. Siguiente año: auditoría de certificación en seguridad de la información.
+Vulnerabilidades y accesos para una certificación | Queremos saber cómo estamos en gestión de vulnerabilidades, accesos y respaldos frente a una norma, como evaluación inicial para certificarnos. No hay un problema concreto que atender.

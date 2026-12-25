@@ -1,0 +1,156 @@
+# RED-01
+Portal principal inaccesible por ataque de denegación de servicio | El portal principal está fuera de servicio desde hace una hora por millones de peticiones provenientes de miles de direcciones.
+La página se cayó por un ataque | El portal no abre desde hace una hora, le están mandando millones de visitas falsas desde todos lados.
+Portal caído por exceso de peticiones | Una hora sin servicio, miles de direcciones.
+La web no carga | La gente empezó a llamar a las diez diciendo que el portal no cargaba. Pensamos que era por la convocatoria, que trae muchas visitas. El proveedor nos mostró que son millones de pedidos por minuto desde miles de direcciones de distintos países, todos a la misma página. Ya va una hora y no logramos recuperarlo.
+no entra al portal | hace 1 hora esta caido, el proveedor dice q son millones de peticiones de miles de ips
+DDoS de capa 7 contra portal principal | 4,2 millones de peticiones por minuto, más de 9.000 direcciones de origen. Servicio sin respuesta desde hace 63 minutos. Mitigación del proveedor aún no activa.
+Reclamos del público por el portal | Atención al público informa que nadie puede entrar al portal desde hace una hora. El proveedor confirma una avalancha de peticiones desde miles de direcciones.
+NOS ESTÁN TUMBANDO EL PORTAL | Lleva una hora caído, nos atacan con millones de peticiones y nadie puede hacer sus trámites. Activen la protección.
+Muchas visitas al portal | El portal está teniendo muchísimas visitas, millones, desde miles de direcciones. Por eso no abre desde hace una hora. Supongo que se normalizará.
+¿Qué hacemos si el portal no soporta la carga? | Recibe millones de peticiones desde miles de lugares y lleva una hora sin responder. ¿Se puede filtrar?
+Caída del portal | 10:00 sube el tráfico. 10:05 el portal deja de responder. 10:30 el proveedor confirma millones de peticiones de miles de direcciones. 11:05 continúa caído.
+Ampliar el servidor del portal | Pido más capacidad porque el portal no responde hace una hora. El proveedor aclara que no son usuarios: son millones de peticiones automáticas desde miles de direcciones. No hubo cambios en la página ni robo de datos.
+# RED-02
+Falla total del firewall principal e interrupción institucional | El firewall principal dejó de funcionar. Toda la institución se encuentra sin acceso a los sistemas ni a Internet.
+Nadie tiene Internet ni sistemas | Se malogró el firewall principal y toda la institución está parada.
+Firewall principal caído | Toda la institución sin sistemas ni Internet.
+Se fue la conexión en todos los pisos | Después del corte de luz de la madrugada volvió la energía, pero no la red. En ningún piso abren los sistemas ni Internet y las sedes tampoco se conectan. El técnico entró a la sala de servidores y encontró el firewall principal apagado. Lo prendió varias veces y no arranca. No tenemos otro de repuesto.
+no hay red en ningun lado | el firewall principal murio y nadie puede entrar a los sistemas ni a internet, ni las sedes
+Caída de firewall perimetral sin alta disponibilidad | Equipo principal sin arranque tras corte eléctrico. Sin nodo secundario. Afecta a toda la red interna, sedes e Internet. Servicio crítico interrumpido.
+Reporte de todas las áreas | Todas las áreas reportan que no tienen sistemas ni Internet. Infraestructura confirma que falló el firewall principal.
+TODA LA INSTITUCIÓN ESTÁ PARADA!!! | El firewall principal no funciona, no hay Internet, no hay sistemas, no hay nada. Envíen a alguien ya.
+Falla de un equipo de red | Uno de los equipos de red, el firewall principal, no prende. Por eso no hay sistemas ni Internet en la institución. Estamos viendo si queda en garantía.
+¿Tenemos un firewall de repuesto? | El principal se averió y ninguna sede tiene sistemas ni Internet. Necesitamos una alternativa.
+Interrupción general | 05:40 corte de luz. 05:55 vuelve la energía. 06:00 el firewall principal no arranca. 08:00 toda la institución sin sistemas ni Internet. 09:00 sin solución.
+Mi computadora no abre Internet | No tengo Internet ni sistemas y mis compañeros tampoco. En los demás pisos y sedes pasa igual. Dicen que es el firewall principal que se averió, no un ataque.
+# RED-03
+Acceso no autorizado a la administración del firewall | Una persona ajena ingresó a la consola de administración del firewall y modificó reglas de acceso.
+Alguien se metió al firewall | Entró alguien que no es del equipo a la administración del firewall y cambió reglas.
+Intruso cambió reglas del firewall | No es del equipo.
+Reglas que nadie reconoce | Al hacer un cambio de rutina vi cuatro reglas nuevas en el firewall, creadas a las tres de la mañana. Permiten entrar desde fuera a la red de servidores. Se hicieron con el usuario de administración desde una dirección externa. Hablé con los dos únicos que tenemos acceso y ninguno estuvo conectado.
+cambiaron reglas en el firewall | entraron a la consola desde una ip de fuera y crearon reglas, ninguno de nosotros fue
+Compromiso de la gestión del firewall | Sesión administrativa desde IP externa no autorizada. Cuatro reglas creadas que permiten tráfico entrante a la zona de servidores. Registro de auditoría conservado.
+Hallazgo del proveedor de redes | El proveedor de redes nota que alguien ajeno ingresó a la configuración del firewall y modificó reglas. Ni ellos ni nosotros lo hicimos.
+TIENEN CONTROL DEL FIREWALL | Un desconocido entró a la administración y está abriendo reglas. Hay que sacarlo de ahí ahora mismo.
+Unas reglas nuevas | Aparecieron unas reglas en el firewall que ninguno creó. El ingreso a la administración fue desde una dirección que no es nuestra. Quizás fue una prueba de alguien.
+¿Cómo vuelvo a la configuración anterior del firewall? | Una persona externa entró a la consola y cambió reglas. Queremos dejarlo como estaba y bloquear su acceso.
+Cambios en el firewall | 02:58 ingreso a la consola desde dirección externa. 03:04 se crean reglas de entrada. 03:20 cierre de sesión. 09:00 los administradores confirman que no fueron ellos.
+Revisar una regla del firewall | Pido revisar una regla que deja entrar tráfico a los servidores. No la pidió nadie: la creó un tercero que ingresó a la administración del firewall. La red funciona con normalidad.
+# RED-04
+Escritorio remoto expuesto a Internet con intentos de conexión | El servicio de escritorio remoto de un servidor quedó abierto a Internet por error. Se registran intentos de conexión externos.
+Quedó abierto el escritorio remoto | Por error dejamos un servidor con el escritorio remoto abierto a Internet y ya están intentando conectarse.
+Escritorio remoto abierto a Internet | Hay intentos de conexión.
+Regla temporal que quedó activa | El martes un técnico abrió el escritorio remoto de un servidor para trabajar desde su casa y olvidó quitar la regla. Hoy revisando los registros vimos que el servidor recibe intentos de conexión cada pocos segundos desde muchos países. Hasta donde vemos, ninguno logró ingresar, pero sigue abierto.
+rdp abierto a internet | se quedo abierto el puerto de un servidor y hay un monton de intentos de entrar, aun no entran
+Puerto 3389 publicado sin restricción | Regla de entrada desde cualquier origen hacia un servidor interno. Cerca de 1.200 intentos por hora desde IP externas. Sin autenticaciones exitosas registradas.
+Reporte del técnico de turno | El técnico de turno avisa que un servidor tiene el escritorio remoto accesible desde Internet por una regla mal puesta, y que hay desconocidos tratando de conectarse.
+Cierren ese puerto por favor! | El escritorio remoto de un servidor está abierto a todo Internet y no paran de intentar entrar. Fue un error nuestro.
+Regla por retirar | Hay que retirar la regla que deja el escritorio remoto de un servidor abierto a Internet. Se ven algunos intentos de conexión. Lo anoto para el mantenimiento.
+¿Cómo restrinjo el escritorio remoto? | Lo dejamos accesible desde Internet sin querer y el registro muestra intentos de conexión de fuera.
+Exposición de un servidor | Martes 18:00: se abre el escritorio remoto a Internet. Miércoles: empiezan los intentos externos. Jueves: lo detectamos. Sin ingresos correctos hasta el momento.
+Bloqueos frecuentes de un usuario local | Un usuario del servidor se bloquea seguido. La causa es que el escritorio remoto está abierto a Internet por error y desde fuera prueban conexiones. Ninguna ha entrado.
+# RED-05
+Reconocimiento interno desde un equipo de la red | Un equipo de la red interna está intentando conexiones contra cientos de equipos. El responsable del equipo no reconoce esa actividad.
+Una computadora está tocando todas las demás | Hay una máquina de adentro que prueba conectarse a cientos de computadoras y el usuario no sabe por qué.
+Equipo interno escaneando la red | Prueba conexiones contra cientos de equipos.
+Conexiones extrañas desde una oficina | La herramienta de monitoreo marcó una computadora de la oficina de compras. Desde las once intenta abrir conexiones con casi todos los equipos de la red, uno detrás de otro, incluidos los servidores. Fui a ver y la usuaria solo tenía abierta su hoja de cálculo. Ella no instaló nada que haga eso.
+una pc intenta conectarse a todas | es una maquina de compras, prueba conexiones con cientos de equipos y la usuaria no hizo nada
+Barrido 445/3389/5985 desde 10.20.4.37 | 640 destinos en 12 minutos. Host asignado a compras. Sin tarea de inventario programada.
+Alerta reenviada por el centro de monitoreo | El centro de monitoreo informa que un equipo nuestro está probando conexiones con cientos de equipos internos. No corresponde a ningún análisis autorizado.
+Hay algo recorriendo la red!!! | Una computadora está intentando entrar a cientos de equipos, uno por uno. Nadie la programó. ¿La desconecto?
+Una computadora muy conversadora | Una máquina de compras hace muchas conexiones, a cientos de equipos de la red. Tal vez busca una impresora. La usuaria no notó nada.
+¿Es normal que un equipo contacte a todos los demás? | Desde hace un rato, una computadora interna prueba conexiones contra cientos de direcciones. No hay ningún inventario en curso.
+Actividad de un equipo interno | 11:02 inicia conexiones a la red de usuarios. 11:09 pasa a la red de servidores. 11:14 suma más de 600 destinos. 11:20 la usuaria dice no haber hecho nada.
+Red lenta en compras | Compras reporta lentitud. Una de sus computadoras está probando conexiones contra cientos de equipos sin que nadie lo ordenara. El antivirus no muestra alertas.
+# RED-06
+Red wifi falsa con el nombre institucional | Se detectó una red wifi desconocida con el mismo nombre que la institucional. Varias personas se conectaron a ella.
+Hay un wifi falso con nuestro nombre | Apareció otra red con el mismo nombre que la nuestra y varios ya se conectaron.
+Wifi falso con usuarios conectados | Usa el nombre de la red institucional.
+Wifi duplicado en la sala de espera | En la sala de espera varias personas comentaron que el wifi les pedía de nuevo la contraseña. Al mirar en mi celular vi dos redes con el nombre de la institución. Una no pertenece a nuestros equipos, según el encargado. Por lo menos seis trabajadores ya se habían conectado a esa.
+wifi con el mismo nombre | hay una red q se llama igual a la de aca pero no es nuestra, se conectaron varios compañeros
+Punto de acceso no autorizado con SSID clonado | SSID institucional emitido por un equipo ajeno al inventario, sin cifrado empresarial. Al menos seis clientes asociados. Señal localizada cerca de la entrada.
+Aviso de seguridad física | El vigilante notó a una persona con un equipo en la entrada. Desde esa hora hay una red wifi con nuestro nombre que no es nuestra, y varios trabajadores se conectaron.
+Están clonando nuestro wifi! | Hay una red falsa con el mismo nombre y la gente se está conectando. Les pueden robar lo que envían.
+Dos redes con igual nombre | Salen dos redes wifi con el nombre de la institución. Una no la reconoce el encargado. Varios la usan porque tiene mejor señal.
+¿Pusieron un wifi nuevo? | Aparece otra red con nuestro nombre y varios compañeros ya entraron. El encargado dice que no es de la institución.
+Red duplicada | 08:30 aparece una segunda red con nuestro nombre. 09:00 se conectan varios usuarios. 09:40 el encargado confirma que el equipo no es nuestro.
+El wifi pide la contraseña otra vez | Varias personas dicen que el wifi volvió a pedirles la contraseña. No es una falla: se conectaron a una red ajena que copia el nombre de la nuestra.
+# RED-07
+Protección WAF desactivada tras mantenimiento | La protección WAF del portal público quedó desactivada después de un mantenimiento. El portal continúa publicado y en funcionamiento.
+Se quedó apagado el WAF | Después del mantenimiento no volvieron a prender la protección del portal. La página funciona bien.
+WAF desactivado | Portal público sin protección después de un mantenimiento.
+Revisión posterior al mantenimiento | El sábado se cambió el certificado del portal y todo salió bien. Hoy, al preparar el informe, vi que el filtro que protege el portal de ataques figura en modo desactivado. Se apagó para hacer el cambio y nadie lo volvió a activar. El portal funciona de maravilla, sin una sola queja, así que son dos días sin esa protección.
+el waf esta apagado | lo apagaron para el mantenimiento y no lo prendieron, el portal si funciona
+Política WAF en modo desactivado | Sitio público sin inspección desde la ventana de cambio del sábado. Sin incidentes detectados. Reactivar y revisar registros del periodo.
+Comentario del administrador web | El administrador web informa que el portal trabaja con normalidad, pero que la protección WAF sigue desactivada desde el último mantenimiento.
+Portal sin protección desde el sábado!! | Se olvidaron de activar el WAF después del mantenimiento. Actívenlo antes de que nos ataquen.
+Portal funcionando correctamente | El mantenimiento terminó y el portal funciona bien. Solo quedó sin activar la protección WAF. No hay quejas.
+¿El WAF debe quedar apagado? | Lo desactivaron durante el mantenimiento del portal y sigue así. La página pública está en línea.
+Mantenimiento del portal | Sábado 22:00: se desactiva el WAF. 23:30: termina el mantenimiento. Lunes: el portal funciona. Lunes 10:00: vemos que el WAF sigue desactivado.
+Informe de mantenimiento conforme | Se renovó el certificado sin errores y el portal está más rápido. Observación: la protección WAF quedó desactivada. No hay vulnerabilidades nuevas ni ataques registrados.
+# RED-08
+Cortes constantes de la VPN en equipo remoto | La conexión VPN se interrumpe de forma continua y un equipo de trabajo remoto no puede realizar sus labores.
+Se corta la VPN a cada rato | Trabajamos desde casa y la VPN se cae cada cinco minutos. Así no podemos hacer nada.
+VPN con cortes | El equipo remoto no puede trabajar.
+Trabajo remoto detenido | Somos ocho personas que trabajamos desde casa. Desde ayer la VPN conecta, dura unos minutos y se cae. Cada vez hay que volver a entrar y se pierde lo que estábamos registrando. Probamos con otra conexión de Internet y ocurre lo mismo. En la práctica no hemos avanzado nada en todo el día.
+la vpn se cae | se desconecta cada rato a todo el equipo q esta remoto, no podemos trabajar
+Inestabilidad de túneles VPN | Desconexiones cada 4 a 6 minutos en ocho usuarios remotos. Autenticación correcta. Posible problema de MTU o de renovación de claves. Sin accesos anómalos.
+Equipo remoto sin poder trabajar | Mi equipo, que trabaja a distancia, informa que la VPN se corta continuamente. Sus cuentas y permisos están bien.
+ASÍ NO SE PUEDE TRABAJAR!!! | La VPN se cae a cada momento, todo el equipo remoto está perdiendo el día. Solucionen esto ya.
+Conexión algo inestable | La VPN se corta con frecuencia desde ayer. El equipo remoto prácticamente no puede trabajar, avanzamos con llamadas.
+¿Hay problemas con la VPN? | Desde ayer se desconecta cada pocos minutos a los que estamos en casa y no logramos trabajar.
+Cortes de VPN | 08:00 conectamos. 08:06 primer corte. 08:15 segundo. 09:00 llevamos nueve cortes. Ocho personas remotas sin poder trabajar.
+Creo que bloquearon mi acceso | Pensé que me habían quitado el permiso de VPN porque me saca a cada momento. Les pasa a todos los remotos, la clave es aceptada y luego se corta. No podemos trabajar.
+# RED-09
+Página legítima bloqueada por el proxy | El proxy bloquea una página que un área necesita para completar su trabajo de hoy. Se solicita revisar la categoría asignada.
+El proxy no nos deja entrar a una página | Necesitamos entrar hoy a una web para trabajar y sale bloqueada. Es una página normal.
+Página de trabajo bloqueada | La necesitamos hoy.
+No podemos entrar a la página de licitaciones | Hoy vence el plazo para subir unos documentos a la página oficial de compras. Ayer entrábamos sin problema y hoy aparece el aviso rojo de sitio no permitido en todas las computadoras del área. Es una página del Estado que usamos todas las semanas. Mientras no abra, el área no puede terminar su trabajo.
+pagina bloqueada | el proxy bloquea una web q usamos para trabajar, la necesitamos hoy mismo porfa
+Falso positivo de categorización en proxy | Sitio legítimo clasificado como desconocido. Área con tarea del día detenida. Solicitar recategorización o excepción acotada al grupo.
+Pedido del área de compras | El área de compras no puede avanzar porque el proxy bloquea una página oficial que necesita usar hoy.
+Desbloqueen la página YA!!! | Tenemos que entregar hoy y el proxy bloquea la web del trámite. No es ninguna página rara, es la oficial.
+Página que no abre | Una página que usamos en el área sale bloqueada por el proxy. La tarea es para hoy, así que por ahora estamos sin poder avanzar.
+¿Pueden permitir una página? | El proxy la bloquea y el área la necesita para su trabajo de hoy. Es un sitio oficial.
+Bloqueo de página de trabajo | 08:15 la página sale bloqueada. 08:30 probamos en otras computadoras, igual. 09:00 confirmamos que es la dirección oficial. El trabajo vence hoy.
+Aviso de página peligrosa | Al entrar a la web de compras sale un aviso de sitio peligroso. Verificamos que es la oficial y no una copia. El proxy la clasificó mal y el área no puede terminar su trabajo de hoy.
+# RED-10
+WAF bloquea envíos legítimos de un formulario | El WAF rechaza envíos correctos de un formulario y algunos usuarios no pueden completar su trámite.
+El formulario rechaza a la gente | A algunos usuarios no les deja mandar el formulario. Parece que el filtro de la web los bloquea sin razón.
+WAF bloquea un formulario válido | Algunos no pueden terminar su trámite.
+Usuarios que no logran enviar su solicitud | Atención al público nos pasó cinco casos de personas que llenan todo el formulario y al enviar reciben una página de acceso denegado. Los cinco tienen apóstrofos en su apellido o en su dirección. Probamos con esos datos y ocurre igual. El filtro de protección de la web cree que es un ataque, pero son datos normales.
+no deja enviar el formulario | a varios usuarios les sale acceso denegado, el waf los bloquea x poner apostrofe en el nombre
+Falso positivo de regla WAF | Regla de inyección activada por apóstrofos en campos de texto. Afecta cerca del 4 % de los envíos legítimos. Ajustar la excepción por parámetro.
+Queja recibida en atención al público | Atención al público informa que algunas personas no pueden terminar su trámite porque el portal rechaza el formulario. El WAF está bloqueando datos correctos.
+La gente no puede hacer su trámite!! | El WAF bloquea a usuarios que no hacen nada malo y se están quejando. Corrijan esa regla, por favor.
+Algunos formularios rechazados | A unos pocos usuarios se les rechaza el formulario por una regla del WAF. La mayoría lo envía bien. Los demás no pueden completar su trámite.
+¿Por qué se rechazan formularios correctos? | Algunos usuarios reciben acceso denegado del WAF al enviar datos válidos y no logran terminar.
+Rechazo de formularios | Lunes: se activa una regla nueva en el WAF. Martes: primeras quejas de usuarios. Miércoles: comprobamos que bloquea datos válidos. Algunos trámites sin terminar.
+Ataque de inyección en el formulario | El WAF reporta ataques de inyección, pero revisamos y son usuarios reales con apóstrofo en el apellido. No hay ataque. Lo que ocurre es que no pueden completar su trámite.
+# RED-11
+Apertura de puerto hacia servidor de pruebas | Se solicita abrir un puerto hacia un servidor de pruebas para la próxima semana.
+Abrir un puerto para pruebas | La próxima semana haremos unas pruebas y necesitamos que abran un puerto a un servidor de pruebas.
+Abrir puerto a servidor de pruebas | Para la próxima semana.
+Coordinación de pruebas con desarrollo | El equipo de desarrollo empezará el próximo lunes las pruebas de un servicio nuevo. Necesitan llegar desde sus computadoras al servidor de pruebas por el puerto 8443. No tiene datos verdaderos y no se verá desde Internet. Pueden abrirlo en cualquier momento de esta semana.
+necesito un puerto abierto | es para el servidor de pruebas, lo usaremos la otra semana. puerto 8443
+Regla interna hacia ambiente de pruebas | Origen: red de desarrollo. Destino: servidor de pruebas. TCP 8443. Vigencia: 30 días desde el próximo lunes. Sin publicación externa.
+Solicitud de desarrollo | Desarrollo pide permitir el paso por un puerto hacia el servidor de pruebas a partir de la próxima semana.
+Que el puerto esté abierto el lunes sin falta!! | Las pruebas empiezan la próxima semana y siempre nos falta algún permiso. Por favor abran el puerto hacia el servidor de pruebas.
+Regla para pruebas | La próxima semana usaremos el servidor de pruebas. Haría falta un puerto. Me avisan si necesitan más datos.
+¿Qué datos necesitan para abrir un puerto? | Es hacia un servidor de pruebas y lo usaríamos desde la semana que viene.
+Plan de pruebas | Esta semana: apertura del puerto. Lunes próximo: inicio de pruebas. Fin de mes: se cierra el puerto. Destino: servidor de pruebas interno.
+Prueba de ataque controlada | La próxima semana simularemos carga en el servidor de pruebas. Pedimos abrir un puerto desde la red de desarrollo. No es un ataque real ni toca los servidores en uso.
+# RED-12
+Eliminación de regla temporal de proveedor | Se solicita eliminar del firewall una regla temporal creada para un proveedor que ya concluyó su trabajo.
+Quitar la regla de un proveedor | El proveedor ya terminó, así que pueden borrar la regla que le pusieron en el firewall.
+Borrar regla temporal | El proveedor ya terminó su trabajo.
+Cierre del proyecto de cámaras | La empresa que instaló las cámaras terminó la semana pasada y firmamos la conformidad. Durante el proyecto se creó una regla en el firewall para que pudieran configurar el grabador. Ya no la necesitan y su técnico devolvió las credenciales. Pedimos eliminarla en la próxima revisión de reglas.
+regla de firewall q ya no se usa | era para un proveedor q ya termino, la pueden borrar cuando puedan
+Depuración de regla de firewall | Regla temporal de tercero, contrato finalizado y sin tráfico en 14 días. Eliminar en la próxima ventana de cambios.
+Pedido del responsable del proyecto | El responsable del proyecto solicita retirar la regla del firewall que se dio al proveedor, porque el trabajo concluyó.
+No dejen esa regla abierta!! | El proveedor ya terminó hace días. Borren la regla temporal del firewall, por favor, no quiero que se olvide.
+Limpieza de reglas | Una regla temporal del firewall ya no hace falta porque el proveedor acabó. Se puede quitar en el siguiente mantenimiento.
+¿Quién elimina las reglas temporales? | Tenemos una de un proveedor que ya terminó su trabajo y quisiéramos retirarla.
+Cierre de proveedor | Enero: se crea la regla temporal. Marzo: termina el trabajo. Marzo: se firma la conformidad. Pendiente: eliminar la regla del firewall.
+Acceso de un externo al firewall | Un externo tenía una regla en el firewall, autorizada y temporal, para su trabajo. Ya terminó y no la usa. Pedimos eliminarla. No hubo accesos indebidos.

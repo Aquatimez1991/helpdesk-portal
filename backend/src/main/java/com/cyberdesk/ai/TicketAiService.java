@@ -59,7 +59,7 @@ public class TicketAiService {
                                     @NotNull @Size(max=200) String asset, @NotNull @Size(max=2000) String evidence) {}
     /**
      * Si inScope es falso, el texto parece ajeno a la ciberseguridad. order es la frase dirigida a la IA que se encontró, o vacío.
-     * En ambos casos la propuesta se muestra, pero no se aplica sola.
+     * El modelo no la recibe. En ambos casos la propuesta se muestra, pero no se aplica sola.
      */
     public record Suggestion(boolean inScope, String category, String priority, String reason, String order) {}
     /** possible indica que el texto parece describir un daño ya ocurrido; fact es lo que lo sugiere. */
@@ -184,18 +184,19 @@ public class TicketAiService {
                 """, number(ticket), ticket.version(), clip(answer.path("resumen").asString(), 1500), model.name(), auto);
     }
 
+    /** El modelo no recibe las frases que intentan darle órdenes: aunque se le pida ignorarlas, a veces las obedece. */
     private static Map<String, Object> caseData(SuggestionRequest input) {
-        return Map.of("asunto", input.title(), "descripcion", input.description(), "activo", input.asset(), "indicadores", input.evidence());
+        return Map.of("asunto", AiOrders.without(input.title()), "descripcion", AiOrders.without(input.description()), "activo", AiOrders.without(input.asset()), "indicadores", AiOrders.without(input.evidence()));
     }
-    /** No incluye solicitante, correo ni autores: no hacen falta para resumir. */
+    /** Igual que caseData. Tampoco incluye solicitante, correo ni autores: no hacen falta para resumir. */
     private static Map<String, Object> context(TicketModels.Ticket ticket) {
         var events = ticket.events().subList(Math.max(0, ticket.events().size() - MAX_EVENTS), ticket.events().size());
         var data = new LinkedHashMap<String, Object>();
-        data.put("tipo", ticket.kind()); data.put("asunto", ticket.title()); data.put("descripcion", ticket.description());
+        data.put("tipo", ticket.kind()); data.put("asunto", AiOrders.without(ticket.title())); data.put("descripcion", AiOrders.without(ticket.description()));
         data.put("categoria", ticket.category()); data.put("prioridad", ticket.priority()); data.put("estado", ticket.status());
-        data.put("activo", ticket.asset()); data.put("indicadores", ticket.evidence());
+        data.put("activo", AiOrders.without(ticket.asset())); data.put("indicadores", AiOrders.without(ticket.evidence()));
         data.put("historial", events.stream().filter(e -> !e.action().equals("Ticket registrado"))
-                .map(e -> Map.of("fecha", e.at().toString(), "accion", e.action(), "detalle", clip(e.detail(), MAX_DETAIL))).toList());
+                .map(e -> Map.of("fecha", e.at().toString(), "accion", e.action(), "detalle", clip(AiOrders.without(e.detail()), MAX_DETAIL))).toList());
         return data;
     }
     private static long number(TicketModels.Ticket ticket) { return Long.parseLong(ticket.id().substring(4)); }

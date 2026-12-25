@@ -11,7 +11,7 @@ const message = (error: unknown) => error instanceof Error ? error.message : 'No
     @if (ai.status().enabled) {<section class="ai-card" aria-label="Resumen de IA">
       <div class="ai-heading"><h3><i class="pi pi-sparkles" aria-hidden="true"></i>Resumen de IA</h3>
         @if (session.canWrite()) {<button type="button" class="text-button" [disabled]="working()" (click)="generate()">{{ data()?.summary ? 'Actualizar resumen' : 'Resumir ticket' }}</button>}</div>
-      @if (data()?.summary; as summary) {@if (data()!.order; as order) {<div class="ai-warning"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i><div><strong>El ticket contiene una orden dirigida a la IA.</strong><p>«{{ order }}»</p><p>El resumen puede omitir o cambiar hechos. Lee el texto original.</p></div></div>}
+      @if (data()?.summary; as summary) {@if (data()!.order; as order) {<div class="ai-warning"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i><div><strong>El ticket contiene una orden dirigida a la IA.</strong><p>«{{ order }}»</p><p>No se tuvo en cuenta para el resumen. Aun así, lee el texto original.</p></div></div>}
         <p class="preserve-lines">{{ summary }}</p>
         <small>{{ data()!.generatedAt | date:'dd MMM, HH:mm':'-0500' }} · {{ data()!.model }}@if (data()!.stale && !working()) { · El ticket cambió después de este resumen}</small>}
       @if (working()) {<p class="ai-working" role="status">Resumiendo el ticket…</p>} @else if (data() && !data()!.summary) {<p class="muted">Todavía no hay un resumen.</p>}

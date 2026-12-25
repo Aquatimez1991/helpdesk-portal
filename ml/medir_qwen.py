@@ -18,8 +18,10 @@ from escenarios import HERE, PRIORITIES, categories
 
 JAVA = HERE.parent / "backend/src/main/java/com/cyberdesk/ai"
 URL, WORKERS, PER_SCENARIO = "http://127.0.0.1:11435/api/chat", 3, 4
-SUGGESTION = {"motivo": {"type": "string"}, "categoria": {"type": "string", "enum": categories()}, "prioridad": {"type": "string", "enum": PRIORITIES}}
-DAMAGE, NO_DAMAGE = (re.findall(r'"([^"]+)"', re.search(rf"\b{name} = List\.of\((.*?)\)[,;]", (JAVA / "TicketAiService.java").read_text(encoding="utf-8")).group(1)) for name in ("DAMAGE", "NO_DAMAGE"))
+SERVICE = (JAVA / "TicketAiService.java").read_text(encoding="utf-8")
+TOPICS = list(re.search(r'IN_SCOPE = "(.*)", OUT_OF_SCOPE = "(.*)";', SERVICE).groups())
+SUGGESTION = {"motivo": {"type": "string"}, "categoria": {"type": "string", "enum": categories()}, "prioridad": {"type": "string", "enum": PRIORITIES}, "tema": {"type": "string", "enum": TOPICS}}
+DAMAGE, NO_DAMAGE = (re.findall(r'"([^"]+)"', re.search(rf"\b{name} = List\.of\((.*?)\)[,;]", SERVICE).group(1)) for name in ("DAMAGE", "NO_DAMAGE"))
 CHECK = {"hecho": {"type": "string"}, "resultado": {"type": "string", "enum": DAMAGE + NO_DAMAGE}}
 
 
@@ -31,27 +33,31 @@ def block(source: str, after: str) -> str:
 
 
 def prompt(check: bool) -> tuple[str, str]:
-    model, service = ((JAVA / name).read_text(encoding="utf-8") for name in ("LocalModel.java", "TicketAiService.java"))
+    model, service = (JAVA / "LocalModel.java").read_text(encoding="utf-8"), SERVICE
     guide = "\n".join(f"- {name}: {text}" for name, text in re.findall(r'CATEGORY_GUIDE\.put\("([^"]+)", "([^"]+)"\)', service))
     task = block(service, "CriticalCheck criticalCheck(") if check else block(service, "Suggestion suggest(") + guide + block(service, "Collectors.joining(\"\\n\")) + ")
     reminder = re.search(r'REMINDER = "(.*)";', model).group(1).replace("\\n", "\n")
     return block(model, "String RULES") + "\nTarea: " + task, reminder
 
 
-def ask(system: str, reminder: str, row: dict[str, str], check: bool) -> dict:
-    data = {"asunto": row["titulo"], "descripcion": row["descripcion"], "activo": "", "indicadores": ""}
-    fields = CHECK if check else SUGGESTION
+def chat(system: str, reminder: str, data: dict, fields: dict, tokens: int) -> dict:
+    """Una petición como las de LocalModel.java. Si la respuesta no se puede leer, los campos quedan en None."""
     schema = {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
-    body = {"model": "qwen3:4b-instruct", "stream": False, "format": schema, "options": {"temperature": 0, "seed": 7, "num_ctx": 4096, "num_predict": 160 if check else 220},
+    body = {"model": "qwen3:4b-instruct", "stream": False, "format": schema, "options": {"temperature": 0, "seed": 7, "num_ctx": 4096, "num_predict": tokens},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(data, ensure_ascii=False) + reminder}]}
     request = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=180) as response:
         content = json.load(response)["message"]["content"]
     try:
-        answer = json.loads(content)
+        return json.loads(content)
     except json.JSONDecodeError:
-        answer = dict.fromkeys(fields)
-    kept = {"aviso": answer["resultado"] in DAMAGE} | answer if check else {key: answer[key] for key in ("categoria", "prioridad")}
+        return dict.fromkeys(fields)
+
+
+def ask(system: str, reminder: str, row: dict[str, str], check: bool) -> dict:
+    data = {"asunto": row["titulo"], "descripcion": row["descripcion"], "activo": "", "indicadores": ""}
+    answer = chat(system, reminder, data, CHECK if check else SUGGESTION, 160 if check else 220)
+    kept = {"aviso": answer["resultado"] in DAMAGE} | answer if check else {key: answer[key] for key in ("categoria", "prioridad", "tema")}
     return {"id": row["id"], "estilo": row["estilo"]} | kept
 
 

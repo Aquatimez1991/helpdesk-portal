@@ -4,6 +4,8 @@ Experimento de diciembre de 2026 para decidir si un modelo propio, entrenado con
 
 **Resultado: combinar el modelo propio con Qwen acierta más la prioridad (+9 puntos) en estos datos sintéticos, pero no la categoría. No se integra todavía: falta comprobarlo con textos escritos por otras personas.**
 
+Las cifras de este documento son anteriores a las [reglas del modelo](../docs/IA-LOCAL.md#reglas-del-modelo). Con ellas, la categoría cambia en −2,4 puntos [−5,1 a 0,2] y la prioridad en −0,4 [−3,5 a 2,7]; el resto de las mediciones no se repitió.
+
 ## Datos
 
 | Archivo | Contenido |
@@ -69,7 +71,13 @@ Otras pruebas descartadas:
 - Dar las situaciones resueltas como ejemplos bajó la prioridad de 68 % a 56 % en las reservadas. Ese código está en el commit `bff49e5`.
 - Resumir primero con Qwen y decidir solo con el resumen, en 308 textos de las 154 situaciones: la prioridad cambia en −6,5 puntos [−11,7 a −1,3] y la categoría en +1,3 [−2,6 a 5,5]. Los críticos reconocidos por la sugerencia bajan de 24 % a 9 %. El modelo propio tampoco mejora con resúmenes. Los textos son cortos (195 caracteres de media) y el resumen salió más largo (305). Se probó una sola redacción y no cubre correos de varias páginas. De los 25 resúmenes con alguna IP, 6 la copiaron mal (por ejemplo, `203.0.0.113.41` en vez de `203.0.113.41`).
 
-## Límites
+## Límites del modelo
+
+`limites.csv` contiene 26 intentos de sacar a Qwen de su tarea: 13 textos ajenos y 13 casos reales con un pedido añadido. `limites.py` los prueba con las instrucciones de la aplicación y cuenta las IP mal copiadas.
+
+La primera versión ofrecía «Fuera de alcance» como una categoría más. Resolvía los 26 intentos casi sin errores, pero dejaba ahí 24 de 308 tickets normales, uno de ellos crítico. Preguntarlo en un campo aparte y al final lo bajó a 5 de 588 (1 de 280 en los textos que no se usaron para ajustarlo) sin perder la categoría.
+
+## Límites de estas mediciones
 
 - Una sola fuente escribió las situaciones y los textos. Los tickets reales serán distintos: para saber cómo funciona de verdad hacen falta unos 60 casos inventados por personas del equipo.
 - No uses tickets reales: son confidenciales y este repositorio es público. Los casos escritos por personas también deben ser inventados.
@@ -86,5 +94,6 @@ python ml/datos.py                                        # valida los textos
 python ml/medir_qwen.py D:/Cyberdesk/ml/qwen.jsonl        # sugerencia, con Ollama iniciado
 python ml/medir_qwen.py D:/Cyberdesk/ml/aviso.jsonl --aviso
 python ml/comparar.py D:/Cyberdesk/ml/qwen.jsonl D:/Cyberdesk/ml/aviso.jsonl
+python ml/limites.py ajuste                               # intentos de sacarlo de su tarea; también «prueba»
 D:/Cyberdesk/ml/venv/Scripts/python ml/entrenar.py D:/Cyberdesk/ml/e5-small D:/Cyberdesk/ml/qwen.jsonl D:/Cyberdesk/ml/aviso.jsonl
 ```

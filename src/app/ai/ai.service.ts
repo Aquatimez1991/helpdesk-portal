@@ -4,7 +4,8 @@ import { SessionState } from '../core/session-state';
 import { Priority, TicketStatus } from '../tickets/ticket.model';
 
 export interface AiStatus { enabled: boolean; automatic: boolean; model: string; }
-export interface AiSuggestion { category: string; priority: Priority; reason: string; }
+/** Si inScope es falso, el texto parece ajeno a la ciberseguridad. */
+export interface AiSuggestion { inScope: boolean; category: string; priority: Priority; reason: string; }
 export interface AiCriticalCheck { possible: boolean; fact: string; }
 export interface AiSuggestionInput { title: string; description: string; asset: string; evidence: string; }
 export interface AiSummary { summary: string | null; stale: boolean; pending: boolean; automatic: boolean; model: string; generatedAt: string | null; }

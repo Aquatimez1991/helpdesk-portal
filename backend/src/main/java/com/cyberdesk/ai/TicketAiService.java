@@ -1,0 +1,157 @@
+package com.cyberdesk.ai;
+
+import com.cyberdesk.api.ApiException;
+import com.cyberdesk.tickets.*;
+import com.cyberdesk.users.UserAccount;
+import jakarta.annotation.PreDestroy;
+import jakarta.validation.constraints.*;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.event.TransactionPhase;
+import org.springframework.transaction.event.TransactionalEventListener;
+
+/** Propone textos y clasificaciones. No modifica el ticket ni su historial: eso lo confirma una persona. */
+@Service
+public class TicketAiService {
+    private static final Logger log = LoggerFactory.getLogger(TicketAiService.class);
+    private static final Duration INTERACTIVE = Duration.ofSeconds(20), BACKGROUND = Duration.ofMinutes(5);
+    private static final int MAX_EVENTS = 12, MAX_DETAIL = 600;
+    /** El esquema restringe la respuesta, pero el modelo solo conoce las opciones si también se le explican. */
+    static final Map<String, String> CATEGORY_GUIDE = new LinkedHashMap<>();
+    static {
+        CATEGORY_GUIDE.put("Phishing", "correos, mensajes, llamadas o páginas que suplantan a alguien para obtener datos, dinero o accesos");
+        CATEGORY_GUIDE.put("Identidad y accesos", "cuentas, contraseñas, permisos, VPN, altas y bajas de usuarios, inicios de sesión sospechosos");
+        CATEGORY_GUIDE.put("Malware", "virus, ransomware, archivos cifrados o maliciosos, alertas del antivirus o del agente de protección");
+        CATEGORY_GUIDE.put("Vulnerabilidades", "versiones o configuraciones inseguras, parches, resultados de análisis");
+        CATEGORY_GUIDE.put("Protección de datos", "pérdida, robo o exposición de información o de equipos con datos personales o confidenciales");
+        CATEGORY_GUIDE.put("Redes y perímetro", "firewall, puertos, WAF, proxy, segmentación, tráfico anómalo o denegación de servicio");
+        CATEGORY_GUIDE.put("Consultoría de seguridad", "políticas, orientación, capacitación y revisiones planificadas");
+        if (!CATEGORY_GUIDE.keySet().equals(Set.copyOf(TicketService.CATEGORIES))) throw new IllegalStateException("La guía de categorías no coincide con las del sistema");
+    }
+    private final LocalModel model;
+    private final TicketService tickets;
+    private final JdbcTemplate db;
+    private final boolean automatic;
+    private final Set<String> pending = ConcurrentHashMap.newKeySet();
+    private final ThreadPoolExecutor worker = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS, new LinkedBlockingQueue<>(200),
+            task -> { Thread thread = new Thread(task, "ticket-ai"); thread.setDaemon(true); return thread; });
+    public TicketAiService(LocalModel model, TicketService tickets, JdbcTemplate db, @Value("${cyberdesk.ai.automatic}") boolean automatic) {
+        this.model = model; this.tickets = tickets; this.db = db; this.automatic = automatic;
+    }
+    @PreDestroy void stop() { worker.shutdownNow(); }
+
+    public record Status(boolean enabled, boolean automatic, String model) {}
+    public record SuggestionRequest(@NotBlank @Size(min=6, max=140) String title, @NotBlank @Size(min=12, max=5000) String description,
+                                    @NotNull @Size(max=200) String asset, @NotNull @Size(max=2000) String evidence) {}
+    public record Suggestion(String category, String priority, String reason) {}
+    public record DraftRequest(@NotBlank @Size(max=20) String status, @NotNull @Size(max=3000) String points) {}
+    public record NoteDraft(String note) {}
+    /** summary es null si todavía no existe; stale indica que el ticket cambió después de generarlo. */
+    public record Summary(String summary, boolean stale, boolean pending, boolean automatic, String model, Instant generatedAt) {}
+
+    public Status status() { return new Status(model.enabled(), model.enabled() && automatic, model.enabled() ? model.name() : ""); }
+
+    @PreAuthorize("hasAnyRole('ADMIN','ANALYST')")
+    public Suggestion suggest(SuggestionRequest input) {
+        var schema = new LinkedHashMap<String, Object>();
+        schema.put("motivo", Map.of("type", "string"));
+        schema.put("categoria", Map.of("type", "string", "enum", TicketService.CATEGORIES));
+        schema.put("prioridad", Map.of("type", "string", "enum", List.of("Crítica", "Alta", "Media", "Baja")));
+        var answer = model.ask("""
+                clasifica el caso.
+                "motivo": una sola frase con los hechos que justifican la clasificación.
+                "categoria": la que describe el hecho principal, según esta guía:
+                """ + CATEGORY_GUIDE.entrySet().stream().map(e -> "- " + e.getKey() + ": " + e.getValue()).collect(Collectors.joining("\n")) + """
+
+                "prioridad": según el daño real descrito, según esta guía:
+                - Crítica: compromiso confirmado o en curso con impacto grave (archivos cifrados, robo de datos, cuenta privilegiada tomada, servicio esencial caído).
+                - Alta: indicio serio de ataque o exposición que puede agravarse (alguien entregó su contraseña, malware detectado, datos personales perdidos, fallo explotable en Internet).
+                - Media: sospecha sin daño conocido, o problema que impide trabajar a una persona o equipo.
+                - Baja: consulta, mejora o trámite planificable sin riesgo inmediato.
+                Si dudas entre dos prioridades, elige la más alta.
+                """, Map.of("asunto", input.title(), "descripcion", input.description(), "activo", input.asset(), "indicadores", input.evidence()), schema, 220, INTERACTIVE);
+        String category = answer.path("categoria").asString(), priority = answer.path("prioridad").asString();
+        // El esquema limita al modelo, pero no todos lo respetan siempre.
+        if (!TicketService.CATEGORIES.contains(category) || !TicketService.HOURS.containsKey(priority)) throw LocalModel.invalid();
+        return new Suggestion(category, priority, clip(answer.path("motivo").asString(), 300));
+    }
+
+    @PreAuthorize("hasAnyRole('ADMIN','ANALYST')")
+    public NoteDraft draft(String id, DraftRequest input) {
+        if (!TicketService.STATUSES.contains(input.status())) throw ApiException.invalid("Estado inválido.");
+        var data = context(tickets.get(id)); data.put("estado_que_se_registrara", input.status()); data.put("apuntes_del_analista", input.points());
+        var answer = model.ask("""
+                redacta en "nota" un borrador de nota de seguimiento, de dos a cinco frases, para que el analista lo corrija.
+                La nota acompaña el paso al estado indicado en estado_que_se_registrara; no menciones otro estado.
+                Si hay apuntes_del_analista, ordénalos y redáctalos sin añadir hechos. Si están vacíos, resume lo conocido y lo que falta comprobar.
+                Nunca afirmes que se hizo una acción que no conste en los apuntes o el historial. Donde falte un dato necesario escribe [completar].
+                """, data, Map.of("nota", Map.of("type", "string")), 450, INTERACTIVE);
+        return new NoteDraft(clip(answer.path("nota").asString(), 3000));
+    }
+
+    public Summary summary(String id) {
+        var ticket = tickets.get(id);
+        return db.query("SELECT * FROM ticket_ai_summary WHERE ticket_number = ?", (r, n) -> new Summary(r.getString("summary"), r.getLong("ticket_version") != ticket.version(),
+                        pending.contains(ticket.id()), r.getBoolean("automatic"), r.getString("model"), r.getTimestamp("generated_at").toInstant()), number(ticket))
+                .stream().findFirst().orElseGet(() -> new Summary(null, false, pending.contains(ticket.id()), false, "", null));
+    }
+
+    @PreAuthorize("hasAnyRole('ADMIN','ANALYST')")
+    public Summary summarize(String id, UserAccount actor) {
+        generate(id, false, INTERACTIVE);
+        db.update("INSERT INTO audit_event(actor_id, action, target) VALUES (?, 'Resumen de IA solicitado', ?)", actor.id(), id);
+        return summary(id);
+    }
+
+    /** Tras confirmar la transacción: un fallo de la IA nunca afecta al ticket guardado. */
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    void changed(TicketChanged event) {
+        if (!model.enabled() || !automatic || !pending.add(event.id())) return;
+        try { worker.execute(() -> refresh(event)); }
+        catch (RejectedExecutionException e) { pending.remove(event.id()); }
+    }
+    private void refresh(TicketChanged event) {
+        try { generate(event.id(), true, BACKGROUND); }
+        catch (RuntimeException e) {
+            log.warn("Resumen automático no generado: {}", e instanceof ApiException known ? known.code : e.getClass().getSimpleName()); return;
+        } finally { pending.remove(event.id()); }
+        // Los cambios recibidos mientras estaba en cola se detectan aquí, sin perder ninguno.
+        if (summary(event.id()).stale()) changed(event);
+    }
+
+    private void generate(String id, boolean auto, Duration wait) {
+        var ticket = tickets.get(id);
+        var answer = model.ask("""
+                resume el caso en "resumen", con dos a cuatro frases: qué ocurrió o se pide, qué afecta, qué se ha hecho y qué queda pendiente según el historial.
+                No repitas el asunto literalmente ni recomiendes acciones.
+                """, context(ticket), Map.of("resumen", Map.of("type", "string")), 400, wait);
+        db.update("""
+                INSERT INTO ticket_ai_summary(ticket_number, ticket_version, summary, model, automatic) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT (ticket_number) DO UPDATE SET ticket_version = excluded.ticket_version, summary = excluded.summary, model = excluded.model,
+                  automatic = excluded.automatic, generated_at = clock_timestamp() WHERE ticket_ai_summary.ticket_version <= excluded.ticket_version
+                """, number(ticket), ticket.version(), clip(answer.path("resumen").asString(), 1500), model.name(), auto);
+    }
+
+    /** No incluye solicitante, correo ni autores: no hacen falta para resumir. */
+    private static Map<String, Object> context(TicketModels.Ticket ticket) {
+        var events = ticket.events().subList(Math.max(0, ticket.events().size() - MAX_EVENTS), ticket.events().size());
+        var data = new LinkedHashMap<String, Object>();
+        data.put("tipo", ticket.kind()); data.put("asunto", ticket.title()); data.put("descripcion", ticket.description());
+        data.put("categoria", ticket.category()); data.put("prioridad", ticket.priority()); data.put("estado", ticket.status());
+        data.put("activo", ticket.asset()); data.put("indicadores", ticket.evidence());
+        data.put("historial", events.stream().filter(e -> !e.action().equals("Ticket registrado"))
+                .map(e -> Map.of("fecha", e.at().toString(), "accion", e.action(), "detalle", clip(e.detail(), MAX_DETAIL))).toList());
+        return data;
+    }
+    private static long number(TicketModels.Ticket ticket) { return Long.parseLong(ticket.id().substring(4)); }
+    private static String clip(String value, int max) { String text = value.strip(); return text.length() <= max ? text : text.substring(0, max - 1).stripTrailing() + "…"; }
+}

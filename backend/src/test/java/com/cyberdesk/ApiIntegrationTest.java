@@ -173,6 +173,13 @@ class ApiIntegrationTest {
             } catch (Exception e) { throw new AssertionError(e); }
         }
     }
+    @Test void aiIsOptionalAndTicketsWorkWithoutIt() {
+        assertFalse(tree(client.call("GET", "/api/ai/status", null)).path("enabled").asBoolean());
+        var body = values("title", "Correo sospechoso", "description", "Solicita credenciales de acceso.", "asset", "", "evidence", "");
+        var response = client.call("POST", "/api/ai/suggestion", body); assertEquals(503, response.statusCode()); assertTrue(response.body().contains("AI_DISABLED"));
+        var summary = tree(client.call("GET", "/api/tickets/" + create().path("id").asText() + "/summary", null));
+        assertTrue(summary.path("summary").isNull()); assertFalse(summary.path("pending").asBoolean());
+    }
     @Test void rejectsAnonymousAccessAndRequiresCsrfEvenAtLogin() {
         Client anonymous = new Client();
         assertEquals(401, anonymous.call("GET", "/api/workspace", null).statusCode());

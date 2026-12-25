@@ -166,6 +166,10 @@ La migración V3 agrega `ticket_record_link`, con claves foráneas al ticket y a
 
 Todos los roles consultan; solo ADMIN y ANALYST modifican. El motivo admite de 8 a 1000 caracteres. Las listas admiten `page` y `limit` (1–50). Una versión anterior del ticket recibe 409 `STALE_TICKET` y un vínculo ya vigente, 409 `LINK_ALREADY_ACTIVE`.
 
+## IA local
+
+Es opcional y está desactivada por defecto. Usa Spring AI con Ollama para resumir tickets, sugerir categoría y prioridad y redactar borradores. Rutas, configuración y límites en [IA-LOCAL.md](IA-LOCAL.md).
+
 ## Operaciones M01–M06
 
 Ampliación autorizada el 4 de noviembre de 2026 para **todos los módulos nuevos**. Se reutilizan las sesiones, CSRF, roles, errores y JDBC existentes, sin nuevas dependencias. La revisión visual definitiva permanece pendiente. La API real inicia con inventarios vacíos; los fixtures anteriores solo se usan en pruebas aisladas.

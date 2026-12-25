@@ -8,6 +8,7 @@ import java.util.*;
 import com.cyberdesk.api.ApiException;
 import com.cyberdesk.users.*;
 import static com.cyberdesk.tickets.TicketModels.*;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
@@ -25,7 +26,8 @@ public class TicketService {
             "Resuelta", List.of("En análisis", "Cerrada"), "Cerrada", List.of("En análisis"));
     private final JdbcTemplate db;
     private final UserRepository users;
-    public TicketService(JdbcTemplate db, UserRepository users) { this.db = db; this.users = users; }
+    private final ApplicationEventPublisher events;
+    public TicketService(JdbcTemplate db, UserRepository users, ApplicationEventPublisher events) { this.db = db; this.users = users; this.events = events; }
     private static Instant time(ResultSet r, String column) throws SQLException { var t = r.getTimestamp(column); return t == null ? null : t.toInstant(); }
     private static final RowMapper<Ticket> MAPPER = (r, n) -> new Ticket("CYB-" + r.getLong("number"), r.getString("title"), r.getString("description"),
             r.getString("kind"), r.getString("category"), r.getString("priority"), r.getString("status"),
@@ -115,6 +117,7 @@ public class TicketService {
         event(n, actor, "Ticket registrado", input.kind() + " registrado con prioridad " + input.priority().toLowerCase(Locale.ROOT) + ". Solicitante: " + input.requester().trim() + ".");
         if (assignee != null) event(n, actor, "Responsable asignado", ownerName(input.assigneeId()));
         db.update("INSERT INTO audit_event(actor_id, action, target) VALUES (?, 'Ticket registrado', ?)", actor.id(), "CYB-" + n);
+        events.publishEvent(new TicketChanged("CYB-" + n));
         return get("CYB-" + n);
     }
     @Transactional
@@ -128,12 +131,12 @@ public class TicketService {
         if (!current.status().equals(change.status()) && List.of("Resuelta", "Cerrada").contains(change.status()) && note.length() < 12)
             throw ApiException.invalid("Documenta la resolución o el cierre con al menos 12 caracteres.");
         if (!change.assigneeId().equals(current.assigneeId())) owner(change.assigneeId());
-        long n = number(id); int events = 0;
-        if (!current.status().equals(change.status())) { event(n, actor, "Estado actualizado", current.status() + " → " + change.status()); events++; }
-        if (!current.priority().equals(change.priority())) { event(n, actor, "Prioridad actualizada", current.priority() + " → " + change.priority() + ". El objetivo se recalcula desde el registro original."); events++; }
-        if (!current.assigneeId().equals(change.assigneeId())) { event(n, actor, "Responsable actualizado", ownerName(current.assigneeId()) + " → " + ownerName(change.assigneeId())); events++; }
-        if (!note.isEmpty()) { event(n, actor, "Nota de seguimiento", note); events++; }
-        if (events == 0) throw ApiException.invalid("Modifica un campo o agrega una nota para guardar.");
+        long n = number(id); int changes = 0;
+        if (!current.status().equals(change.status())) { event(n, actor, "Estado actualizado", current.status() + " → " + change.status()); changes++; }
+        if (!current.priority().equals(change.priority())) { event(n, actor, "Prioridad actualizada", current.priority() + " → " + change.priority() + ". El objetivo se recalcula desde el registro original."); changes++; }
+        if (!current.assigneeId().equals(change.assigneeId())) { event(n, actor, "Responsable actualizado", ownerName(current.assigneeId()) + " → " + ownerName(change.assigneeId())); changes++; }
+        if (!note.isEmpty()) { event(n, actor, "Nota de seguimiento", note); changes++; }
+        if (changes == 0) throw ApiException.invalid("Modifica un campo o agrega una nota para guardar.");
         Instant at = Instant.now();
         Instant resolved = List.of("Resuelta", "Cerrada").contains(change.status()) ? (current.resolvedAt() == null ? at : current.resolvedAt()) : null;
         db.update("UPDATE ticket SET status = ?, priority = ?, assignee_id = ?, updated_at = ?, due_at = ?, resolved_at = ?, version = version + 1 WHERE number = ?",
@@ -141,6 +144,7 @@ public class TicketService {
                 java.sql.Timestamp.from(at), java.sql.Timestamp.from(current.createdAt().plus(HOURS.get(change.priority()), ChronoUnit.HOURS)),
                 resolved == null ? null : java.sql.Timestamp.from(resolved), n);
         db.update("INSERT INTO audit_event(actor_id, action, target) VALUES (?, 'Seguimiento actualizado', ?)", actor.id(), id);
+        events.publishEvent(new TicketChanged(id));
         return get(id);
     }
 }

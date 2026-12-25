@@ -3,9 +3,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DialogComponent } from '../shared/dialog.component';
 import { CATEGORIES, PRIORITIES, PRIORITY_HOURS } from './ticket.model';
 import { TicketStore } from './ticket.store';
+import { TicketSuggestionComponent } from '../ai/ticket-suggestion.component';
 
 @Component({
-  selector: 'app-ticket-create', imports: [ReactiveFormsModule, DialogComponent],
+  selector: 'app-ticket-create', imports: [ReactiveFormsModule, DialogComponent, TicketSuggestionComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-dialog title="Registrar nuevo ticket" (closed)="closed.emit()">
@@ -20,6 +21,7 @@ import { TicketStore } from './ticket.store';
         <label>Descripción <span class="required">*</span><textarea formControlName="description" rows="3" maxlength="5000" placeholder="¿Qué ocurrió? ¿Qué impacto tiene? ¿Qué acciones se han realizado?" [attr.aria-invalid]="invalid('description')" aria-describedby="description-error"></textarea></label>
         @if (invalid('description')) {<small id="description-error" class="field-error">Describe el contexto con al menos 12 caracteres.</small>}
         <div class="form-grid"><label>Categoría <span class="required">*</span><select formControlName="category">@for (c of categories; track c) {<option [value]="c">{{ c }}</option>}</select></label><label>Prioridad <span class="required">*</span><select formControlName="priority">@for (p of priorities; track p) {<option [value]="p">{{ p }}</option>}</select></label></div>
+        <app-ticket-suggestion [controls]="form.controls" />
         <p class="form-hint"><i class="pi pi-clock" aria-hidden="true"></i>Objetivo provisional: {{ hours[form.controls.priority.value] }} horas desde el registro. No representa un SLA institucional.</p>
         <div class="form-grid"><label>Solicitante <span class="required">*</span><input formControlName="requester" maxlength="100" placeholder="Nombre y apellido" [attr.aria-invalid]="invalid('requester')"></label><label>Correo del solicitante <span class="required">*</span><input type="email" formControlName="requesterEmail" maxlength="254" placeholder="nombre@organizacion.example" [attr.aria-invalid]="invalid('requesterEmail')"></label></div>
         @if (invalid('requester') || invalid('requesterEmail')) {<small class="field-error">Indica un nombre de al menos 2 caracteres y un correo válido.</small>}

@@ -6,6 +6,8 @@ spring:
     password: ${TEST_POSTGRES_PASSWORD}
     url: ${spring.datasource.url}
 cyberdesk:
+  ai:
+    enabled: false
   bootstrap:
     email: ''
     password: ''

@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.text.Normalizer;
 import java.time.Instant;
 import java.util.*;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -23,7 +24,8 @@ public class TicketLinkService {
     private final JdbcTemplate db;
     private final TicketService tickets;
     private final Validator validator;
-    public TicketLinkService(JdbcTemplate db, TicketService tickets, Validator validator) { this.db=db; this.tickets=tickets; this.validator=validator; }
+    private final ApplicationEventPublisher events;
+    public TicketLinkService(JdbcTemplate db, TicketService tickets, Validator validator, ApplicationEventPublisher events) { this.db=db; this.tickets=tickets; this.validator=validator; this.events=events; }
     public record RecordOption(String kind,String id,String label,String detail,String category) {}
     public record Link(RecordOption record,boolean active,Instant at,String actor,String reason) {}
     public record Change(@NotBlank @Pattern(regexp="link|unlink") String action,
@@ -90,6 +92,7 @@ public class TicketLinkService {
         db.update("INSERT INTO ticket_event(id,ticket_number,actor_id,actor,action,detail) VALUES(?,?,?,?,?,?)",UUID.randomUUID(),number,actor.id(),actor.name(),action,record.kind()+" / "+record.id()+" · "+record.label()+". Motivo: "+reason);
         db.update("INSERT INTO audit_event(actor_id,action,target) VALUES(?,?,?)",actor.id(),action,id+" / "+record.kind()+":"+record.id());
         db.update("UPDATE ticket SET version=version+1,updated_at=clock_timestamp() WHERE number=?",number);
+        events.publishEvent(new TicketChanged(id));
         return tickets.get(id);
     }
 }

@@ -37,6 +37,7 @@ La primera cuenta es `admin@cyberdesk.local`. Su contraseña aleatoria está en 
 - Bandeja, búsqueda, filtros, tablero, visión general, mis asignaciones y actividad.
 - Creación y seguimiento de tickets con reglas de transición y resolución documentada.
 - Vínculos entre tickets y registros de los módulos de operación, consultables desde ambos lados y con historial.
+- Asistencia opcional con IA local: resumen de tickets, sugerencia de categoría y prioridad, y borradores de notas, sin API key ni servicios externos.
 - Eventos con usuario autenticado y fecha del servidor, guardados en la misma transacción que el cambio.
 - Control de versiones: una edición desactualizada recibe HTTP 409 y no sobrescribe cambios de otra persona.
 - Exportación CSV con nombres reales del equipo y neutralización de fórmulas.
@@ -79,6 +80,7 @@ En Linux/macOS, desde `backend`, ejecutar `./mvnw spring-boot:run`, `./mvnw test
 - [Backend, contrato HTTP, decisiones y operación](docs/BACKEND.md).
 - [Despliegue HTTPS, respaldos periódicos y ensayo de recuperación](docs/DESPLIEGUE.md). La configuración Docker del sistema completo se prepara con `npm run deploy:setup`; usa un volumen distinto al de desarrollo y no importa sus datos automáticamente.
 - [Arquitectura e integración del frontend](docs/FRONTEND.md).
+- [IA local: activación, seguridad y límites](docs/IA-LOCAL.md).
 - [Actualización y revisión de dependencias](docs/ACTUALIZACION-DEPENDENCIAS.md).
 - [PRD de módulos de operación: accesos, aplicaciones, CSV, inventario XDR, contratos y servicios](docs/PRD-MODULOS-CIBERSEGURIDAD.md). Los seis módulos están conectados a PostgreSQL en `/access`, `/applications`, `/tools`, `/endpoints`, `/contracts` y `/services`. No se importan los ejemplos del prototipo. Para comprobar servicios desde el servidor configura `SERVICE_PROBE_TARGETS` siguiendo [BACKEND.md](docs/BACKEND.md#operación-de-servicios).
 

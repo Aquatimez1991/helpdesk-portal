@@ -15,6 +15,15 @@ spring:
     password: ${POSTGRES_PASSWORD}
     url: ${spring.datasource.url}
     clean-disabled: true
+  ai:
+    ollama:
+      base-url: ${AI_BASE_URL:http://127.0.0.1:11435}
+    retry:
+      max-attempts: 1
+  http:
+    clients:
+      connect-timeout: 3s
+      read-timeout: 120s
   session:
     timeout: 8h
     jdbc:
@@ -78,6 +87,10 @@ management:
     metrics:
       access: read-only
 cyberdesk:
+  ai:
+    enabled: ${AI_ENABLED:false}
+    automatic: ${AI_AUTOMATIC:true}
+    model: ${AI_MODEL:qwen3:4b-instruct}
   services:
     probe-targets: ${SERVICE_PROBE_TARGETS:}
   bootstrap:

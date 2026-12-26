@@ -29,6 +29,7 @@ export class AiService {
   }
   suggest(input: AiSuggestionInput) { return this.api.request<AiSuggestion>('POST', '/ai/suggestion', input); }
   criticalCheck(input: AiSuggestionInput) { return this.api.request<AiCriticalCheck>('POST', '/ai/critical-check', input); }
+  match(input: { question: string; skip: string[] }) { return this.api.request<{ id: string | null }>('POST', '/ai/match', input); }
   summary(id: string) { return this.api.request<AiSummary>('GET', `/tickets/${encodeURIComponent(id)}/summary`); }
   summarize(id: string) { return this.api.request<AiSummary>('POST', `/tickets/${encodeURIComponent(id)}/summary`); }
   draft(id: string, status: TicketStatus, points: string) { return this.api.request<{ note: string }>('POST', `/tickets/${encodeURIComponent(id)}/note-draft`, { status, points }); }

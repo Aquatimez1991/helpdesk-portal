@@ -24,8 +24,8 @@ import org.springframework.transaction.event.TransactionalEventListener;
 @Service
 public class TicketAiService {
     private static final Logger log = LoggerFactory.getLogger(TicketAiService.class);
-    private static final Duration INTERACTIVE = Duration.ofSeconds(20), BACKGROUND = Duration.ofMinutes(5);
-    private static final int MAX_EVENTS = 12, MAX_DETAIL = 600;
+    private static final Duration INTERACTIVE = Duration.ofSeconds(20), SEARCHING = Duration.ofSeconds(8), BACKGROUND = Duration.ofMinutes(5);
+    private static final int MAX_EVENTS = 12, MAX_DETAIL = 600, MATCH_DETAIL = 160;
     /** El esquema restringe la respuesta, pero el modelo solo conoce las opciones si también se le explican. */
     static final Map<String, String> CATEGORY_GUIDE = new LinkedHashMap<>();
     static {
@@ -40,17 +40,19 @@ public class TicketAiService {
     }
     /** Se pregunta aparte y al final: como una categoría más, el modelo dejaba ahí tickets normales. */
     static final String IN_SCOPE = "propio", OUT_OF_SCOPE = "ajeno";
+    private static final String NO_MATCH = "ninguno";
     static final List<String> DAMAGE = List.of("dinero perdido", "datos en manos ajenas", "archivos o página alterados", "cuenta o sistema tomado", "varios equipos inutilizados", "servicio principal caído"),
             NO_DAMAGE = List.of("riesgo sin daño confirmado", "falla, consulta o trámite");
     private final LocalModel model;
     private final TicketService tickets;
+    private final TicketSearch search;
     private final JdbcTemplate db;
     private final boolean automatic;
     private final Set<String> pending = ConcurrentHashMap.newKeySet();
     private final ThreadPoolExecutor worker = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS, new LinkedBlockingQueue<>(200),
             task -> { Thread thread = new Thread(task, "ticket-ai"); thread.setDaemon(true); return thread; });
-    public TicketAiService(LocalModel model, TicketService tickets, JdbcTemplate db, @Value("${cyberdesk.ai.automatic}") boolean automatic) {
-        this.model = model; this.tickets = tickets; this.db = db; this.automatic = automatic;
+    public TicketAiService(LocalModel model, TicketService tickets, TicketSearch search, JdbcTemplate db, @Value("${cyberdesk.ai.automatic}") boolean automatic) {
+        this.model = model; this.tickets = tickets; this.search = search; this.db = db; this.automatic = automatic;
     }
     @PreDestroy void stop() { worker.shutdownNow(); }
 
@@ -66,6 +68,8 @@ public class TicketAiService {
     public record CriticalCheck(boolean possible, String fact) {}
     public record DraftRequest(@NotBlank @Size(max=20) String status, @NotNull @Size(max=3000) String points) {}
     public record NoteDraft(String note) {}
+    /** id es el ticket que describe lo que se busca, o null si el modelo no lo reconoce entre los resultados. */
+    public record Match(String id) {}
     /** summary es null si todavía no existe; stale indica que el ticket cambió después de generarlo; order, como en Suggestion. */
     public record Summary(String summary, boolean stale, boolean pending, boolean automatic, String model, Instant generatedAt, String order) {}
 
@@ -138,6 +142,26 @@ public class TicketAiService {
                 Nunca afirmes que se hizo una acción que no conste en los apuntes o el historial. Donde falte un dato necesario escribe [completar].
                 """, data, Map.of("nota", Map.of("type", "string")), 450, INTERACTIVE);
         return new NoteDraft(clip(answer.path("nota").asString(), 3000));
+    }
+
+    /** La búsqueda no depende del modelo: aquí solo señala uno de los resultados que PostgreSQL ya encontró. */
+    @PreAuthorize("hasAnyRole('ADMIN','ANALYST')")
+    public Match match(TicketSearch.Question question, UserAccount actor) {
+        var found = search.search(question, actor.id());
+        // Sin palabras que comparar, la pregunta pide una lista y no un caso.
+        if (found.results().size() < 2 || found.words().isEmpty() || found.ignored().contains("words")) return new Match(null);
+        var titles = found.results().stream().limit(TicketSearch.CLOSEST).collect(Collectors.toMap(TicketSearch.Found::id, TicketSearch.Found::title));
+        var candidates = search.descriptions(titles.keySet()).entrySet().stream().map(e -> Map.of("id", e.getKey(), "asunto", AiOrders.without(titles.get(e.getKey())), "descripcion", clip(AiOrders.without(e.getValue()), MATCH_DETAIL))).toList();
+        var schema = new LinkedHashMap<String, Object>();
+        schema.put("hecho", Map.of("type", "string"));
+        schema.put("ticket", Map.of("type", "string", "enum", Stream.concat(candidates.stream().map(c -> c.get("id")), Stream.of(NO_MATCH)).toList()));
+        String id = model.ask("""
+                compara la pregunta con cada ticket de la lista y elige el que describe el mismo hecho. No respondas la pregunta.
+                "hecho": en pocas palabras, qué ocurrió o qué se pide en el ticket que busca la pregunta.
+                "ticket": el id del ticket que describe ese mismo hecho, aunque use otras palabras. Si ninguno lo describe, "ninguno".
+                """, Map.of("pregunta", question.question().strip(), "tickets", candidates), schema, 120, SEARCHING).path("ticket").asString();
+        if (!id.equals(NO_MATCH) && !titles.containsKey(id)) throw LocalModel.invalid();
+        return new Match(id.equals(NO_MATCH) ? null : id);
     }
 
     public Summary summary(String id) {

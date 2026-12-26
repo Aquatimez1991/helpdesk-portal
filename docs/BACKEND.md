@@ -59,6 +59,7 @@ Base: `/api`. Los cuerpos son JSON y los campos desconocidos se rechazan. Salvo 
 | `POST /auth/password` | `{currentPassword,newPassword}`; invalida sesiones, 204 |
 | `GET /workspace` | Snapshot consistente `{tickets,users,serverTime}` con historial completo |
 | `GET /tickets` | `{tickets,total,page,limit}`; búsqueda, filtros y paginación |
+| `POST /search` | Búsqueda con una pregunta en español; ver [abajo](#búsqueda-con-una-pregunta) |
 | `GET /tickets/{id}` | Ticket completo con eventos y versión |
 | `POST /tickets` | Crea ticket, 201 |
 | `PATCH /tickets/{id}` | Aplica seguimiento y devuelve ticket confirmado |
@@ -131,6 +132,24 @@ Resolver o cerrar exige una nota de al menos 12 caracteres. Se rechazan guardado
 Cada actualización bloquea la fila con `SELECT FOR UPDATE`, compara la versión y guarda el cambio, eventos y registro administrativo en una transacción. Una versión anterior recibe 409; la transacción se revierte y no añade eventos parciales. Los números de ticket provienen de una secuencia PostgreSQL y pueden tener saltos normales por transacciones revertidas.
 
 La cuenta `cyberdesk_app` no puede crear tablas, borrar tickets ni actualizar/eliminar eventos. Hay además triggers que rechazan alteraciones del historial. Esto protege frente a cambios desde la aplicación y errores de permisos; un propietario o superusuario de PostgreSQL conserva capacidad administrativa. No se presenta como auditoría criptográfica ni como certificación de cumplimiento.
+
+## Búsqueda con una pregunta
+
+`POST /search` recibe `{"question":"mis casos vencidos","skip":[]}`, con 2 a 300 caracteres. Solo lee: usa POST para que la pregunta no quede en direcciones ni registros de acceso. Lo pueden usar todos los roles, porque ya ven los mismos tickets.
+
+| Campo de la respuesta | Contenido |
+| --- | --- |
+| `filters` | Filtros reconocidos, `{key,label}`. Para quitar uno se repite la pregunta con su `key` en `skip` |
+| `words`, `exact` | Palabras y datos exactos que se buscaron |
+| `missing` | Identificadores o datos exactos que no tiene ningún ticket |
+| `ignored` | `filters` o `words` si hubo que retirarlos para encontrar algo |
+| `total`, `results` | Total y resultados: hasta 15 con palabras, los más parecidos; hasta 50 en los demás casos |
+
+Cada resultado incluye `matches` (palabras de la pregunta que contiene) y `excerpt`, donde los caracteres U+E000 y U+E001 encierran cada coincidencia. No se envía HTML.
+
+`TicketQuestion` lee la pregunta con reglas fijas y `TicketSearch` ejecuta la consulta con parámetros. Un adjetivo filtra solo si describe a los casos: «casos vencidos» filtra; «certificado vencido» son palabras. Los datos exactos coinciden completos: `10.0.0.1` no encuentra `10.0.0.10`.
+
+La migración V7 agrega la función `search_words` y un índice GIN sobre los mismos campos que revisa la bandeja. No cambia ninguna tabla ni requiere extensiones de PostgreSQL. No se ha medido con miles de tickets. La ayuda opcional de la IA está en [IA-LOCAL.md](IA-LOCAL.md#búsqueda-con-tus-palabras).
 
 ## Recepción, ticket oficial y siguiente acción
 

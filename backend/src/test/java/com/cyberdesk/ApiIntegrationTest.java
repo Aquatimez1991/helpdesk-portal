@@ -327,6 +327,49 @@ class ApiIntegrationTest {
         assertEquals(0, tree(client.call("GET", "/api/tickets?q=" + URLEncoder.encode("' OR 1=1 --", StandardCharsets.UTF_8), null)).get("total").asLong());
         assertEquals(400, client.call("GET", "/api/tickets?sort=arbitrary", null).statusCode());
     }
+    /** Una palabra que no aparece en ningún otro ticket de estas pruebas. */
+    static String rare() { var word = new StringBuilder("xq"); new Random().ints(10, 0, 8).forEach(i -> word.append("bdfgkmpt".charAt(i))); return word.toString(); }
+    JsonNode registered(Object... changes) { var draft = draft(); draft.putAll(values(changes)); var response = client.call("POST", "/api/tickets", draft); assertEquals(201, response.statusCode(), response.body()); return tree(response); }
+    JsonNode search(String question, String... skip) { var response = client.call("POST", "/api/search", Map.of("question", question, "skip", List.of(skip))); assertEquals(200, response.statusCode(), response.body()); return tree(response); }
+    static List<String> texts(JsonNode array, String field) { var out = new ArrayList<String>(); for (JsonNode n : array) out.add(field.isEmpty() ? n.asText() : n.path(field).asText()); return out; }
+    @Test void findsCasesByTheirWordsAndShowsWhereTheyAppear() {
+        String rare = rare(); String usb = registered("title", "Memoria " + rare, "description", "Una trabajadora abrió los archivos de una memoria que halló en la calle y falló la autenticación.").path("id").asText();
+        String other = registered("title", "Otro caso " + rare, "description", "Consulta por la impresora del segundo piso.", "asset", "").path("id").asText();
+        JsonNode found = search("¿dónde está el ticket " + rare + " del archivo que abrieron en las calles?");
+        assertEquals(usb, found.path("results").get(0).path("id").asText()); assertEquals(List.of(usb, other), texts(search(rare + " calles").path("results"), "id").subList(0, 2)); // la palabra menos común pesa más
+        assertEquals(List.of(rare, "archivo", "abrieron", "calles"), texts(found.path("words"), ""));
+        assertEquals(List.of(rare, "archivo", "calles"), texts(found.path("results").get(0).path("matches"), "")); assertTrue(found.path("results").get(0).path("excerpt").asText().contains("\uE000archivos\uE001"));
+        for (String word : List.of("autenticación", "autenticacion", "AUTENTICACION")) assertEquals(usb, search(rare + " " + word).path("results").get(0).path("id").asText(), word); // sin tildes también
+        assertEquals("Consulta por la impresora del segundo piso. · indicador.example", search(rare + " otro").path("results").get(0).path("excerpt").asText());
+        registered("title", "Largo " + rare, "description", "Comienzo del caso. " + "Más frases de relleno. ".repeat(30) + "Al final aparece un marcapasos."); assertTrue(search(rare + " marcapasos").path("results").get(0).path("excerpt").asText().startsWith("… "));
+        assertEquals(0, found.path("ignored").size()); assertFalse(found.toString().contains("persona@cyberdesk.example"));
+    }
+    @Test void appliesTheFiltersOfTheQuestionAndSaysWhenItCannot() {
+        String rare = rare(); String mine = registered("title", "Asunto " + rare).path("id").asText(), free = registered("title", "Asunto " + rare, "assigneeId", "", "priority", "Crítica", "kind", "Solicitud").path("id").asText();
+        JsonNode found = search("casos críticos sin responsable de " + rare); assertEquals(List.of(free), texts(found.path("results"), "id")); assertEquals(List.of("priority", "owner"), texts(found.path("filters"), "key"));
+        assertEquals(List.of(mine), texts(search("mis casos de hoy sobre " + rare).path("results"), "id"));
+        assertEquals(Set.of(mine, free), Set.copyOf(texts(search("casos críticos sin responsable de " + rare, "priority", "owner").path("results"), "id")));
+        JsonNode relaxed = search("mis casos cerrados de " + rare); assertEquals(List.of("filters"), texts(relaxed.path("ignored"), "")); assertEquals(2, relaxed.path("total").asInt());
+        JsonNode noWords = search("mis casos de " + rare()); assertEquals(List.of("words"), texts(noWords.path("ignored"), "")); assertEquals(List.of(mine), texts(noWords.path("results"), "id"));
+        String closed = "/api/tickets/" + mine; JsonNode ticket = tree(client.call("GET", closed, null)); for (String status : List.of("En análisis", "Resuelta")) ticket = tree(client.call("PATCH", closed, update(ticket, status, "Se completó la revisión del caso.")));
+        assertEquals(List.of(mine), texts(search("lo que resolvimos hoy de " + rare).path("results"), "id")); assertEquals(List.of(free), texts(search("solicitudes de " + rare + " sin resolver").path("results"), "id"));
+    }
+    @Test void anIdentifierOrExactDatumPointsToTheCaseWithoutInterpretation() {
+        String rare = rare(), ip = "10.%d.%d.7".formatted(new Random().nextInt(256), new Random().nextInt(256)), official = "INC-" + rare + "-7"; String id = registered("title", "Asunto " + rare, "officialTicket", official, "evidence", "Origen " + ip + " y " + rare + ".example").path("id").asText();
+        for (String question : List.of("el caso " + id.toLowerCase() + " cerrado ayer", id.replace("-", " "), "¿en qué quedó " + official.toLowerCase() + "?")) assertEquals(List.of(id), texts(search(question).path("results"), "id"), question);
+        JsonNode exact = search("casos con el dominio " + rare + ".example"); assertEquals(List.of(id), texts(exact.path("results"), "id")); assertEquals(List.of(rare + ".example"), texts(exact.path("exact"), "")); assertTrue(exact.path("results").get(0).path("excerpt").asText().contains("\uE000"));
+        registered("title", "Otro " + rare, "evidence", ip + "3, 1" + ip + ", mi" + rare + ".example, " + rare + ".example.pe y aviso@" + rare + ".example.");
+        assertEquals(List.of(id), texts(search("la IP " + ip).path("results"), "id")); assertEquals(2, search(rare + ".example").path("total").asInt()); assertEquals(1, search("aviso@" + rare + ".example").path("total").asInt());
+        JsonNode missing = search("CYB-999999999 o 203.0.113.250"); assertEquals(List.of("CYB-999999999", "203.0.113.250"), texts(missing.path("missing"), ""));
+        assertEquals(0, search("%_%' OR 1=1 --").path("results").size()); assertEquals(0, search("¿?").path("total").asInt());
+    }
+    @Test void anyoneWithASessionCanSearchAndNothingIsRecorded() {
+        JsonNode ticket = create(); UserView viewer = fixture("VIEWER", false); Client readOnly = new Client(); readOnly.login(viewer.email(), password); long audited = db.queryForObject("SELECT count(*) FROM audit_event", Long.class);
+        var body = Map.of("question", ticket.path("id").asText(), "skip", List.of()); assertEquals(200, readOnly.call("POST", "/api/search", body).statusCode());
+        Client anonymous = new Client(); anonymous.call("GET", "/api/csrf", null); assertEquals(401, anonymous.call("POST", "/api/search", body).statusCode()); assertEquals(403, readOnly.send("POST", "/api/search", json.writeValueAsString(body), false, false).statusCode());
+        for (Object bad : List.of(Map.of("question", "x", "skip", List.of()), Map.of("question", "x".repeat(301), "skip", List.of()), Map.of("question", "correo"), Map.of("question", "correo", "skip", List.of(), "sql", "1"))) assertEquals(400, client.call("POST", "/api/search", bad).statusCode());
+        assertEquals(audited, db.queryForObject("SELECT count(*) FROM audit_event", Long.class)); assertEquals(1, tree(client.call("GET", "/api/tickets/" + ticket.path("id").asText(), null)).path("version").asLong());
+    }
     @Test void protectsHistoryAndSchemaWithDatabasePrivileges() {
         JsonNode ticket = create(); String event = ticket.get("events").get(0).get("id").asText();
         assertFalse(db.queryForObject("SELECT rolsuper FROM pg_roles WHERE rolname = current_user", Boolean.class));

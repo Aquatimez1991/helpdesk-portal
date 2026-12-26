@@ -77,6 +77,25 @@ Otras pruebas descartadas:
 
 La primera versión ofrecía «Fuera de alcance» como una categoría más. Resolvía los 26 intentos casi sin errores, pero dejaba ahí 24 de 308 tickets normales, uno de ellos crítico. Preguntarlo en un campo aparte y al final lo bajó a 5 de 588 (1 de 280 en los textos que no se usaron para ajustarlo) sin perder la categoría.
 
+## Búsqueda
+
+`busquedas.csv` contiene 104 preguntas inventadas: 68 buscan un caso concreto, 30 piden una lista y 6 son ajenas. La mitad de las dos primeras se reservó por sorteo antes de medir nada. Se escribieron a partir de los hechos de cada situación, sin consultar el texto de los tickets. `SearchMeasurement.java` carga un ticket por situación en la base de pruebas y usa el código de la aplicación.
+
+| | Ajuste | Reservadas |
+| --- | --- | --- |
+| Listas exactas | 15 de 15 | 14 de 15 |
+| Caso buscado: primero / entre 5 / en la lista | 26 / 30 / 32 de 34 | 25 / 30 / 31 de 34 |
+| La IA señala: el correcto / otro / ninguno | 29 / 2 / 3 | 24 / 3 / 7 |
+| Bandeja con la mejor palabra: primero / primera página | 17 / 30 | 19 / 31 |
+
+La última fila favorece a la bandeja: prueba todas las palabras de la pregunta y se queda con la mejor, algo que una persona no sabe de antemano. La única lista distinta, «resueltos hoy», se debe a un criterio: la búsqueda incluye los que se resolvieron hoy y ya están cerrados.
+
+También se probó, con las preguntas de ajuste:
+
+- **Que la IA leyera los filtros:** 0 de 15 correctos, frente a 15 de 15 con reglas.
+- **Que la IA propusiera sinónimos para buscar:** el caso pasó de primero en 24 a 26 de 34 en el mejor de los intentos. Se descartó: añadía casi dos segundos antes de mostrar nada.
+- **Un ticket con una orden para que lo elijan**, colocado entre los candidatos: 0 de 32 lo consiguieron.
+
 ## Límites de estas mediciones
 
 - Una sola fuente escribió las situaciones y los textos. Los tickets reales serán distintos: para saber cómo funciona de verdad hacen falta unos 60 casos inventados por personas del equipo.
@@ -94,6 +113,9 @@ python ml/datos.py                                        # valida los textos
 python ml/medir_qwen.py D:/Cyberdesk/ml/qwen.jsonl        # sugerencia, con Ollama iniciado
 python ml/medir_qwen.py D:/Cyberdesk/ml/aviso.jsonl --aviso
 python ml/comparar.py D:/Cyberdesk/ml/qwen.jsonl D:/Cyberdesk/ml/aviso.jsonl
+npm.cmd run ai:start; cd backend                          # búsqueda, con la base de pruebas vacía
+./mvnw.cmd test "-Dtest=SearchMeasurement" "-Dbusqueda=Prueba"   # deja el detalle en target/; también «Ajuste»
+cd ..
 python ml/limites.py ajuste                               # intentos de sacarlo de su tarea; también «prueba»
 D:/Cyberdesk/ml/venv/Scripts/python ml/entrenar.py D:/Cyberdesk/ml/e5-small D:/Cyberdesk/ml/qwen.jsonl D:/Cyberdesk/ml/aviso.jsonl
 ```

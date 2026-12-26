@@ -50,6 +50,7 @@ Verificación: 23 pruebas del frontend aprobadas; recorrido visual de ambos tema
 - El botón Actualizar consulta cambios de otros usuarios. No hay notificaciones push ni sincronización en tiempo real.
 - El historial muestra fechas de Lima; el CSV conserva UTC y agrega la versión del ticket.
 - El registro pide el canal y la hora de recepción, que se escribe y muestra en hora de Lima aunque el equipo use otra zona. El correo solo es obligatorio si el canal es Correo. La bandeja muestra la siguiente acción o avisa que falta.
+- **Buscar un caso** (`/search`) admite una pregunta con las propias palabras. Muestra los filtros que entendió, que se pueden quitar, y dónde coincide cada resultado. La última búsqueda se conserva solo en memoria y se borra al cambiar de sesión. Los tickets se abren sin salir de los resultados. La bandeja ofrece pasar a esta búsqueda cuando hay texto en su filtro.
 - **Relevo de turno** (`/handover`) separa los pendientes que ya tienen responsable disponible y siguiente acción de los que falta completar, y permite completarlos sin salir de la vista. Al abrirse pide datos recientes al servidor.
 - **Exportación con códigos**, en Configuración y solo para administradores, descarga un CSV cuyas columnas y filas coinciden con las hojas de la ficha: los datos empiezan en la fila 8 y se copian los bloques B:AB y AJ:AO. Los turnos no tienen un valor supuesto; se recuerdan en el equipo después de la primera exportación.
 - Referencias e indicadores se muestran como texto escapado y no se abren automáticamente.

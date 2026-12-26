@@ -35,9 +35,10 @@ La primera cuenta es `admin@cyberdesk.local`. Su contraseña aleatoria está en 
 - Spring Security con permisos HTTP y por método en escrituras de tickets/operaciones; Jakarta Validation en formularios y comandos JSON/multipart.
 - Spring Boot Actuator: salud y sondas con respuesta mínima; métricas de diagnóstico solo para administradores autenticados.
 - Bandeja, búsqueda, filtros, tablero, visión general, mis asignaciones y actividad.
+- Búsqueda de casos con las propias palabras: filtros, fechas, identificadores y texto en español, con coincidencias a la vista.
 - Creación y seguimiento de tickets con reglas de transición y resolución documentada.
 - Vínculos entre tickets y registros de los módulos de operación, consultables desde ambos lados y con historial.
-- Asistencia opcional con IA local: resumen de tickets, sugerencia de categoría y prioridad, y borradores de notas, sin API key ni servicios externos.
+- Asistencia opcional con IA local: resumen de tickets, sugerencia de categoría y prioridad, borradores de notas y señalar el caso buscado, sin API key ni servicios externos.
 - Eventos con usuario autenticado y fecha del servidor, guardados en la misma transacción que el cambio.
 - Control de versiones: una edición desactualizada recibe HTTP 409 y no sobrescribe cambios de otra persona.
 - Exportación CSV con nombres reales del equipo y neutralización de fórmulas.

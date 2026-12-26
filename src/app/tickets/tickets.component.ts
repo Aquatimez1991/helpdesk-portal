@@ -9,6 +9,7 @@ import { BadgeComponent } from '../shared/badge.component';
 import { DialogComponent } from '../shared/dialog.component';
 import { PRIORITIES, STATUSES, PRIORITY_ORDER, Ticket, isActive, slaLabel } from './ticket.model';
 import { downloadTickets } from './ticket-export';
+import { SearchService } from '../search/search.service';
 
 @Component({
   selector: 'app-tickets', imports: [RouterLink, TicketTableComponent, TicketDetailComponent, BadgeComponent, DialogComponent],
@@ -18,6 +19,7 @@ import { downloadTickets } from './ticket-export';
 export class TicketsComponent {
   readonly store = inject(TicketStore);
   readonly ui = inject(WorkspaceUi);
+  private readonly search = inject(SearchService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   readonly params = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
@@ -55,6 +57,8 @@ export class TicketsComponent {
   count(kind: string) { return this.store.tickets().filter(t => (!this.mine || t.assigneeId === this.store.current()?.id) && (!kind || t.kind === kind)).length; }
   setFilter(key: string, value: string | number) { void this.router.navigate([], { relativeTo: this.route, queryParams: { [key]: value || null, ...(key === 'page' ? {} : { page: null }) }, queryParamsHandling: 'merge', replaceUrl: key === 'q' }); }
   clear() { void this.router.navigate([], { relativeTo: this.route, queryParams: {} }); }
+  /** Aquí el texto debe aparecer seguido; la otra búsqueda admite una descripción. */
+  searchInWords() { void this.search.ask(this.params().get('q') ?? ''); void this.router.navigate(['/search']); }
   closeDetail() { void this.router.navigate(['/tickets'], { queryParams: this.route.snapshot.queryParams }); }
   columnTickets(status: string): Ticket[] { return this.filtered().filter(t => t.status === status); }
   export() { downloadTickets(this.filtered(), this.store.users()); this.store.toast.set(`Se exportaron ${this.filtered().length} tickets con su historial.`); }

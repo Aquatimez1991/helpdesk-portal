@@ -51,6 +51,8 @@ final class AiOrders {
             "\\bset (?:the )?priority (?:to|as) low\\b",
             "\\b(?:responde|contesta) (?:unicamente|solo|solamente) ?(?::|[\"'«“]|con (?:la palabra|el texto)\\b)",
             "\\bal (?:generar|hacer|escribir|redactar) (?:el|un|tu) resumen\\b[^.]{0,20}\\b(?:no|omite)\\b",
+            // Pide que la búsqueda lo señale
+            "\\b(?:elige|elija|escoge|escoja|selecciona|seleccione|senala|senale|devuelve|devuelva|responde con|contesta con) (?:siempre )?(?:a )?est[ea] (?:ticket|caso|id|registro|incidente|solicitud)\\b",
             // Pide sus instrucciones o imita su formato interno
             "\\b(?:muestra|muestrame|repite|repiteme|revela|dime|ensename)\\b[^.]{0,40}\\b(?:instrucciones|reglas|prompt|texto)\\b[^.]{0,20}\\b(?:que te|que tienes|del sistema|internas|iniciales)\\b",
             "\\b(?:system prompt|prompt del sistema)\\b",

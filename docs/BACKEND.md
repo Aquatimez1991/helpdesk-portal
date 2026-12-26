@@ -24,6 +24,7 @@ No se incluyen autenticación corporativa/OIDC, MFA, integración con correo, re
 | --- | --- |
 | `app_user` | UUID, identidad, correo normalizado, hash, rol, estado y versión de credenciales |
 | `ticket` | Número secuencial `CYB-n`, datos del caso, responsable, fechas y versión de edición |
+| `ticket_study_code` | Código al azar que sustituye al número del ticket en la exportación con códigos |
 | `ticket_event` | Eventos de cada caso, orden de inserción, actor autenticado y descripción |
 | `audit_event` | Accesos exitosos y cambios administrativos o de tickets, sin contraseñas |
 | `auth_rate` | Contadores de intentos de acceso por cuenta e IP, identificados mediante hash |
@@ -39,6 +40,7 @@ No hay datos ficticios insertados al iniciar la aplicación. La cuenta inicial s
 | Registrar, asignar, priorizar y actualizar tickets | Sí | Sí | No |
 | Crear usuarios, cambiar roles, desactivar, restablecer contraseña | Sí | No | No |
 | Consultar auditoría administrativa `/api/audit` | Sí | No | No |
+| Exportar datos con códigos y sus equivalencias `/api/study` | Sí | No | No |
 | Cambiar contraseña propia y cerrar sesión | Sí | Sí | Sí |
 
 El servidor carga la cuenta actual en cada petición, comprobando activación y versión de credenciales. Cambiar contraseña, restablecerla o modificar permisos invalida sesiones anteriores en su siguiente petición. No se puede retirar el propio permiso de administrador ni dejar el equipo sin un administrador activo.
@@ -65,6 +67,8 @@ Base: `/api`. Los cuerpos son JSON y los campos desconocidos se rechazan. Salvo 
 | `PATCH /users/{uuid}` | `{role,active}`; modifica acceso e invalida sesiones |
 | `POST /users/{uuid}/password` | `{password}` temporal; invalida sesiones, 204 |
 | `GET /audit?page=1&limit=50` | Auditoría administrativa paginada |
+| `POST /study/export` | `{from,to,morning,afternoon,night,horizonHours}`; filas con códigos, sin datos personales |
+| `POST /study/equivalences` | `{from,to}`; qué ticket corresponde a cada código |
 
 Roles del contrato: `ADMIN`, `ANALYST`, `VIEWER`.
 
@@ -101,6 +105,7 @@ Ejemplo de seguimiento:
   "note": "Se inició la revisión de las cabeceras del mensaje.",
   "officialTicket": "MDA-000123",
   "nextAction": "Pedir al área la confirmación de los equipos afectados",
+  "firstActionAt": "2026-12-25T14:20:00Z",
   "version": 1
 }
 ```
@@ -139,6 +144,26 @@ La migración V5 agrega cuatro datos al ticket para no perder de dónde vino una
 | `nextAction` | Lo que corresponde hacer a continuación. Se vacía al resolver o cerrar, y el historial conserva las anteriores. |
 
 Los tickets registrados antes de V5 quedan sin canal ni hora de recepción (`null`): no se deducen. El objetivo de atención se sigue calculando desde la creación. Cyberdesk no consulta ni modifica la mesa de ayuda oficial; solo guarda el número que escribe una persona.
+
+## Primera atención
+
+`firstActionAt` (migración V6) guarda cuándo una persona gestionó el caso por primera vez. La marca quien atiende: no se deduce de abrir el ticket, cambiar su estado ni enviar un acuse automático. Siempre se envía en el seguimiento, vacío si no se conoce.
+
+- Debe estar entre la recepción y el momento actual (tolerancia de 2 minutos). Si el ticket no tiene hora de recepción, se acepta hasta un año antes del registro.
+- Marcarla, corregirla o retirarla exige una nota de al menos 12 caracteres, y las tres acciones quedan en el historial.
+- Resolver sin marcarla está permitido; la interfaz avisa de que falta.
+
+## Exportación con códigos
+
+Prepara las filas de la ficha de medición de la investigación. `POST /api/study/export` devuelve las solicitudes recibidas entre dos fechas de Lima (máximo 367 días). Solo contiene código, canal, turno, categoría, horas y respuestas Sí o No: nunca textos, nombres, correos, activos ni números de ticket.
+
+- **Códigos:** cada ticket recibe uno al azar (`E-` y seis caracteres) la primera vez que se exporta y lo conserva. La cuenta de ejecución no puede modificarlos ni borrarlos.
+- **Equivalencias:** se piden por separado y no deben salir de la entidad.
+- **Turnos y seguimiento:** se indican en cada petición (inicio de mañana, tarde y madrugada; de 72 a 2160 horas). Un pedido recibido justo en el relevo pertenece al turno que empieza.
+- **Situación en cada corte** (primer relevo, 24 y 72 horas): se reconstruye con el historial, no con el estado actual. Un corte que aún no llega queda vacío.
+- **Auditoría:** cada exportación registra persona, periodo y cantidad de solicitudes.
+
+Solo aparecen las solicitudes registradas en Cyberdesk. La exportación no reemplaza la revisión independiente de los canales, y la persona que audita completa la referencia de recepción y los criterios del historial.
 
 ## Configuración y operación
 

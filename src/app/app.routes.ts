@@ -5,6 +5,7 @@ export const routes: Routes = [
   { path: 'tickets', title: 'Bandeja de tickets | Cyberdesk', loadComponent: () => import('./tickets/tickets.component').then(m => m.TicketsComponent) },
   { path: 'tickets/:id', title: 'Seguimiento del ticket | Cyberdesk', loadComponent: () => import('./tickets/tickets.component').then(m => m.TicketsComponent) },
   { path: 'mine', title: 'Mis asignaciones | Cyberdesk', data: { mine: true }, loadComponent: () => import('./tickets/tickets.component').then(m => m.TicketsComponent) },
+  { path: 'handover', title: 'Relevo de turno | Cyberdesk', loadComponent: () => import('./handover/handover.component').then(m => m.HandoverComponent) },
   { path: 'activity', title: 'Actividad | Cyberdesk', loadComponent: () => import('./workspace/activity.component').then(m => m.ActivityComponent) },
   { path: 'team', title: 'Equipo | Cyberdesk', loadComponent: () => import('./workspace/team.component').then(m => m.TeamComponent) },
   { path: 'settings', title: 'Configuración | Cyberdesk', loadComponent: () => import('./workspace/settings.component').then(m => m.SettingsComponent) },

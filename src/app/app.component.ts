@@ -30,6 +30,7 @@ export class AppComponent {
     { label: 'Visión general', path: '/overview', icon: 'pi pi-th-large' },
     { label: 'Bandeja de tickets', path: '/tickets', icon: 'pi pi-inbox' },
     { label: 'Mis asignaciones', path: '/mine', icon: 'pi pi-user' },
+    { label: 'Relevo de turno', path: '/handover', icon: 'pi pi-arrow-right-arrow-left' },
     { label: 'Actividad', path: '/activity', icon: 'pi pi-history' },
     { label: 'Equipo', path: '/team', icon: 'pi pi-users' },
     { label: 'Gestión de accesos', path: '/access', icon: 'pi pi-key' },

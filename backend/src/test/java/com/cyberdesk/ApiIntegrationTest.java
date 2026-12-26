@@ -64,7 +64,7 @@ class ApiIntegrationTest {
     }
     Map<String, Object> update(JsonNode ticket, String status, String note) {
         return values("status", status, "priority", ticket.get("priority").asText(), "assigneeId", ticket.get("assigneeId").asText(),
-                "officialTicket", ticket.get("officialTicket").asText(), "nextAction", ticket.get("nextAction").asText(), "note", note, "version", ticket.get("version").asLong());
+                "officialTicket", ticket.get("officialTicket").asText(), "nextAction", ticket.get("nextAction").asText(), "firstActionAt", ticket.get("firstActionAt").asText(""), "note", note, "version", ticket.get("version").asLong());
     }
     JsonNode tree(HttpResponse<String> response) { return json.readTree(response.body()); }
     String linkRecord(String kind) {
@@ -275,6 +275,49 @@ class ApiIntegrationTest {
         JsonNode ticket = tree(client.call("GET", "/api/tickets/CYB-" + number, null));
         assertEquals("", ticket.get("channel").asText()); assertTrue(ticket.get("receivedAt").isNull());
         assertEquals(200, client.call("PATCH", "/api/tickets/CYB-" + number, update(ticket, "En análisis", "Se retoma el caso anterior.")).statusCode());
+    }
+    @Test void aPersonMarksTheFirstActionWithANoteAndEveryChangeStaysInTheHistory() {
+        JsonNode ticket = create(); String path = "/api/tickets/" + ticket.get("id").asText(); Instant received = Instant.parse(ticket.get("receivedAt").asText()), first = received.plusSeconds(300);
+        assertTrue(ticket.get("firstActionAt").isNull());
+        ticket = tree(client.call("PATCH", path, update(ticket, "En análisis", "Se cambia el estado, sin atención todavía."))); assertTrue(ticket.get("firstActionAt").isNull(), "Cambiar el estado no es una atención");
+        for (var bad : List.of(Map.entry(first.toString(), "breve"), Map.entry(received.minusSeconds(3600).toString(), "Hora anterior a la recepción."), Map.entry(Instant.now().plusSeconds(3600).toString(), "Hora todavía futura."), Map.entry("ayer", "Hora que no se entiende."))) {
+            var change = update(ticket, "En análisis", bad.getValue()); change.put("firstActionAt", bad.getKey()); assertEquals(400, client.call("PATCH", path, change).statusCode(), bad.toString());
+        }
+        var missing = update(ticket, "En análisis", "Cliente que omite el campo."); missing.remove("firstActionAt"); assertEquals(400, client.call("PATCH", path, missing).statusCode());
+        var mark = update(ticket, "En análisis", "Se llamó a la persona y se bloqueó el enlace."); mark.put("firstActionAt", first.toString());
+        ticket = tree(client.call("PATCH", path, mark)); assertEquals(first, Instant.parse(ticket.get("firstActionAt").asText())); assertTrue(ticket.get("events").toString().contains("(Lima), 5 min después de la recepción."));
+        ticket = tree(client.call("PATCH", path, update(ticket, "En espera", ""))); assertEquals(first, Instant.parse(ticket.get("firstActionAt").asText()));
+        var fix = update(ticket, "En espera", "La llamada fue en el mismo minuto."); fix.put("firstActionAt", received.minusSeconds(20).toString());
+        ticket = tree(client.call("PATCH", path, fix)); assertEquals(received, Instant.parse(ticket.get("firstActionAt").asText()));
+        var remove = update(ticket, "En espera", "Se marcó por error: era un acuse automático."); remove.put("firstActionAt", "");
+        ticket = tree(client.call("PATCH", path, remove)); assertTrue(ticket.get("firstActionAt").isNull());
+        for (String action : List.of("Primera atención registrada", "Primera atención corregida", "Primera atención retirada")) assertEquals(1, linkEvents(ticket, action), action);
+    }
+    @Test void aLiteralUndefinedNextActionDoesNotCountAsOne() {
+        var input = draft(); input.put("nextAction", " sin definir "); JsonNode ticket = tree(client.call("POST", "/api/tickets", input));
+        assertEquals("", ticket.get("nextAction").asText()); assertEquals(0, linkEvents(ticket, "Siguiente acción definida"));
+    }
+    @Test void exportsCodedRowsWithoutPersonalDataAndKeepsEachCode() {
+        var input = draft(); input.putAll(Map.of("officialTicket", "MDA-" + unique, "nextAction", "Llamar a la persona")); String id = tree(client.call("POST", "/api/tickets", input)).path("id").asText();
+        String today = java.time.LocalDate.now(java.time.ZoneId.of("America/Lima")).toString(), before = java.time.LocalDate.parse(today).minusDays(1).toString();
+        var period = values("from", before, "to", today); var request = new HashMap<>(period); request.putAll(Map.of("morning", "07:00", "afternoon", "15:00", "night", "23:00", "horizonHours", 72));
+        var response = client.call("POST", "/api/study/export", request); assertEquals(200, response.statusCode(), response.body());
+        for (String secret : List.of(unique, "Persona", "@", "CYB-", "MDA-", "indicador.example", "Buzón", admin.id())) assertFalse(response.body().contains(secret), secret);
+        String code = codeOf(period, id); JsonNode row = null; for (JsonNode r : tree(response).path("rows")) if (r.path("code").asText().equals(code)) row = r;
+        assertNotNull(row); assertTrue(code.matches("E-[A-Z2-9]{6}")); assertEquals("Correo", row.path("channel").asText()); assertFalse(row.path("assignedAt").isNull()); assertEquals("", row.path("status").asText()); assertTrue(tree(response).path("unfinished").asLong() > 0);
+        assertEquals(200, client.call("POST", "/api/study/export", request).statusCode()); assertEquals(code, codeOf(period, id));
+        assertTrue(client.call("GET", "/api/audit", null).body().contains("Base con códigos exportada"));
+        assertThrows(org.springframework.dao.DataAccessException.class, () -> db.update("UPDATE ticket_study_code SET code = 'E-AAAAAA' WHERE code = ?", code));
+        for (var bad : List.of(Map.entry("horizonHours", 71), Map.entry("night", "10:00"), Map.entry("to", "2020-01-01"), Map.entry("from", "2020-01-01"))) {
+            var wrong = new HashMap<String, Object>(request); wrong.put(bad.getKey(), bad.getValue()); assertEquals(400, client.call("POST", "/api/study/export", wrong).statusCode(), bad.toString());
+        }
+        UserView analyst = fixture("ANALYST", false); Client operator = new Client(); operator.login(analyst.email(), password);
+        assertEquals(403, operator.call("POST", "/api/study/export", request).statusCode()); assertEquals(403, operator.call("POST", "/api/study/equivalences", period).statusCode());
+        assertEquals(401, new Client().call("GET", "/api/study/export", null).statusCode());
+    }
+    String codeOf(Map<String, Object> period, String id) {
+        for (JsonNode item : tree(client.call("POST", "/api/study/equivalences", period)).path("items")) if (item.path("id").asText().equals(id)) return item.path("code").asText();
+        return fail("Sin código para " + id);
     }
     @Test void filtersAndPaginatesAndTreatsSearchAsText() {
         for (int i=0; i<3; i++) create();

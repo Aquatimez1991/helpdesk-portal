@@ -81,11 +81,15 @@ Ejemplo de creación:
   "requester": "Persona solicitante",
   "requesterEmail": "persona@organizacion.example",
   "asset": "Buzón corporativo",
-  "evidence": "Indicadores tratados como texto"
+  "evidence": "Indicadores tratados como texto",
+  "channel": "Correo",
+  "receivedAt": "2026-12-25T14:05:00Z",
+  "officialTicket": "",
+  "nextAction": "Revisar las cabeceras del mensaje"
 }
 ```
 
-Los campos `asset`, `evidence` y `assigneeId` admiten cadena vacía, pero deben enviarse. Un responsable debe ser una cuenta activa con rol `ADMIN` o `ANALYST`.
+Los campos `asset`, `evidence`, `assigneeId`, `officialTicket` y `nextAction` admiten cadena vacía, pero deben enviarse. `requesterEmail` solo puede ir vacío cuando el canal no es Correo. Un responsable debe ser una cuenta activa con rol `ADMIN` o `ANALYST`.
 
 Ejemplo de seguimiento:
 
@@ -95,13 +99,15 @@ Ejemplo de seguimiento:
   "priority": "Alta",
   "assigneeId": "",
   "note": "Se inició la revisión de las cabeceras del mensaje.",
+  "officialTicket": "MDA-000123",
+  "nextAction": "Pedir al área la confirmación de los equipos afectados",
   "version": 1
 }
 ```
 
-El cliente no puede definir ID, actor, eventos ni fechas. Los límites de tamaño se corresponden con los formularios: asunto 6–140, descripción 12–5000, solicitante 2–100, correo hasta 254, activo hasta 200, evidencia hasta 2000 y nota hasta 3000 caracteres. Se rechazan entradas vacías tras quitar espacios.
+El cliente no puede definir ID, actor, eventos ni fechas. Los límites de tamaño se corresponden con los formularios: asunto 6–140, descripción 12–5000, solicitante 2–100, correo hasta 254, activo hasta 200, evidencia hasta 2000, nota hasta 3000, ticket oficial hasta 40 y siguiente acción hasta 300 caracteres. Se rechazan entradas vacías tras quitar espacios.
 
-`GET /tickets` admite `q`, `kind`, `priority`, `status`, `scope` (`active`, `resolved`, `overdue`, `soon`), `mine=true`, `sort` (`recent`, `priority`, `due`), `page` y `limit` (1–100). El filtro `q` trata los comodines SQL como texto. El snapshot permite conservar los gráficos del frontend; su evolución a agregados y consultas remotas se describe en [FRONTEND.md](FRONTEND.md).
+`GET /tickets` admite `q`, `kind`, `priority`, `status`, `scope` (`active`, `resolved`, `overdue`, `soon`), `mine=true`, `sort` (`recent`, `priority`, `due`), `page` y `limit` (1–100). El filtro `q` también busca en el ticket oficial y la siguiente acción, y trata los comodines SQL como texto. El snapshot permite conservar los gráficos del frontend; su evolución a agregados y consultas remotas se describe en [FRONTEND.md](FRONTEND.md).
 
 Errores:
 
@@ -120,6 +126,19 @@ Resolver o cerrar exige una nota de al menos 12 caracteres. Se rechazan guardado
 Cada actualización bloquea la fila con `SELECT FOR UPDATE`, compara la versión y guarda el cambio, eventos y registro administrativo en una transacción. Una versión anterior recibe 409; la transacción se revierte y no añade eventos parciales. Los números de ticket provienen de una secuencia PostgreSQL y pueden tener saltos normales por transacciones revertidas.
 
 La cuenta `cyberdesk_app` no puede crear tablas, borrar tickets ni actualizar/eliminar eventos. Hay además triggers que rechazan alteraciones del historial. Esto protege frente a cambios desde la aplicación y errores de permisos; un propietario o superusuario de PostgreSQL conserva capacidad administrativa. No se presenta como auditoría criptográfica ni como certificación de cumplimiento.
+
+## Recepción, ticket oficial y siguiente acción
+
+La migración V5 agrega cuatro datos al ticket para no perder de dónde vino una atención ni qué sigue:
+
+| Campo | Reglas |
+| --- | --- |
+| `channel` | Mesa de Ayuda, Correo, Teléfono u Otro autorizado. Obligatorio al registrar; no se modifica después. |
+| `receivedAt` | Hora en que se recibió el pedido, distinta de `createdAt`, que es la hora del registro. No puede ser futura (tolerancia de 2 minutos por diferencias de reloj) ni anterior a 365 días. No se modifica después. |
+| `officialTicket` | Número del ticket en la mesa de ayuda oficial. Opcional al registrar y editable en el seguimiento. Un mismo número, sin distinguir mayúsculas, no puede vincularse a dos tickets: 409 `OFFICIAL_TICKET_LINKED` indica cuál lo tiene. |
+| `nextAction` | Lo que corresponde hacer a continuación. Se vacía al resolver o cerrar, y el historial conserva las anteriores. |
+
+Los tickets registrados antes de V5 quedan sin canal ni hora de recepción (`null`): no se deducen. El objetivo de atención se sigue calculando desde la creación. Cyberdesk no consulta ni modifica la mesa de ayuda oficial; solo guarda el número que escribe una persona.
 
 ## Configuración y operación
 

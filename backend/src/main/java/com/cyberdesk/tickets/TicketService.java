@@ -20,6 +20,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class TicketService {
     public static final List<String> STATUSES = List.of("Nueva", "En análisis", "En espera", "Resuelta", "Cerrada");
     public static final List<String> CATEGORIES = List.of("Phishing", "Identidad y accesos", "Malware", "Vulnerabilidades", "Protección de datos", "Redes y perímetro", "Consultoría de seguridad");
+    public static final List<String> CHANNELS = List.of("Mesa de Ayuda", "Correo", "Teléfono", "Otro autorizado");
+    private static final List<String> FINAL = List.of("Resuelta", "Cerrada");
+    private static final java.time.format.DateTimeFormatter LIMA = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(java.time.ZoneId.of("America/Lima"));
     public static final Map<String, Integer> HOURS = Map.of("Crítica",4,"Alta",12,"Media",24,"Baja",72);
     private static final Map<String, List<String>> NEXT = Map.of("Nueva", List.of("En análisis"),
             "En análisis", List.of("En espera", "Resuelta"), "En espera", List.of("En análisis", "Resuelta"),
@@ -32,7 +35,8 @@ public class TicketService {
     private static final RowMapper<Ticket> MAPPER = (r, n) -> new Ticket("CYB-" + r.getLong("number"), r.getString("title"), r.getString("description"),
             r.getString("kind"), r.getString("category"), r.getString("priority"), r.getString("status"),
             r.getString("assignee_id") == null ? "" : r.getString("assignee_id"), r.getString("requester"), r.getString("requester_email"),
-            r.getString("asset"), r.getString("evidence"), time(r, "created_at"), time(r, "updated_at"), time(r, "due_at"), time(r, "resolved_at"), r.getLong("version"), List.of());
+            r.getString("asset"), r.getString("evidence"), time(r, "created_at"), time(r, "updated_at"), time(r, "due_at"), time(r, "resolved_at"),
+            Objects.toString(r.getString("channel"), ""), time(r, "received_at"), r.getString("official_ticket"), r.getString("next_action"), r.getLong("version"), List.of());
     private static final RowMapper<Event> EVENT_MAPPER = (r, n) -> new Event(r.getString("id"), time(r, "at"), r.getString("actor_id"), r.getString("actor"), r.getString("action"), r.getString("detail"));
     static long number(String id) {
         try { if (!id.matches("CYB-[1-9][0-9]{0,17}")) throw new NumberFormatException(); return Long.parseLong(id.substring(4)); }
@@ -78,8 +82,8 @@ public class TicketService {
         }
         if (!q.isBlank()) {
             String search = "%" + q.trim().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
-            where.append(" AND (('CYB-' || number::text) ILIKE ? OR title ILIKE ? OR description ILIKE ? OR requester ILIKE ? OR asset ILIKE ? OR category ILIKE ? OR evidence ILIKE ?)");
-            for (int i=0; i<7; i++) params.add(search);
+            where.append(" AND (('CYB-' || number::text) ILIKE ? OR title ILIKE ? OR description ILIKE ? OR requester ILIKE ? OR asset ILIKE ? OR category ILIKE ? OR evidence ILIKE ? OR official_ticket ILIKE ? OR next_action ILIKE ?)");
+            for (int i=0; i<9; i++) params.add(search);
         }
         String order = switch (sort) {
             case "", "recent" -> "updated_at DESC, number DESC";
@@ -100,22 +104,41 @@ public class TicketService {
     private void event(long number, UserAccount actor, String action, String detail) {
         db.update("INSERT INTO ticket_event(id, ticket_number, actor_id, actor, action, detail) VALUES (?, ?, ?, ?, ?, ?)", UUID.randomUUID(), number, actor.id(), actor.name(), action, detail);
     }
+    /** El mismo ticket oficial en dos casos significaría que una solicitud se registró dos veces. */
+    private String official(String value, long except) {
+        String clean = value.trim();
+        if (!clean.isEmpty()) db.queryForList("SELECT number FROM ticket WHERE lower(official_ticket) = lower(?) AND number <> ?", Long.class, clean, except).stream().findFirst()
+                .ifPresent(n -> { throw new ApiException(409, "OFFICIAL_TICKET_LINKED", "El ticket oficial " + clean + " ya está vinculado a CYB-" + n + "."); });
+        return clean;
+    }
+    /** El reloj del navegador puede ir algo adelantado; más de dos minutos en el futuro ya es un error de fecha. */
+    private static Instant received(Instant value, Instant now) {
+        if (value.isAfter(now.plusSeconds(120)) || value.isBefore(now.minus(365, ChronoUnit.DAYS))) throw ApiException.invalid("La recepción debe estar entre hace un año y este momento.");
+        return value.isAfter(now) ? now : value;
+    }
+    private static String orNone(String value) { return value.isEmpty() ? "Sin definir" : value; }
     @Transactional
     @PreAuthorize("hasAnyRole('ADMIN','ANALYST')")
     public Ticket create(Draft input, UserAccount actor) {
         checkPriority(input.priority());
         if (!List.of("Incidente", "Solicitud").contains(input.kind()) || !CATEGORIES.contains(input.category())) throw ApiException.invalid("Selecciona un tipo y categoría válidos.");
         if (input.title().trim().length() < 6 || input.description().trim().length() < 12 || input.requester().trim().length() < 2) throw ApiException.invalid("Completa el asunto, descripción y solicitante sin espacios vacíos.");
-        UUID assignee = owner(input.assigneeId()); Instant at = Instant.now();
+        if (!CHANNELS.contains(input.channel())) throw ApiException.invalid("Selecciona por qué canal llegó.");
+        if (input.channel().equals("Correo") && input.requesterEmail().isBlank()) throw ApiException.invalid("Indica el correo del solicitante: la solicitud llegó por correo.");
+        UUID assignee = owner(input.assigneeId()); Instant at = Instant.now(), received = received(input.receivedAt(), at);
+        String official = official(input.officialTicket(), 0), next = input.nextAction().trim();
         Long n = db.queryForObject("""
                 INSERT INTO ticket(title, description, kind, category, priority, status, assignee_id, requester, requester_email,
-                                   asset, evidence, created_at, updated_at, due_at)
-                VALUES (?, ?, ?, ?, ?, 'Nueva', ?, ?, ?, ?, ?, ?, ?, ?) RETURNING number
+                                   asset, evidence, created_at, updated_at, due_at, channel, received_at, official_ticket, next_action)
+                VALUES (?, ?, ?, ?, ?, 'Nueva', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING number
                 """, Long.class, input.title().trim(), input.description().trim(), input.kind(), input.category(), input.priority(),
                 assignee, input.requester().trim(), input.requesterEmail().trim(), input.asset().trim(), input.evidence().trim(),
-                java.sql.Timestamp.from(at), java.sql.Timestamp.from(at), java.sql.Timestamp.from(at.plus(HOURS.get(input.priority()), ChronoUnit.HOURS)));
-        event(n, actor, "Ticket registrado", input.kind() + " registrado con prioridad " + input.priority().toLowerCase(Locale.ROOT) + ". Solicitante: " + input.requester().trim() + ".");
+                java.sql.Timestamp.from(at), java.sql.Timestamp.from(at), java.sql.Timestamp.from(at.plus(HOURS.get(input.priority()), ChronoUnit.HOURS)),
+                input.channel(), java.sql.Timestamp.from(received), official, next);
+        event(n, actor, "Ticket registrado", "Registrado como " + input.kind().toLowerCase(Locale.ROOT) + " con prioridad " + input.priority().toLowerCase(Locale.ROOT) + ". Solicitante: " + input.requester().trim() + ". Canal: " + input.channel() + ". Recepción: " + LIMA.format(received) + " (Lima).");
         if (assignee != null) event(n, actor, "Responsable asignado", ownerName(input.assigneeId()));
+        if (!official.isEmpty()) event(n, actor, "Ticket oficial vinculado", official);
+        if (!next.isEmpty()) event(n, actor, "Siguiente acción definida", next);
         db.update("INSERT INTO audit_event(actor_id, action, target) VALUES (?, 'Ticket registrado', ?)", actor.id(), "CYB-" + n);
         events.publishEvent(new TicketChanged("CYB-" + n));
         return get("CYB-" + n);
@@ -128,21 +151,25 @@ public class TicketService {
         checkPriority(change.priority());
         if (!current.status().equals(change.status()) && !NEXT.get(current.status()).contains(change.status())) throw ApiException.invalid("La transición de estado no es válida.");
         String note = change.note().trim();
-        if (!current.status().equals(change.status()) && List.of("Resuelta", "Cerrada").contains(change.status()) && note.length() < 12)
+        if (!current.status().equals(change.status()) && FINAL.contains(change.status()) && note.length() < 12)
             throw ApiException.invalid("Documenta la resolución o el cierre con al menos 12 caracteres.");
         if (!change.assigneeId().equals(current.assigneeId())) owner(change.assigneeId());
         long n = number(id); int changes = 0;
+        String official = official(change.officialTicket(), n);
+        String next = FINAL.contains(change.status()) ? "" : change.nextAction().trim(); // un caso terminado no tiene pendientes
         if (!current.status().equals(change.status())) { event(n, actor, "Estado actualizado", current.status() + " → " + change.status()); changes++; }
         if (!current.priority().equals(change.priority())) { event(n, actor, "Prioridad actualizada", current.priority() + " → " + change.priority() + ". El objetivo se recalcula desde el registro original."); changes++; }
         if (!current.assigneeId().equals(change.assigneeId())) { event(n, actor, "Responsable actualizado", ownerName(current.assigneeId()) + " → " + ownerName(change.assigneeId())); changes++; }
+        if (!current.officialTicket().equals(official)) { event(n, actor, "Ticket oficial actualizado", orNone(current.officialTicket()) + " → " + orNone(official)); changes++; }
+        if (!current.nextAction().equals(next)) { event(n, actor, "Siguiente acción actualizada", orNone(current.nextAction()) + " → " + orNone(next)); changes++; }
         if (!note.isEmpty()) { event(n, actor, "Nota de seguimiento", note); changes++; }
         if (changes == 0) throw ApiException.invalid("Modifica un campo o agrega una nota para guardar.");
         Instant at = Instant.now();
-        Instant resolved = List.of("Resuelta", "Cerrada").contains(change.status()) ? (current.resolvedAt() == null ? at : current.resolvedAt()) : null;
-        db.update("UPDATE ticket SET status = ?, priority = ?, assignee_id = ?, updated_at = ?, due_at = ?, resolved_at = ?, version = version + 1 WHERE number = ?",
+        Instant resolved = FINAL.contains(change.status()) ? (current.resolvedAt() == null ? at : current.resolvedAt()) : null;
+        db.update("UPDATE ticket SET status = ?, priority = ?, assignee_id = ?, updated_at = ?, due_at = ?, resolved_at = ?, official_ticket = ?, next_action = ?, version = version + 1 WHERE number = ?",
                 change.status(), change.priority(), change.assigneeId().isEmpty() ? null : UUID.fromString(change.assigneeId()),
                 java.sql.Timestamp.from(at), java.sql.Timestamp.from(current.createdAt().plus(HOURS.get(change.priority()), ChronoUnit.HOURS)),
-                resolved == null ? null : java.sql.Timestamp.from(resolved), n);
+                resolved == null ? null : java.sql.Timestamp.from(resolved), official, next, n);
         db.update("INSERT INTO audit_event(actor_id, action, target) VALUES (?, 'Seguimiento actualizado', ?)", actor.id(), id);
         events.publishEvent(new TicketChanged(id));
         return get(id);

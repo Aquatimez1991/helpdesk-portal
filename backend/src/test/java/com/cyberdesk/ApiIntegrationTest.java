@@ -4,6 +4,7 @@ import java.net.*;
 import java.net.http.*;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import com.cyberdesk.users.*;
@@ -53,15 +54,17 @@ class ApiIntegrationTest {
         return u;
     }
     Map<String, Object> draft() {
-        return new LinkedHashMap<>(Map.of("title", "Correo sospechoso " + unique, "description", "Investigar la solicitud inusual de acceso reportada.",
+        var draft = new LinkedHashMap<String, Object>(Map.of("title", "Correo sospechoso " + unique, "description", "Investigar la solicitud inusual de acceso reportada.",
                 "kind", "Incidente", "category", "Phishing", "priority", "Alta", "assigneeId", admin.id(),
                 "requester", "Persona de laboratorio", "requesterEmail", "persona@cyberdesk.example", "asset", "Buzón de pruebas", "evidence", "indicador.example"));
+        draft.putAll(Map.of("channel", "Correo", "receivedAt", Instant.now().minusSeconds(600).toString(), "officialTicket", "", "nextAction", "")); return draft;
     }
     JsonNode create() {
         var response = client.call("POST", "/api/tickets", draft()); assertEquals(201, response.statusCode(), response.body()); return tree(response);
     }
     Map<String, Object> update(JsonNode ticket, String status, String note) {
-        return Map.of("status", status, "priority", ticket.get("priority").asText(), "assigneeId", ticket.get("assigneeId").asText(), "note", note, "version", ticket.get("version").asLong());
+        return values("status", status, "priority", ticket.get("priority").asText(), "assigneeId", ticket.get("assigneeId").asText(),
+                "officialTicket", ticket.get("officialTicket").asText(), "nextAction", ticket.get("nextAction").asText(), "note", note, "version", ticket.get("version").asLong());
     }
     JsonNode tree(HttpResponse<String> response) { return json.readTree(response.body()); }
     String linkRecord(String kind) {
@@ -241,6 +244,37 @@ class ApiIntegrationTest {
         }
         UserView viewer = fixture("VIEWER", false); var input = draft(); input.put("assigneeId", viewer.id());
         assertEquals(400, client.call("POST", "/api/tickets", input).statusCode());
+    }
+    @Test void keepsChannelReceptionOfficialTicketAndNextActionFromAPhoneCall() {
+        Instant received = Instant.now().minusSeconds(5400).truncatedTo(java.time.temporal.ChronoUnit.SECONDS); String official = "MDA-" + unique;
+        var call = draft(); call.putAll(Map.of("channel", "Teléfono", "requesterEmail", "", "receivedAt", received.toString(), "nextAction", " Confirmar con el área solicitante ", "officialTicket", ""));
+        var response = client.call("POST", "/api/tickets", call); assertEquals(201, response.statusCode(), response.body()); JsonNode ticket = tree(response);
+        assertEquals("Teléfono", ticket.get("channel").asText()); assertEquals(received, Instant.parse(ticket.get("receivedAt").asText()));
+        assertTrue(Instant.parse(ticket.get("createdAt").asText()).isAfter(received)); assertEquals("Confirmar con el área solicitante", ticket.get("nextAction").asText());
+        assertTrue(ticket.get("events").get(0).get("detail").asText().contains("Canal: Teléfono. Recepción: ")); String path = "/api/tickets/" + ticket.get("id").asText();
+        var link = new LinkedHashMap<>(update(ticket, "En análisis", "")); link.put("officialTicket", official);
+        ticket = tree(client.call("PATCH", path, link)); assertEquals(official, ticket.get("officialTicket").asText());
+        assertTrue(ticket.get("events").toString().contains("Sin definir → " + official));
+        assertEquals(1, tree(client.call("GET", "/api/tickets?q=" + official, null)).get("total").asLong());
+        var repeated = draft(); repeated.put("officialTicket", official.toLowerCase(Locale.ROOT));
+        response = client.call("POST", "/api/tickets", repeated); assertEquals(409, response.statusCode()); assertTrue(response.body().contains(ticket.get("id").asText()));
+        ticket = tree(client.call("PATCH", path, update(ticket, "Resuelta", "Se confirmó y completó la solicitud.")));
+        assertEquals("", ticket.get("nextAction").asText()); assertEquals(official, ticket.get("officialTicket").asText()); assertEquals(received, Instant.parse(ticket.get("receivedAt").asText()));
+    }
+    @Test void rejectsUnknownChannelsImpossibleReceptionsAndMailWithoutAddress() {
+        Instant now = Instant.now();
+        for (var entry : List.of(Map.entry("channel", ""), Map.entry("channel", "Chat"), Map.entry("receivedAt", now.plusSeconds(3600).toString()), Map.entry("receivedAt", now.minusSeconds(400L * 86400).toString()),
+                Map.entry("requesterEmail", " "), Map.entry("requesterEmail", ""), Map.entry("nextAction", "x".repeat(301)), Map.entry("officialTicket", "x".repeat(41)))) {
+            var input = draft(); input.put(entry.getKey(), entry.getValue()); assertEquals(400, client.call("POST", "/api/tickets", input).statusCode(), entry.toString());
+        }
+        var ahead = draft(); ahead.put("receivedAt", Instant.now().plusSeconds(60).toString()); JsonNode ticket = tree(client.call("POST", "/api/tickets", ahead));
+        assertFalse(Instant.parse(ticket.get("receivedAt").asText()).isAfter(Instant.parse(ticket.get("createdAt").asText())));
+    }
+    @Test void ticketsFromBeforeTheseFieldsStayWithoutInventedData() {
+        long number = db.queryForObject("INSERT INTO ticket(title,description,kind,category,priority,status,requester,requester_email,created_at,updated_at,due_at) VALUES('Caso anterior','Registrado antes del cambio.','Solicitud','Phishing','Baja','Nueva','Persona','p@cyberdesk.example',now(),now(),now()) RETURNING number", Long.class);
+        JsonNode ticket = tree(client.call("GET", "/api/tickets/CYB-" + number, null));
+        assertEquals("", ticket.get("channel").asText()); assertTrue(ticket.get("receivedAt").isNull());
+        assertEquals(200, client.call("PATCH", "/api/tickets/CYB-" + number, update(ticket, "En análisis", "Se retoma el caso anterior.")).statusCode());
     }
     @Test void filtersAndPaginatesAndTreatsSearchAsText() {
         for (int i=0; i<3; i++) create();

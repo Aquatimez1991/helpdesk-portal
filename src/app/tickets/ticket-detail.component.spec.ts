@@ -5,7 +5,7 @@ import { TicketStore } from './ticket.store';
 import { Ticket } from './ticket.model';
 
 describe('Ticket detail continuity', () => {
-  const ticket: Ticket = { id: 'CYB-1', title: 'Caso de laboratorio', description: 'Contexto del incidente de laboratorio.', kind: 'Incidente', category: 'Phishing', priority: 'Alta', status: 'Nueva', assigneeId: 'inactive', requester: 'Persona de pruebas', requesterEmail: 'persona@cyberdesk.example', asset: '', evidence: '', createdAt: '2026-11-01T12:00:00Z', updatedAt: '2026-11-01T12:00:00Z', dueAt: '2026-11-02T00:00:00Z', resolvedAt: null, version: 1, events: [] };
+  const ticket: Ticket = { id: 'CYB-1', title: 'Caso de laboratorio', description: 'Contexto del incidente de laboratorio.', kind: 'Incidente', category: 'Phishing', priority: 'Alta', status: 'Nueva', assigneeId: 'inactive', requester: 'Persona de pruebas', requesterEmail: 'persona@cyberdesk.example', asset: '', evidence: '', createdAt: '2026-11-01T12:00:00Z', updatedAt: '2026-11-01T12:00:00Z', dueAt: '2026-11-02T00:00:00Z', resolvedAt: null, channel: 'Correo', receivedAt: '2026-11-01T11:40:00Z', officialTicket: '', nextAction: '', version: 1, events: [] };
   let detail: TicketDetailComponent; let update: ReturnType<typeof vi.fn>;
   beforeEach(() => {
     update = vi.fn().mockResolvedValue(undefined);
@@ -29,5 +29,10 @@ describe('Ticket detail continuity', () => {
     expect(detail.form.controls.status.value).toBe('En análisis');
     expect(detail.form.controls.priority.value).toBe('Crítica');
     expect(detail.form.controls.priority.dirty).toBe(true);
+  });
+  it('saves the next action and the official ticket, and stops asking for a next step when resolving', async () => {
+    detail.form.patchValue({ nextAction: 'Llamar al área solicitante', officialTicket: 'MDA-100' }); await detail.save();
+    expect(update).toHaveBeenCalledWith('CYB-1', expect.objectContaining({ nextAction: 'Llamar al área solicitante', officialTicket: 'MDA-100', version: 1 }));
+    expect(detail.finishing).toBe(false); detail.form.controls.status.setValue('Resuelta'); expect(detail.finishing).toBe(true);
   });
 });

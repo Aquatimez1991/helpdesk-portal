@@ -1,7 +1,7 @@
 import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BadgeComponent } from './badge.component';
-import { Ticket, slaLabel, slaState } from '../tickets/ticket.model';
+import { Ticket, isActive, slaLabel, slaState } from '../tickets/ticket.model';
 import { TicketStore } from '../tickets/ticket.store';
 
 @Component({
@@ -16,7 +16,7 @@ import { TicketStore } from '../tickets/ticket.store';
         <tbody>
           @for (ticket of tickets; track ticket.id) {
             <tr>
-              <td><a class="ticket-link" [routerLink]="['/tickets', ticket.id]"><span class="ticket-meta"><span class="ticket-id">{{ ticket.id }}</span><span class="kind-label"><i [class]="ticket.kind === 'Incidente' ? 'pi pi-shield' : 'pi pi-file'" aria-hidden="true"></i>{{ ticket.kind }}</span></span><strong>{{ ticket.title }}</strong></a></td>
+              <td><a class="ticket-link" [routerLink]="['/tickets', ticket.id]"><span class="ticket-meta"><span class="ticket-id">{{ ticket.id }}</span><span class="kind-label"><i [class]="ticket.kind === 'Incidente' ? 'pi pi-shield' : 'pi pi-file'" aria-hidden="true"></i>{{ ticket.kind }}</span></span><strong>{{ ticket.title }}</strong>@if (isActive(ticket)) {<small class="next-action" [class.missing]="!ticket.nextAction">{{ ticket.nextAction ? 'Sigue: ' + ticket.nextAction : 'Sin siguiente acción' }}</small>}</a></td>
               <td><app-badge [value]="ticket.priority" /></td>
               <td><app-badge [value]="ticket.status" /></td>
               <td>@if (store.analyst(ticket.assigneeId); as analyst) {<span class="person"><span class="avatar small" [attr.data-color]="analyst.color">{{ analyst.initials }}</span><span>{{ analyst.name }}</span></span>} @else {<span class="muted unassigned">Sin asignar</span>}</td>
@@ -31,6 +31,7 @@ import { TicketStore } from '../tickets/ticket.store';
 export class TicketTableComponent {
   readonly store = inject(TicketStore);
   @Input({ required: true }) tickets: Ticket[] = [];
+  readonly isActive = isActive;
   readonly slaLabel = slaLabel;
   readonly slaState = slaState;
 }

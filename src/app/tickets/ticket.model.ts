@@ -2,6 +2,8 @@ export const STATUSES = ['Nueva', 'En análisis', 'En espera', 'Resuelta', 'Cerr
 export const PRIORITIES = ['Crítica', 'Alta', 'Media', 'Baja'] as const;
 export const KINDS = ['Incidente', 'Solicitud'] as const;
 export const CATEGORIES = ['Phishing', 'Identidad y accesos', 'Malware', 'Vulnerabilidades', 'Protección de datos', 'Redes y perímetro', 'Consultoría de seguridad'] as const;
+export const CHANNELS = ['Mesa de Ayuda', 'Correo', 'Teléfono', 'Otro autorizado'] as const;
+export type Channel = typeof CHANNELS[number];
 export type TicketStatus = typeof STATUSES[number];
 export type Priority = typeof PRIORITIES[number];
 export type TicketKind = typeof KINDS[number];
@@ -11,14 +13,16 @@ export interface Ticket {
   id: string; title: string; description: string; kind: TicketKind; category: string;
   priority: Priority; status: TicketStatus; assigneeId: string; requester: string;
   requesterEmail: string; asset: string; evidence: string; createdAt: string;
-  updatedAt: string; dueAt: string; resolvedAt: string | null; version: number; events: TicketEvent[];
+  updatedAt: string; dueAt: string; resolvedAt: string | null;
+  /** Vacío y null en los tickets anteriores a este dato: no se conocen. */
+  channel: Channel | ''; receivedAt: string | null; officialTicket: string; nextAction: string; version: number; events: TicketEvent[];
 }
 export interface TicketDraft {
   title: string; description: string; kind: TicketKind; category: string;
   priority: Priority; assigneeId: string; requester: string; requesterEmail: string;
-  asset: string; evidence: string;
+  asset: string; evidence: string; channel: Channel; receivedAt: string; officialTicket: string; nextAction: string;
 }
-export interface TicketUpdate { status: TicketStatus; priority: Priority; assigneeId: string; note: string; version?: number; }
+export interface TicketUpdate { status: TicketStatus; priority: Priority; assigneeId: string; officialTicket: string; nextAction: string; note: string; version?: number; }
 export const PRIORITY_HOURS: Record<Priority, number> = { 'Crítica': 4, Alta: 12, Media: 24, Baja: 72 };
 export const PRIORITY_ORDER: Record<Priority, number> = { 'Crítica': 0, Alta: 1, Media: 2, Baja: 3 };
 export const isActive = (ticket: Ticket): boolean => !['Resuelta', 'Cerrada'].includes(ticket.status);
@@ -41,6 +45,9 @@ export function validateDraft(draft: TicketDraft): string | null {
   if (draft.asset.length > 200 || draft.evidence.length > 2000) return 'El activo o la evidencia supera el tamaño permitido.';
   return null;
 }
+/** La hora se escribe y se muestra en Lima (UTC-5, sin horario de verano), aunque el equipo use otra zona. */
+export const toLimaInput = (at: number): string => new Date(at - 5 * 3600000).toISOString().slice(0, 16);
+export const fromLimaInput = (value: string): string => new Date(value + ':00-05:00').toISOString();
 export function slaLabel(ticket: Ticket, now: number): string {
   if (!isActive(ticket)) return 'Finalizado';
   const mins = Math.ceil((Date.parse(ticket.dueAt) - now) / 60000);

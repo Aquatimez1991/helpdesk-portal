@@ -41,7 +41,7 @@ export class TicketsComponent {
       if (p.get('scope') === 'overdue' && !(isActive(t) && Date.parse(t.dueAt) <= this.store.now())) return false;
       if (p.get('scope') === 'soon' && !(isActive(t) && Date.parse(t.dueAt) > this.store.now() && Date.parse(t.dueAt) <= this.store.now() + 4 * 3600000)) return false;
       if (p.get('scope') === 'resolved' && isActive(t)) return false;
-      return !q || [t.id, t.title, t.description, t.requester, t.asset, t.category, t.evidence].some(v => v.toLocaleLowerCase('es').includes(q));
+      return !q || [t.id, t.title, t.description, t.requester, t.asset, t.category, t.evidence, t.officialTicket, t.nextAction].some(v => v.toLocaleLowerCase('es').includes(q));
     }).sort((a, b) => p.get('sort') === 'priority' ? PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority] || Date.parse(b.createdAt) - Date.parse(a.createdAt)
       : p.get('sort') === 'due' ? Date.parse(a.dueAt) - Date.parse(b.dueAt) : Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
   });

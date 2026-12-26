@@ -49,6 +49,7 @@ Verificación: 23 pruebas del frontend aprobadas; recorrido visual de ambos tema
 - El rol Consulta tiene lectura y exportación. Los controles de escritura se deshabilitan; la API vuelve a verificar el permiso.
 - El botón Actualizar consulta cambios de otros usuarios. No hay notificaciones push ni sincronización en tiempo real.
 - El historial muestra fechas de Lima; el CSV conserva UTC y agrega la versión del ticket.
+- El registro pide el canal y la hora de recepción, que se escribe y muestra en hora de Lima aunque el equipo use otra zona. El correo solo es obligatorio si el canal es Correo. La bandeja muestra la siguiente acción o avisa que falta.
 - Referencias e indicadores se muestran como texto escapado y no se abren automáticamente.
 - Los diálogos conservan gestión de foco, Escape, tabulación y restauración. El diseño incluye acceso y pantallas de trabajo para móvil.
 - La compilación de producción usa CSS externo, evitando el script de estilos críticos incompatible con `script-src 'self'`.
